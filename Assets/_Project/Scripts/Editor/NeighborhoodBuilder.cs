@@ -67,6 +67,7 @@ namespace WhereIsDave.EditorTools
 
             var sun = GameObject.Find("Directional Light");
             if (sun != null) sun.transform.SetPositionAndRotation(new Vector3(0f, 20f, 0f), Quaternion.Euler(50f, -30f, 0f));
+            GameSystemsBuilder.RewireIfPresent(scene); // new player rig → re-link GameManager input (Phase 4)
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);

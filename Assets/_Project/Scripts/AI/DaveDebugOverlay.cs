@@ -27,7 +27,7 @@ namespace WhereIsDave.AI
             var agent = _brain.Agent;
             string target = _brain.TargetStop != null && _brain.TargetStop.Definition != null ? _brain.TargetStop.Definition.displayName : "-";
             string at = _brain.CurrentStop != null && _brain.CurrentStop.Definition != null ? _brain.CurrentStop.Definition.displayName : "-";
-            string path = agent != null && agent.isOnNavMesh && !agent.pathPending ? $"{agent.remainingDistance:F1} m" : "-";
+            string path = agent != null && agent.isOnNavMesh && !agent.pathPending && !float.IsInfinity(agent.remainingDistance) ? $"{agent.remainingDistance:F1} m" : "-";
             string text =
                 "<b>DAVE (debug)</b>\n" +
                 $"State: <b>{_brain.State}</b>   time left: {_brain.StateTimeLeft:F1} s\n" +

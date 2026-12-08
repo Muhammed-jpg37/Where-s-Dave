@@ -4,6 +4,27 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 09.12.2026 · Phase 4 GameManager + DayClock
+
+**Done**
+- `GameSettings` (SO_GameSettings: 480 s, warnings 240 s and 60 s left, 3 wrong guesses, sun path, colours, light and sky strength).
+- `DayTimer` (pure C#, each warning once and in order), `DayClock` (runs it with game time; Stop / Resume / Advance), `DaySunLight` (sun east → south → west, 50° → 6°, colour tint, sky light dimming).
+- `GameManager`: Playing / Paused / Won / Lost, Esc pause (timeScale 0, cursor free), `RegisterWrongGuess` (3rd loses), `Win`, `Lose`, `RestartDay` (reloads the scene), events for the UI (StateChanged, GameLost, GameWon, WrongGuessesChanged, MidDayWarning, FinalWarning).
+- `PlayerCameraController`: Esc cursor toggle only where there is no GameManager (TestRange).
+- `GameDebugOverlay` (debug builds): time left, state, guesses, Kaelen messages; in pause: Resume, +60 s, wrong guess, win; Try again after the run.
+- Menu `Tools > Where's Dave > Phase 4 > Build Game Systems In Neighborhood`; the Phase 2 builder re-links GameSystems after it replaces the player.
+- Small fix: Dave overlay showed "path left: Infinity m" while the path was unknown → "-".
+
+**Verified**
+- EditMode 35/35 (new: timer warnings at GDD times, once and in order, big jump, no negative time; SO values = GDD; sun curve; GameSystems wired to this scene's player). PlayMode 16/16 (new: day runs out → mid, final, lost by sunset, time frozen; pause freezes the clock, resume continues; 3 wrong guesses lose; win cannot be lost later; sun sinks and turns orange).
+- Real asset in play mode: 07:57 left after 3 s, pause → cursor free, timeScale 0; jump to 30 s left → Kaelen's last warning, orange evening light (screenshot); sunset → Lost, "The sun has set", Try again → fresh morning. Console 0.
+
+**Not verified (needs the user)**
+- Real Esc key press and the feel of the light change across a full 8-minute day.
+
+**Next**
+- User ✋ on Phase 4, then Phase 5 (interaction + clues + notebook data), Phase 6 prototype gate (10.12).
+
 ## 09.12.2026 · Phase 3 ✋, z-fighting fix (Bug 3)
 
 **User feedback**

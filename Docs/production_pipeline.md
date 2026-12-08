@@ -53,7 +53,7 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | 1 | Player movement + third-person camera | 1 | ✅ DONE | 08.12.2026 | EditMode 11/11, PlayMode 7/7 (walk 3.50, run 6.00 m/s). Camera pitch 32° after user feedback (debug.md Bug 2). |
 | 2 | Greybox neighborhood + NavMesh | 1 | ✅ DONE | 08.12.2026 | Built (primitives, no ProBuilder); 5 SO_Stop, Dave agent, NavMesh: 15/15 paths complete; EditMode 20/20, PlayMode 7/7, console 0; top-down + player screenshots. User ✋ 08.12.2026: OK for testing mechanics, but too small → Phase 10b. |
 | 3 | Dave placeholder: stops + NavMesh walking + simple FSM | 1 | ✅ DONE | 09.12.2026 | Built: SO_DaveSettings, DaveBrain (Decide/Walk/Activity; Hide/GoToBowl stubs), IStopSelector + RandomStopSelector, DaveDebugOverlay, PF_Dave in Neighborhood. User ✋ 09.12 (Dave roams correctly, jump feels good). Also fixed z-fighting at all greybox joins (debug.md Bug 3, `ZFightingTests`). EditMode 28/28, PlayMode 11/11. |
-| 4 | GameManager + DayClock (480 s, sun, warnings, lose by time) | 1 | ⬜ NOT STARTED | | |
+| 4 | GameManager + DayClock (480 s, sun, warnings, lose by time) | 1 | 🔄 IN PROGRESS | 09.12.2026 | Built: SO_GameSettings, DayTimer (pure C#), DayClock, DaySunLight, GameManager (Playing/Paused/Won/Lost, Esc pause, wrong guesses, win/lose events, restart), GameDebugOverlay (+60 s / wrong guess / win buttons in pause), menu Phase 4. EditMode 35/35, PlayMode 16/16, screenshots morning / evening / sunset. Waiting for user ✋. |
 | 5 | Interaction + clues + notebook data | 1 | ⬜ NOT STARTED | | |
 | 6 | 🏁 Prototype gate | 1 | ⬜ NOT STARTED | | |
 | 7 | Dave Utility AI (needs, scoring, tracks, activity signals) | 2 | ⬜ NOT STARTED | | |

@@ -21,13 +21,14 @@ Written 08.12.2026 at the end of the setup session. The next chat starts here: r
 - **Project:** `C:\Users\Administrator\Where is Dave`, Unity **6000.6.12f1**, URP 17.6, Input System 1.20.1, AI Navigation 2.0.17, Cinemachine 6.6, Test Framework 1.8, MCP for Unity 10.3.0.
 - **Phases 0, 1, 2 ✅.** Jump added (Space, 1 m). Living GDD: `Docs/GDD/gdd.md` (update it with every design change; change log at the top).
 - **Phase 3 ✅** (user ✋ 09.12): `SO_DaveSettings`, `DaveBrain` (Decide / Walk / Activity; Hide + GoToBowl stubs), `IStopSelector` + `RandomStopSelector`, `DaveDebugOverlay`, `PF_Dave` in Neighborhood. Z-fighting at all greybox joins fixed (debug.md Bug 3); `ZFightingTests` + menu `Tools > Where's Dave > Check Coplanar Faces` guard every future builder change. EditMode 28/28, PlayMode 11/11, console 0.
+- **Phase 4 built** (tracker row 4 = 🔄, waiting for the user's ✋): `SO_GameSettings`, `DayTimer`, `DayClock`, `DaySunLight`, `GameManager` (Esc pause, wrong guesses, win/lose, restart), `GameDebugOverlay`; object `GameSystems` in Neighborhood (menu Phase 4). EditMode 35/35, PlayMode 16/16.
 - **Postponed by the user:** map scale-up → pipeline row 10b (after Phase 10; ask for the size).
 - **Git:** on `main`; committed locally. The user pushes.
 - **MCP:** stdio, 127.0.0.1:6400. After a recompile the bridge can be away for a few seconds ("No Unity Editor instances found"): read `mcpforunity://editor/state` and retry.
 
-## 2. Next: Phase 4 + Phase 5 (target 09.12.2026), Phase 6 gate (10.12)
-- **Phase 4:** `SO_GameSettings` (day 480 s, warnings at 240 s and last 60 s, max wrong guesses 3), `GameManager` (Playing / Paused / Won / Lost, C# events; Esc pause sets timeScale 0 and replaces the temporary cursor toggle in `PlayerCameraController`), `DayClock` (elapsed game time, events, stops on pause, keeps running with notebook), sun rotation + colour #8EC5FC → #F6A56B; EditMode tests with a fake time source.
-- **Phase 5:** `Interactor` (2 m sphere check from `SO_PlayerSettings.interactionRange`, prompt event), `IInteractable`, `ClueObject`, `SO_Clue` × 12 (texts from the GDD clue list as placeholders until İlhan writes them), `Notebook` data model (clues with time + place, statements, guesses; no duplicates); tests.
+## 2. Next: Phase 5 (target 09.–10.12), Phase 6 gate (10.12)
+- **Phase 5:** `Interactor` (2 m sphere check from `SO_PlayerSettings.interactionRange`, prompt event), `IInteractable`, `ClueObject`, `SO_Clue` × 12 (texts from the GDD clue list as placeholders until İlhan writes them), `Notebook` data model (clues with time + place, statements, guesses; no duplicates); tests. Clue timestamps come from `GameManager.Current.Clock`.
+- Wrong guesses / win are reported to `GameManager.RegisterWrongGuess()` / `Win()` (Phase 10). The UI (Phase 9) listens only to GameManager events; `GameDebugOverlay` is the stand-in until then.
 - Dave's `DaveBrain.SetStopSelector()` is where the Phase 7 Utility AI plugs in; `StartHide()` / `StartGoToBowl()` are the Phase 10 entry points.
 - After every PlayMode run: reset `EditorSettings.enterPlayModeOptions` (debug.md Bug 1).
 

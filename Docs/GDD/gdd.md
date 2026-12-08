@@ -1,6 +1,6 @@
 # Where's Dave? – Game Design Document (living version)
 
-**Version 1.1 (living) · last update 08.12.2026** · Team: Metin Giriniz
+**Version 1.1 (living) · last update 09.12.2026** · Team: Metin Giriniz
 Master copy of the midterm: [`MetinGiriniz_Midterm_GDD_v1.0.pdf`](MetinGiriniz_Midterm_GDD_v1.0.pdf) (3 November 2026, submitted 07.11.2026).
 This file is the **living GDD**: every time the team decides to leave or extend the midterm design, the change is written here in the same task, with a line in the change log below. Places that differ from v1.0 are marked **[v1.1]**.
 
@@ -17,6 +17,9 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 | 08.12.2026 | 6, 7 | Exact greybox layout and coordinates (see section 7 and `Docs/level-design.md`). The greenhouse sits behind Sir Aleric's hedge and is reached through the **garden gate**, so it is both in the sketch's corner and the farthest stop (70 m path from Kaelen's door) | Resolves the v1.0 conflict between the sketch and the text "farthest from the street" |
 | 08.12.2026 | 6, 7 | **Planned:** the neighborhood will be **enlarged** after the core mechanics work (pipeline Phase 10b). 80 × 80 m felt too small when walked. Target size is decided then | User decision (İlhan): test mechanics on the current map first |
 | 08.12.2026 | 5.1 | Dave's NavMesh agent is cat-sized: radius 0.25 m, height 0.5 m, step 0.3 m, slope 40° | Dave can walk under the balcony and through the gate |
+| 09.12.2026 | 3 Controls, 4 | **Esc pauses** the game (time scale 0, day clock stops, mouse cursor free); Esc again resumes. Replaces the temporary cursor toggle | Phase 4 (GameManager) |
+| 09.12.2026 | 4, 8 | Day timer details: Kaelen also warns at **minute 4** (240 s, from section 7) besides the last 60 s; the sun travels from east (50° high) over south to west (6° high); the GDD colours **tint** white sunlight by 60 % (full #8EC5FC looked too blue on everything), sun 1.1 → 0.75 and sky light 1.0 → 0.55 so evening reads orange. All in `SO_GameSettings` | Phase 4; checked with screenshots |
+| 09.12.2026 | 3 | When the run ends (win or lose) the game freezes; "Try again" reloads the day. Notebook knowledge carry-over arrives with the notebook (Phase 9) | Phase 4 |
 | 08.12.2026 | Production | **Deadline 22.12.2026**; day-by-day plan replaces the week 9–14 table (see "Production schedule"). İlhan + Claude build all roles; teammates are on another project; Özgür may make some UI | User decision (İlhan) |
 | 08.12.2026 | Technical setup | Branching: commits go **directly to `main`** from the command line after every working step; İlhan pushes. (v1.0: feature branches + pull requests) | User decision; only two people work in the repo |
 | 08.12.2026 | Technical setup | Greybox is built from Unity primitives by editor menu scripts (no ProBuilder package) | Deadline; replaced by licensed art in Phase 14 |
@@ -85,7 +88,7 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 | Interact | E | Inspect a clue, talk to a neighbor |
 | Notebook | Tab | Time keeps running while it is open |
 | Place / call with food bowl | F | Only works when Dave is within 6 m |
-| Pause | Esc | Time stops (**until the pause menu exists, Esc frees / locks the mouse cursor [v1.1]**) |
+| Pause | Esc | Time stops; **Esc again resumes, the mouse cursor is free while paused [v1.1]** (pause menu: Phase 12) |
 
 Gamepad (bonus **[v1.1]**): left stick move, right stick look, left stick press run, South jump, North interact, West bowl, Select notebook, Start pause.
 
@@ -96,7 +99,7 @@ Values are starting estimates for the first prototype and will be tuned in playt
 | :-- | :-- | :-- | :-- |
 | Movement **[v1.1 values]** | CharacterController, camera-relative, smooth acceleration, turns to the move direction | walk 3.5, run 6 m/s, acceleration 25 m/s², turn 720 °/s, gravity −20 m/s² (`SO_PlayerSettings`) | No movement without input; running only counts while moving |
 | **Jump [v1.1]** | Space jumps when grounded (or within coyote time) | jump height 1.0 m, coyote 0.12 s, buffer 0.12 s | No double jump; 1.5 m hedges cannot be jumped; jumping does not trigger Dave's hide rule (only running does) |
-| Day timer | The sun moves across the sky from morning to evening in 480 s; Kaelen warns the player in the last 60 s | Total 480 s, warning at 60 s | The timer keeps running with the notebook open and stops on Esc |
+| Day timer **[v1.1 details]** | The sun moves across the sky from morning to evening in 480 s; Kaelen warns the player at minute 4 and in the last 60 s; at 0 the run is lost ("The sun has set") | Total 480 s, warnings at 240 s and 60 s left, sun height 50° → 6°, light tint 60 %, sun 1.1 → 0.75, sky light 1.0 → 0.55 (`SO_GameSettings`) | The timer keeps running with the notebook open and stops on Esc; a big time jump still fires every warning once, in order; nothing can lose a run that is already won |
 | Clue inspection | Pressing E adds the object to the notebook as a clue; each clue has a timestamp and a location | 12 clues, interaction range 2 m | The same clue is never added twice; Dave's tracks turn "old" after 90 s |
 | Asking neighbors | The player asks "Have you seen Dave?" or shows a clue; if the clue is relevant, the neighbor gives new information | 4 neighbors, at most 3 answers each | If a neighbor never saw Dave, they say so and point to a nearby neighbor |
 | Notebook | Links clues and statements to Dave's possible stops on the map; picking a stop records the player's guess | 5 stops | Two conflicting statements are shown on the same line; the game does not say which one is true |
@@ -224,7 +227,7 @@ The player starts at S. The greenhouse (5) is the farthest from the street and t
 | Kaelen | On delivery | "So that's why he always came home full..." |
 
 ## 8. Art and audio direction
-**Style:** Low-poly 3D with soft edges, simple textures, and warm, saturated colors. The light moves from morning blue to evening orange over the day; this shift is also the time indicator.
+**Style:** Low-poly 3D with soft edges, simple textures, and warm, saturated colors. The light moves from morning blue to evening orange over the day; this shift is also the time indicator. **[v1.1]** The GDD colours tint the sunlight (60 %) and the sky light dims toward evening so the orange reads clearly.
 
 **References** (tone and atmosphere only; no characters, art or names are taken): A Short Hike, Unpacking, Animal Crossing, Stray, Untitled Goose Game.
 

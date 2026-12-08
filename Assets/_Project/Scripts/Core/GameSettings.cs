@@ -1,0 +1,43 @@
+// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+using UnityEngine;
+
+namespace WhereIsDave.Core
+{
+    /// <summary>
+    /// Rules of one in-game day (GDD 3 and 4): day length, Kaelen's warnings, wrong-guess allowance
+    /// and the sun's path and colour. Asset: SO_GameSettings.
+    /// </summary>
+    [CreateAssetMenu(fileName = "SO_GameSettings", menuName = "Where's Dave/Game Settings")]
+    public class GameSettings : ScriptableObject
+    {
+        [Header("Day (GDD: 480 s)")]
+        [Tooltip("Length of one in-game day in real seconds; the run is lost when it runs out.")]
+        [Min(1f)] public float dayLengthSeconds = 480f;
+        [Tooltip("Kaelen's first warning, seconds after the day starts (GDD: minute 4).")]
+        [Min(0f)] public float midDayWarningAt = 240f;
+        [Tooltip("Kaelen's last warning when this many seconds are left (GDD: last 60 s).")]
+        [Min(0f)] public float finalWarningSecondsLeft = 60f;
+
+        [Header("Guesses")]
+        [Tooltip("The run is lost on this many wrong 'he is here' guesses (GDD: 3).")]
+        [Min(1)] public int maxWrongGuesses = 3;
+
+        [Header("Sun (directional light) from morning to sunset")]
+        [Tooltip("Sun height above the horizon at the start and end of the day (degrees).")]
+        public float sunElevationStart = 50f;
+        public float sunElevationEnd = 6f;
+        [Tooltip("Light yaw at the start and end (degrees). 290 = sun in the east; 470 (= 110 + 360) = sun in the west, passing south.")]
+        public float sunYawStart = 290f;
+        public float sunYawEnd = 470f;
+        [Tooltip("GDD colours: morning blue #8EC5FC to evening orange #F6A56B.")]
+        public Color morningColor = new Color(0.557f, 0.773f, 0.988f);
+        public Color eveningColor = new Color(0.965f, 0.647f, 0.420f);
+        [Tooltip("How much of the GDD colour tints the white sunlight (0 = white, 1 = full colour).")]
+        [Range(0f, 1f)] public float sunColorTint = 0.6f;
+        public float sunIntensityStart = 1.1f;
+        public float sunIntensityEnd = 0.75f;
+        [Tooltip("Sky (ambient) light strength at the start and end; dimming it lets the orange sun show at evening.")]
+        [Min(0f)] public float ambientIntensityStart = 1f;
+        [Min(0f)] public float ambientIntensityEnd = 0.55f;
+    }
+}

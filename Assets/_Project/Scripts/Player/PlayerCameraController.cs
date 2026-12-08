@@ -1,14 +1,15 @@
 // AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
 using Unity.Cinemachine;
 using UnityEngine;
+using WhereIsDave.Core;
 
 namespace WhereIsDave.Player
 {
     /// <summary>
     /// Drives the CinemachineOrbitalFollow of the player camera from look input:
     /// orbit radius, target height, pitch limits and sensitivity from PlayerSettings.
-    /// Also locks the cursor while playing; Esc (Pause) toggles the lock until the
-    /// real pause menu exists (Phase 12).
+    /// Also locks the cursor while playing. In scenes with a GameManager (Neighborhood) Esc pauses
+    /// the game and the GameManager owns the cursor; without one (TestRange) Esc toggles the lock.
     /// </summary>
     [RequireComponent(typeof(CinemachineOrbitalFollow))]
     public class PlayerCameraController : MonoBehaviour
@@ -73,7 +74,11 @@ namespace WhereIsDave.Player
             _orbital.VerticalAxis.Value = Mathf.Clamp(_orbital.VerticalAxis.Value + deltaDeg.y, settings.minPitch, settings.maxPitch);
         }
 
-        void ToggleCursor() => SetCursorLocked(Cursor.lockState != CursorLockMode.Locked);
+        void ToggleCursor()
+        {
+            if (GameManager.Current != null) return; // the GameManager pauses and frees the cursor
+            SetCursorLocked(Cursor.lockState != CursorLockMode.Locked);
+        }
 
         void SetCursorLocked(bool locked)
         {
