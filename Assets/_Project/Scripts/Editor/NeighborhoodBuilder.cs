@@ -223,17 +223,17 @@ namespace WhereIsDave.EditorTools
             s_mat = Mat("M_Greybox_Roof", new Color(0.55f, 0.3f, 0.25f)); Rect("Roof", 23.5f, 36.5f, 31.5f, 38.5f, 6f, 0.4f);
             s_mat = hedge;
             Rect("Hedge_W", 20f, 21f, 10f, 40f, 0f, 1.5f);
-            Rect("Hedge_S_West", 20f, 22f, 10f, 11f, 0f, 1.5f);
-            Rect("Hedge_S_East", 25f, 40f, 10f, 11f, 0f, 1.5f);
+            Rect("Hedge_S_West", 21f, 21.7f, 10f, 11f, 0f, 1.5f); // butts against Hedge_W, no overlap (debug.md Bug 3)
+            Rect("Hedge_S_East", 25.3f, 40f, 10f, 11f, 0f, 1.5f);
             s_mat = Mat("M_Greybox_Wood", new Color(0.6f, 0.45f, 0.3f));
-            Rect("Gate_PostW", 21.8f, 22f, 10f, 11f, 0f, 2.2f);
-            Rect("Gate_PostE", 25f, 25.2f, 10f, 11f, 0f, 2.2f);
-            Rect("Gate_Beam", 21.8f, 25.2f, 10.4f, 10.6f, 2.2f, 0.2f);
+            Rect("Gate_PostW", 21.7f, 22f, 9.9f, 11.1f, 0f, 2.2f); // posts stand proud of the hedge (Bug 3)
+            Rect("Gate_PostE", 25f, 25.3f, 9.9f, 11.1f, 0f, 2.2f);
+            Rect("Gate_Beam", 21.7f, 25.3f, 10.4f, 10.6f, 2.2f, 0.2f);
             s_mat = Mat("M_Greybox_Path", new Color(0.7f, 0.66f, 0.58f)); Rect("GardenPath", 22.5f, 24.5f, 11f, 17f, 0f, 0.03f);
             s_mat = Mat("M_Greybox_Glass", new Color(0.78f, 0.9f, 0.92f));
             Rect("Greenhouse_N", 26f, 36f, 25.9f, 26f, 0f, 3.5f);
-            Rect("Greenhouse_W", 26f, 26.1f, 18f, 26f, 0f, 3.5f);
-            Rect("Greenhouse_E", 35.9f, 36f, 18f, 26f, 0f, 3.5f);
+            Rect("Greenhouse_W", 26f, 26.1f, 18.1f, 25.9f, 0f, 3.5f);
+            Rect("Greenhouse_E", 35.9f, 36f, 18.1f, 25.9f, 0f, 3.5f);
             Rect("Greenhouse_S_West", 26f, 30f, 18f, 18.1f, 0f, 3.5f);
             Rect("Greenhouse_S_East", 32f, 36f, 18f, 18.1f, 0f, 3.5f);
             Rect("Greenhouse_S_OverDoor", 30f, 32f, 18f, 18.1f, 2.4f, 1.1f);
@@ -260,8 +260,8 @@ namespace WhereIsDave.EditorTools
             s_mat = Mat("M_Greybox_Wood", new Color(0.6f, 0.45f, 0.3f));
             Rect("Fence_N_West", 18f, 19f, -24.1f, -24f, 0f, 1f);
             Rect("Fence_N_East", 23f, 36f, -24.1f, -24f, 0f, 1f);
-            Rect("Fence_W", 18f, 18.1f, -38f, -24f, 0f, 1f);
-            Rect("Fence_E", 35.9f, 36f, -38f, -24f, 0f, 1f);
+            Rect("Fence_W", 18f, 18.1f, -37.9f, -24.1f, 0f, 1f);
+            Rect("Fence_E", 35.9f, 36f, -37.9f, -24.1f, 0f, 1f);
             Rect("Fence_S", 18f, 36f, -38f, -37.9f, 0f, 1f);
             s_mat = Mat("M_Greybox_Sand", new Color(0.9f, 0.82f, 0.6f)); Rect("Sandbox", 29f, 32f, -34f, -31f, 0f, 0.3f);
             Tree(21f, -35f);

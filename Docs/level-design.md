@@ -12,7 +12,7 @@ Built by the editor menu `Tools > Where's Dave > Phase 2 > Build Neighborhood Gr
 | :-- | :-- | :-- |
 | Park (NW) | x −38..−6, z 8..38 | Low hedge 0.8 m, entrance from the street at x −26..−18; 4 trees; bench at x −23..−21, z 23.6..24.35 |
 | Isolde's house (N) | x 0..14, z 24..34, 7 m high | Street-side balcony x 3..11, z 22..24, floor at 3.4 m, rail 0.8 m |
-| Sir Aleric's garden (NE) | x 20..40, z 10..40, hedge 1.5 m | **Garden gate** in the south hedge at x 22..25 (z 10..11) with posts + beam; path to the greenhouse; house x 24..36, z 32..38 |
+| Sir Aleric's garden (NE) | x 20..40, z 10..40, hedge 1.5 m | **Garden gate** in the south hedge, opening x 22..25 (z 10..11); posts 0.3 × 1.2 m (x 21.7..22 and 25..25.3, z 9.9..11.1) + beam, hedge pieces butt against the posts (no overlap, debug.md Bug 3); path to the greenhouse; house x 24..36, z 32..38 |
 | Greenhouse | x 26..36, z 18..26, 3.5 m high | Glass walls; door gap 2 m wide × 2.4 m high in the south wall at x 30..32 |
 | Kaelen's house (SW) | x −36..−22, z −20..−10 | Front door x −30..−28 on the north face |
 | Grocery (S) | x −8..8, z −20..−10 | Awning over the street side (z −10..−8), counter x −2..2 (for the ledger clue later); back yard with dumpster + 2 crates |
@@ -44,3 +44,4 @@ Built by the editor menu `Tools > Where's Dave > Phase 2 > Build Neighborhood Gr
 - **Greenhouse "farthest from the street"** (GDD text) vs. the sketch (stop 5 drawn close to the street): solved by putting the greenhouse behind Aleric's hedge, reachable only through the garden gate, so it is the farthest stop from the start (70 m path) while it stays in the sketch's north-east corner. "The street flows toward the garden gate": the player starts facing east, down the street to the gate.
 - Primitives instead of ProBuilder (deadline 22.12.2026): no extra package; the greybox is replaced by licensed art in Phase 14.
 - Leading the player (GDD 7): warm greenhouse light (Phase 15) and bell / meow sounds (Phase 13) are not built yet.
+- **Greybox joins (09.12.2026):** boxes must never overlap with faces on the same plane (z-fighting). Pieces butt against each other; the EditMode test `ZFightingTests` checks every scene.

@@ -16,6 +16,15 @@ Template:
 
 ---
 
+## Bug 3: Z-fighting where walls, hedges, fences and gate posts meet
+- **When I:** (user) walked the Neighborhood after Phase 3.
+- **I expected:** clean joins between the garden hedge and the gate posts.
+- **But:** the gate posts flickered in stripes against the hedge (screenshot from the user). Cause: greybox boxes overlapped with faces on exactly the same plane and facing the same way, so the GPU could not tell which one is in front (z-fighting). A new checker found **33 face pairs in 4 places**: Aleric's gate posts vs. the south hedge (posts were buried inside the hedge, same front/back faces), Aleric's hedge corner (Hedge_S_West inside Hedge_W), the 4 greenhouse wall corners, the 4 corners of Wren's garden fence. TestRange: 0.
+- **Error from the log/console:** none (visual only).
+- **My prompt:** "bazı duvar kapı birleşim yerleri iç içe geçme görüntüsü oluşturuyor onların tamamını tespit edip düzeltmeni istiyorum ... geleceğe bırakmayalım önden halledelim"
+- **The fix:** new editor tool `CoplanarFaceChecker` (menu `Tools > Where's Dave > Check Coplanar Faces (open scenes)`): compares every pair of axis-aligned cube renderers, reports same-plane, same-direction faces that overlap > 5 mm on both axes (bottom faces on the ground skipped). `NeighborhoodBuilder`: pieces now butt against each other instead of overlapping (touching faces point in opposite directions, so they never fight): Hedge_S_West x 20..22 → **21..21.7**; Hedge_S_East x 25..40 → **25.3..40**; gate posts 0.2 → **0.3 m** wide and **1.2 m** deep (z 9.9..11.1, they now stand proud of the 1 m hedge): PostW x 21.7..22, PostE x 25..25.3, beam x 21.7..25.3; greenhouse W/E walls z 18..26 → **18.1..25.9**; Wren fence W/E z −38..−24 → **−37.9..−24.1**. Gate opening (x 22..25) unchanged, so NavMesh paths stay the same.
+- **Did it work?** yes: new EditMode test `ZFightingTests` (Neighborhood + TestRange) failed before the rebuild with all 33 pairs and passed after; EditMode 28/28 (incl. all 15 NavMesh paths), PlayMode 11/11, console 0; close-up screenshot of the gate shows no flicker. Rule for future geometry (map scale-up, 10b): run the checker / test after every builder change.
+
 ## Bug 2: Camera ignores SO_PlayerSettings (pitch looked too low)
 - **When I:** (user) played TestRange after Phase 1.
 - **I expected:** camera 4 m behind, pitch from `SO_PlayerSettings`.

@@ -17,10 +17,10 @@ Written 08.12.2026 at the end of the setup session. The next chat starts here: r
 ## 0b. Deadline
 **Final submission 22.12.2026** (user, 08.12.2026). Day-by-day plan and the MUST / OPTIONAL cut list: `production_pipeline.md` → DEADLINE SCHEDULE. Cut OPTIONAL first, never MUST.
 
-## 1. Current state (08.12.2026, end of session 2)
+## 1. Current state (09.12.2026, session 3)
 - **Project:** `C:\Users\Administrator\Where is Dave`, Unity **6000.6.12f1**, URP 17.6, Input System 1.20.1, AI Navigation 2.0.17, Cinemachine 6.6, Test Framework 1.8, MCP for Unity 10.3.0.
 - **Phases 0, 1, 2 ✅.** Jump added (Space, 1 m). Living GDD: `Docs/GDD/gdd.md` (update it with every design change; change log at the top).
-- **Phase 3 built** (tracker row 3 = 🔄, waiting for the user's ✋): `SO_DaveSettings`, `DaveBrain` (Decide / Walk / Activity; Hide + GoToBowl stubs), `IStopSelector` + `RandomStopSelector`, `DaveDebugOverlay`, `PF_Dave` in Neighborhood (menu `Tools > Where's Dave > Phase 3 > ...`). EditMode 26/26, PlayMode 11/11, console 0.
+- **Phase 3 ✅** (user ✋ 09.12): `SO_DaveSettings`, `DaveBrain` (Decide / Walk / Activity; Hide + GoToBowl stubs), `IStopSelector` + `RandomStopSelector`, `DaveDebugOverlay`, `PF_Dave` in Neighborhood. Z-fighting at all greybox joins fixed (debug.md Bug 3); `ZFightingTests` + menu `Tools > Where's Dave > Check Coplanar Faces` guard every future builder change. EditMode 28/28, PlayMode 11/11, console 0.
 - **Postponed by the user:** map scale-up → pipeline row 10b (after Phase 10; ask for the size).
 - **Git:** on `main`; committed locally. The user pushes.
 - **MCP:** stdio, 127.0.0.1:6400. After a recompile the bridge can be away for a few seconds ("No Unity Editor instances found"): read `mcpforunity://editor/state` and retry.

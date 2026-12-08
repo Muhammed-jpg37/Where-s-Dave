@@ -4,6 +4,22 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 09.12.2026 · Phase 3 ✋, z-fighting fix (Bug 3)
+
+**User feedback**
+- Dave roams and decides correctly, jump feels good → Phase 3 ✅. Catching Dave does nothing yet (expected, Phase 10).
+- Gate posts flicker against the hedge (screenshot) → find and fix every case now.
+
+**Done**
+- `CoplanarFaceChecker` editor tool + menu; found 33 z-fighting face pairs in 4 places (gate posts, Aleric hedge corner, greenhouse corners, Wren fence corners). Builder coordinates fixed (see debug.md Bug 3, level-design.md), Neighborhood rebuilt (Dave and player rig kept).
+- New EditMode test `ZFightingTests` (Neighborhood + TestRange).
+
+**Verified**
+- `ZFightingTests` red before the rebuild (33 pairs), green after. EditMode 28/28, PlayMode 11/11, console 0, EditorSettings reset (Bug 1). Close-up screenshot of the gate: clean.
+
+**Next**
+- Phase 4 (GameManager + DayClock), then Phase 5 (interaction + clues + notebook data), Phase 6 prototype gate (target 10.12).
+
 ## 08.12.2026 (session 2, part 5) · Jump, living GDD, Phase 3 Dave placeholder
 
 **User decisions**
