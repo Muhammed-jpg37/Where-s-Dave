@@ -1,10 +1,11 @@
 {
     "name": "WhereIsDave.Editor",
-    "rootNamespace": "WhereIsDave.Editor",
+    "rootNamespace": "WhereIsDave.EditorTools",
     "references": [
         "WhereIsDave.Runtime",
         "Unity.InputSystem",
-        "Unity.AI.Navigation"
+        "Unity.AI.Navigation",
+        "Unity.Cinemachine"
     ],
     "includePlatforms": [
         "Editor"

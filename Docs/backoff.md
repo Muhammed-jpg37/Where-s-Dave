@@ -16,17 +16,18 @@ Written 08.12.2026 at the end of the setup session. The next chat starts here: r
 
 ## 1. Current state (08.12.2026, end of session 2)
 - **Project:** `C:\Users\Administrator\Where is Dave`, Unity **6000.6.12f1**, URP 17.6, Input System 1.20.1, AI Navigation 2.0.17, Cinemachine 6.6, Timeline 6.6, uGUI 2.6, Test Framework 1.8, MCP for Unity 10.3.0.
-- **Phase 0 built** (tracker row 0 = 🔄, waiting for the user's ✋): `_Project` folder layout, scenes `MainMenu`/`Neighborhood`/`TestRange` (Build Settings 0/1/2), asmdefs `WhereIsDave.Runtime`/`.Editor`/`.Tests.EditMode`/`.Tests.PlayMode`, `_Project/Input/IA_Player.inputactions` = project-wide actions (read actions by name via `InputSystem.actions`; names in `WhereIsDave.Core.ProjectInfo`), smoke tests EditMode 8/8 + PlayMode 3/3, console 0. Docs `PROGRESS.md`, `debug.md`, `credits.md`, `prompt_log.md` created.
-- **Leftover:** template `Assets/Scenes/SampleScene.unity` (delete refused by the agent permission system; not in Build Settings; the user deletes it).
-- **Git:** on `main`; Phase 0 committed locally. The user pushes.
-- **MCP:** working (stdio, 127.0.0.1:6400).
+- **Phase 0 ✅** (skeleton, scenes, asmdefs, IA_Player project-wide, smoke tests, docs).
+- **Phase 1 built** (tracker row 1 = 🔄, waiting for the user's ✋ on feel): `SO_PlayerSettings`, `PlayerInputReader`, `PlayerController`, `PlayerCameraController` (drives CinemachineOrbitalFollow), `PF_Player`, TestRange rig built by the editor menu `Tools > Where's Dave > Phase 1 > Build Player Prefab + TestRange Rig`. EditMode 11/11, PlayMode 7/7, console 0.
+- **Git:** on `main`; committed locally. The user pushes.
+- **MCP:** working (stdio, 127.0.0.1:6400). Screenshots: `manage_camera screenshot` with `output_folder: Temp/Captures` (must be inside the project).
 
-## 2. Next: Phase 1 (after the user's ✋ on Phase 0)
-- `SO_PlayerSettings` (walk 3.5, run 6 m/s, turn speed, interaction 2 m, camera distance 4 m, mouse sensitivity).
-- `PlayerInputReader` (reads `InputSystem.actions` map `Player` by the names in `ProjectInfo`, raises C# events) + `PlayerController` (CharacterController, camera-relative move, gravity).
-- `PF_Player` capsule; `CinemachineCamera` + `CinemachineOrbitalFollow` + `CinemachineRotationComposer` (verify the Cinemachine 6 API with `unity_reflect` first).
-- PlayMode tests: speed after 1 s of input ≈ walk / run; no input → no movement (drive input through the Input System test fixture or a fake input source).
-- After every PlayMode run: check `git diff ProjectSettings/EditorSettings.asset` (see debug.md Bug 1).
+## 2. Next: Phase 2 (after the user's ✋ on Phase 1)
+- Add the ProBuilder package (`manage_packages`), check `credits.md`.
+- Greybox the 80 × 80 m neighborhood in `Neighborhood.unity` from the GDD sketch: street, Kaelen's house (start S), grocery, Wren's house + garden, Isolde's house + balcony, Sir Aleric's greenhouse, park with bench, back-garden gate. Write coordinates into a new `Docs/level-design.md`.
+- `SO_Stop` × 5 (name, needs weights GDD 5.1, activity type, who knows it) + `StopMarker` components.
+- `NavMeshSurface` baked for a cat-sized Dave agent type; EditMode test: `NavMesh.CalculatePath` between all 5 stops.
+- Put PF_Player + the camera rig into Neighborhood (reuse/extend `PlayerRigBuilder`); consider `CinemachineDeoccluder` so the camera does not clip into houses.
+- After every PlayMode run: reset `EditorSettings.enterPlayModeOptions` (debug.md Bug 1).
 
 ## 3. Open points to remember
 - GDD inconsistencies (CALISMA_PLANI.md section 6): greenhouse finale vs. dynamic Utility AI; how "he is here" guesses work; Isolde knows two stops; the GDD still says 6000.4.1f1. Bring them up when the matching phase starts (finale → phase 10/11, guesses → 9/10).

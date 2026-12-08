@@ -24,3 +24,4 @@ Template:
 - **My prompt:** agent-found.
 - **The fix:** set `EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.None` from the editor and saved; the file is back to the committed value `0`.
 - **Did it work?** yes: `git diff` shows no change in the play-mode lines of `EditorSettings.asset`. Re-check after every PlayMode test run before committing.
+- **Seen again:** Phase 1 PlayMode run (08.12.2026) wrote `1` again; reset the same way. It is the test run (MCP / Test Framework) saving the temporary play-mode option to disk, so the reset is a standing step after each PlayMode run.

@@ -5,6 +5,7 @@
         "WhereIsDave.Runtime",
         "WhereIsDave.Editor",
         "Unity.InputSystem",
+        "Unity.Cinemachine",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

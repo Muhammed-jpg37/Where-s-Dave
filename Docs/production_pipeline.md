@@ -27,8 +27,8 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 
 | # | Phase | Stage | Status | Last update | Notes |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| 0 | Project skeleton, test scene, docs, test framework | 1 | 🔄 IN PROGRESS | 08.12.2026 | Built; EditMode 8/8, PlayMode 3/3, console 0. Waiting for user ✋. Template SampleScene still to delete (user). |
-| 1 | Player movement + third-person camera | 1 | ⬜ NOT STARTED | | |
+| 0 | Project skeleton, test scene, docs, test framework | 1 | ✅ DONE | 08.12.2026 | EditMode 8/8, PlayMode 3/3, console 0. User ✋ ("Faz 1'e geç"); SampleScene deleted by the user. |
+| 1 | Player movement + third-person camera | 1 | 🔄 IN PROGRESS | 08.12.2026 | Built; EditMode 11/11, PlayMode 7/7 (walk 3.50, run 6.00 m/s), console 0, screenshot OK. Waiting for user ✋ (feel of camera / speed). |
 | 2 | Greybox neighborhood + NavMesh | 1 | ⬜ NOT STARTED | | |
 | 3 | Dave placeholder: stops + NavMesh walking + simple FSM | 1 | ⬜ NOT STARTED | | |
 | 4 | GameManager + DayClock (480 s, sun, warnings, lose by time) | 1 | ⬜ NOT STARTED | | |

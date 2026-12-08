@@ -4,6 +4,27 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 08.12.2026 (session 2, part 2) · Phase 1: player movement + third-person camera
+
+**Done**
+- `WhereIsDave.Player.PlayerSettings` (asset `ScriptableObjects/SO_PlayerSettings`): walk 3.5, run 6 m/s, acceleration 25 m/s², turn 720 °/s, gravity -20, grounded stick -2 m/s, interaction 2 m, camera distance 4 m, camera target height 1.4 m, mouse 0.12 °/px, gamepad look 150 °/s, pitch -10..60 (start 15), invert Y off.
+- `IPlayerInputSource` (what movement/camera need from input) + `PlayerInputReader` (reads `InputSystem.actions` map Player by name; C# events InteractPressed / NotebookPressed / BowlPressed / PausePressed).
+- `PlayerController` (CharacterController; camera-relative move, MoveTowards acceleration, turns to move direction, gravity; exposes `HorizontalSpeed`, `IsRunning` for Dave's hide rule later; `Configure()` for tests/spawners).
+- `PlayerCameraController` on the Cinemachine camera: drives `CinemachineOrbitalFollow` (Sphere orbit, radius = cameraDistance, target offset = height, pitch range) from look input; locks the cursor in play, **Esc toggles the cursor lock** (temporary until the Phase 12 pause menu).
+- Editor menu `Tools > Where's Dave > Phase 1 > Build Player Prefab + TestRange Rig` (`PlayerRigBuilder`): creates the SO, greybox materials `M_Greybox_Player/Ground/Block`, `Prefabs/PF_Player` (capsule + facing marker, tag Player), and in TestRange: 60×60 m ground, wall, two boxes, 0.25 m step, 15° ramp, Player, `PlayerFollowCamera` (CinemachineCamera + OrbitalFollow + RotationComposer + PlayerCameraController), CinemachineBrain on Main Camera. Re-running replaces, never duplicates.
+
+**Verified**
+- EditMode 11/11 (new: SO has GDD values, PF_Player wired, TestRange rig wired).
+- PlayMode 7/7 (new: walk 3.50 m/s and run 6.00 m/s measured after 1 s of fake input, no drift without input + grounded, camera-relative direction + body faces move direction).
+- Play mode in TestRange: game-view screenshot shows the camera ~4 m behind and above the player; console 0 errors / 0 warnings.
+
+**Not verified (needs the user)**
+- Real mouse/keyboard feel: mouse sensitivity, camera pitch limits, run feel, step and ramp. Values are in `SO_PlayerSettings` and can be changed live in Play mode.
+- No camera collision yet (the camera can go through the wall). A `CinemachineDeoccluder` can be added in Phase 2 when real houses exist.
+
+**Next**
+- User plays TestRange ✋, then Phase 2 (greybox neighborhood + NavMesh; add ProBuilder package).
+
 ## 08.12.2026 (session 2) · Phase 0: project skeleton
 
 **Done**

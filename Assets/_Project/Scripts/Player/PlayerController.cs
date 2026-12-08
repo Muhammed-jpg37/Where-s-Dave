@@ -1,0 +1,85 @@
+// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+using UnityEngine;
+
+namespace WhereIsDave.Player
+{
+    /// <summary>
+    /// Third-person movement with a CharacterController: camera-relative walking
+    /// (walkSpeed) and running (runSpeed), smooth acceleration, turning towards the
+    /// move direction, and gravity. All numbers come from <see cref="PlayerSettings"/>.
+    /// </summary>
+    [RequireComponent(typeof(CharacterController))]
+    public class PlayerController : MonoBehaviour
+    {
+        [SerializeField] PlayerSettings settings;
+        [Tooltip("Camera used for camera-relative movement. Empty = Camera.main.")]
+        [SerializeField] Transform cameraTransform;
+
+        CharacterController _controller;
+        IPlayerInputSource _input;
+        Vector3 _horizontalVelocity;
+        float _verticalVelocity;
+
+        public PlayerSettings Settings => settings;
+        /// <summary>Current speed on the ground plane (m/s).</summary>
+        public float HorizontalSpeed => _horizontalVelocity.magnitude;
+        /// <summary>True while moving with the run button held (Dave reacts to this later).</summary>
+        public bool IsRunning { get; private set; }
+
+        void Awake()
+        {
+            _controller = GetComponent<CharacterController>();
+            _input ??= GetComponent<IPlayerInputSource>();
+            if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform;
+        }
+
+        /// <summary>Sets settings, input and camera from code (used by tests and spawners).</summary>
+        public void Configure(PlayerSettings newSettings, IPlayerInputSource input, Transform cameraOverride)
+        {
+            settings = newSettings;
+            _input = input;
+            cameraTransform = cameraOverride;
+        }
+
+        void Update()
+        {
+            if (settings == null || _input == null) return;
+            float dt = Time.deltaTime;
+
+            Vector2 move = Vector2.ClampMagnitude(_input.Move, 1f);
+            bool hasInput = move.sqrMagnitude > 0.0001f;
+            IsRunning = hasInput && _input.RunHeld;
+            float targetSpeed = move.magnitude * (IsRunning ? settings.runSpeed : settings.walkSpeed);
+
+            Vector3 desiredDir = ToWorldDirection(move);
+            _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, desiredDir * targetSpeed, settings.acceleration * dt);
+
+            if (hasInput)
+            {
+                Quaternion targetRot = Quaternion.LookRotation(desiredDir, Vector3.up);
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRot, settings.turnSpeed * dt);
+            }
+
+            if (_controller.isGrounded && _verticalVelocity < 0f) _verticalVelocity = settings.groundedStickSpeed;
+            _verticalVelocity += settings.gravity * dt;
+
+            Vector3 velocity = _horizontalVelocity + Vector3.up * _verticalVelocity;
+            _controller.Move(velocity * dt);
+        }
+
+        /// <summary>Turns stick input into a flat world direction relative to the camera's yaw.</summary>
+        Vector3 ToWorldDirection(Vector2 move)
+        {
+            Vector3 forward = Vector3.forward, right = Vector3.right;
+            if (cameraTransform != null)
+            {
+                forward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up);
+                if (forward.sqrMagnitude < 0.0001f) forward = Vector3.ProjectOnPlane(cameraTransform.up, Vector3.up);
+                forward.Normalize();
+                right = Vector3.Cross(Vector3.up, forward);
+            }
+            Vector3 dir = forward * move.y + right * move.x;
+            return dir.sqrMagnitude > 1f ? dir.normalized : dir;
+        }
+    }
+}

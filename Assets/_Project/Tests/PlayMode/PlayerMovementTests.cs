@@ -1,0 +1,117 @@
+// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+using System.Collections;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using WhereIsDave.Player;
+
+namespace WhereIsDave.Tests
+{
+    /// <summary>Phase 1: walking / running speeds, no drift without input, camera-relative direction.</summary>
+    public class PlayerMovementTests
+    {
+        class FakeInput : IPlayerInputSource
+        {
+            public Vector2 Move { get; set; }
+            public bool RunHeld { get; set; }
+            public Vector2 Look => Vector2.zero;
+            public bool LookIsPointerDelta => false;
+        }
+
+        GameObject _ground, _player, _camera;
+        PlayerSettings _settings;
+        FakeInput _input;
+        PlayerController _controller;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _ground = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            _ground.transform.position = new Vector3(0f, -0.5f, 0f);
+            _ground.transform.localScale = new Vector3(200f, 1f, 200f);
+
+            _settings = ScriptableObject.CreateInstance<PlayerSettings>(); // defaults = GDD values
+            _input = new FakeInput();
+            _camera = new GameObject("TestCamera");
+
+            _player = new GameObject("TestPlayer");
+            var cc = _player.AddComponent<CharacterController>();
+            cc.height = 1.8f; cc.radius = 0.35f; cc.center = new Vector3(0f, 0.9f, 0f);
+            _player.transform.position = new Vector3(0f, 0.05f, 0f);
+            _controller = _player.AddComponent<PlayerController>();
+            _controller.Configure(_settings, _input, _camera.transform);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            Object.Destroy(_player);
+            Object.Destroy(_ground);
+            Object.Destroy(_camera);
+            Object.Destroy(_settings);
+        }
+
+        static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);
+
+        IEnumerator MeasureSpeed(float accelerateSeconds, float sampleSeconds, System.Action<float, Vector3> result)
+        {
+            yield return new WaitForSeconds(accelerateSeconds);
+            Vector3 start = Flat(_player.transform.position);
+            float t0 = Time.time;
+            yield return new WaitForSeconds(sampleSeconds);
+            Vector3 delta = Flat(_player.transform.position) - start;
+            result(delta.magnitude / (Time.time - t0), delta);
+        }
+
+        [UnityTest]
+        public IEnumerator Walk_ReachesWalkSpeed_AfterOneSecond()
+        {
+            yield return new WaitForSeconds(0.2f); // settle on the ground
+            _input.Move = Vector2.up;
+            float speed = 0f; Vector3 delta = default;
+            yield return MeasureSpeed(1f, 0.5f, (s, d) => { speed = s; delta = d; });
+            Debug.Log($"[PLAYER_TEST] walk speed {speed:F2} m/s");
+            Assert.AreEqual(_settings.walkSpeed, speed, 0.25f);
+            Assert.AreEqual(_settings.walkSpeed, _controller.HorizontalSpeed, 0.05f);
+            Assert.IsFalse(_controller.IsRunning);
+            Assert.Greater(delta.z, 0f, "forward input should move +Z with an unrotated camera");
+        }
+
+        [UnityTest]
+        public IEnumerator Run_ReachesRunSpeed_AfterOneSecond()
+        {
+            yield return new WaitForSeconds(0.2f);
+            _input.Move = Vector2.up;
+            _input.RunHeld = true;
+            float speed = 0f;
+            yield return MeasureSpeed(1f, 0.5f, (s, d) => speed = s);
+            Debug.Log($"[PLAYER_TEST] run speed {speed:F2} m/s");
+            Assert.AreEqual(_settings.runSpeed, speed, 0.3f);
+            Assert.IsTrue(_controller.IsRunning);
+        }
+
+        [UnityTest]
+        public IEnumerator NoInput_NoHorizontalMovement()
+        {
+            yield return new WaitForSeconds(0.2f);
+            Vector3 start = Flat(_player.transform.position);
+            yield return new WaitForSeconds(1f);
+            float drift = (Flat(_player.transform.position) - start).magnitude;
+            Assert.Less(drift, 0.01f);
+            Assert.IsTrue(_player.GetComponent<CharacterController>().isGrounded, "player should stand on the ground");
+        }
+
+        [UnityTest]
+        public IEnumerator Movement_IsCameraRelative()
+        {
+            _camera.transform.rotation = Quaternion.Euler(20f, 90f, 0f); // camera looks towards +X
+            yield return new WaitForSeconds(0.2f);
+            _input.Move = Vector2.up;
+            Vector3 delta = default;
+            yield return MeasureSpeed(0.5f, 0.5f, (s, d) => delta = d);
+            Assert.Greater(delta.x, 0.5f);
+            Assert.Less(Mathf.Abs(delta.z), 0.05f);
+            Assert.Greater(Vector3.Dot(_player.transform.forward, Vector3.right), 0.99f, "body should face the move direction");
+        }
+    }
+}

@@ -1,0 +1,77 @@
+// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+using Unity.Cinemachine;
+using UnityEngine;
+
+namespace WhereIsDave.Player
+{
+    /// <summary>
+    /// Drives the CinemachineOrbitalFollow of the player camera from look input:
+    /// orbit radius, target height, pitch limits and sensitivity from PlayerSettings.
+    /// Also locks the cursor while playing; Esc (Pause) toggles the lock until the
+    /// real pause menu exists (Phase 12).
+    /// </summary>
+    [RequireComponent(typeof(CinemachineOrbitalFollow))]
+    public class PlayerCameraController : MonoBehaviour
+    {
+        [SerializeField] PlayerSettings settings;
+        [SerializeField] PlayerInputReader input;
+        [SerializeField] bool lockCursor = true;
+
+        CinemachineOrbitalFollow _orbital;
+        CinemachineRotationComposer _composer;
+
+        void Awake()
+        {
+            _orbital = GetComponent<CinemachineOrbitalFollow>();
+            _composer = GetComponent<CinemachineRotationComposer>();
+            ApplySettings();
+            _orbital.VerticalAxis.Value = settings != null ? settings.startPitch : _orbital.VerticalAxis.Value;
+        }
+
+        void OnEnable()
+        {
+            if (input != null) input.PausePressed += ToggleCursor;
+            SetCursorLocked(lockCursor);
+        }
+
+        void OnDisable()
+        {
+            if (input != null) input.PausePressed -= ToggleCursor;
+            SetCursorLocked(false);
+        }
+
+        /// <summary>Copies distance, height and pitch range from the settings asset (call again after a settings change).</summary>
+        public void ApplySettings()
+        {
+            if (settings == null || _orbital == null) return;
+            _orbital.OrbitStyle = CinemachineOrbitalFollow.OrbitStyles.Sphere;
+            _orbital.Radius = settings.cameraDistance;
+            _orbital.TargetOffset = new Vector3(0f, settings.cameraTargetHeight, 0f);
+            _orbital.VerticalAxis.Range = new Vector2(settings.minPitch, settings.maxPitch);
+            if (_composer != null) _composer.TargetOffset = new Vector3(0f, settings.cameraTargetHeight, 0f);
+        }
+
+        void Update()
+        {
+            if (settings == null || input == null) return;
+            if (lockCursor && Cursor.lockState != CursorLockMode.Locked) return; // not looking while the cursor is free
+
+            Vector2 look = input.Look;
+            Vector2 deltaDeg = input.LookIsPointerDelta
+                ? look * settings.mouseSensitivity
+                : look * (settings.gamepadLookSpeed * Time.deltaTime);
+            if (!settings.invertY) deltaDeg.y = -deltaDeg.y;
+
+            _orbital.HorizontalAxis.Value = _orbital.HorizontalAxis.ClampValue(_orbital.HorizontalAxis.Value + deltaDeg.x);
+            _orbital.VerticalAxis.Value = Mathf.Clamp(_orbital.VerticalAxis.Value + deltaDeg.y, settings.minPitch, settings.maxPitch);
+        }
+
+        void ToggleCursor() => SetCursorLocked(Cursor.lockState != CursorLockMode.Locked);
+
+        void SetCursorLocked(bool locked)
+        {
+            Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !locked;
+        }
+    }
+}
