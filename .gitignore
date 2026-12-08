@@ -73,3 +73,14 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Secrets (API keys never get committed - see GDD technical plan)
+.env
+*.env
+secrets.json
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Unity Accelerator / misc
+.vsconfig
