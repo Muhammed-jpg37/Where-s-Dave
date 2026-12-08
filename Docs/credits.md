@@ -1,0 +1,15 @@
+# WHERE'S DAVE? · Credits and Licenses
+
+Every external asset, sound, music track, font and code package used in the game, recorded at import time.
+
+| Asset | Type | Source / link | License | Used for | Added (date, by) |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| Universal Render Pipeline 17.6 | Unity package | Unity Package Manager | Unity Companion License | Rendering | 08.12.2026 (template) |
+| Input System 1.20.1 | Unity package | Unity Package Manager | Unity Companion License | Player input | 08.12.2026 (template) |
+| Cinemachine 6.6 | Unity package | Unity Package Manager | Unity Companion License | Third-person camera | 08.12.2026 |
+| AI Navigation 2.0.17 | Unity package | Unity Package Manager | Unity Companion License | NavMesh for Dave / NPCs | 08.12.2026 (template) |
+| uGUI 2.6 (incl. TextMeshPro) | Unity package | Unity Package Manager | Unity Companion License | HUD, notebook, menus | 08.12.2026 (template) |
+| MCP for Unity 10.3.0 | Editor tool (not in builds) | https://github.com/CoplayDev/unity-mcp | MIT | AI-assisted editor automation | 08.12.2026 |
+
+Art, audio and fonts: none yet (Phase 13 placeholders, Phase 14 licensed low-poly packs).
+CC0 packs keep their license file in `Docs/third_party/`.

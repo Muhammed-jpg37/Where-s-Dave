@@ -54,10 +54,12 @@ Kurallar: UIManager yalnızca GameManager olaylarını dinler. DaveBrain, NpcWit
 ```
 Assets/
   _Project/
-    Scripts/  Core/ Player/ AI/ NPC/ UI/
+    Scripts/  Core/ Player/ AI/ NPC/ UI/ Editor/   (WhereIsDave.Runtime / WhereIsDave.Editor asmdef)
     ScriptableObjects/   (SO_ önekli)
-    Scenes/   Neighborhood.unity, MainMenu.unity
+    Scenes/   MainMenu.unity (build 0), Neighborhood.unity (1), TestRange.unity (2)
     Prefabs/  (PF_ önekli)
+    Input/    IA_Player.inputactions (project-wide actions: Player + UI map)
+    Tests/    EditMode/ PlayMode/   (WhereIsDave.Tests.* asmdef)
     Art/      Models/ Textures/ Materials/
     Audio/    Music/ SFX/
   ThirdParty/

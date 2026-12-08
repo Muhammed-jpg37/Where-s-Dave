@@ -27,7 +27,7 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 
 | # | Phase | Stage | Status | Last update | Notes |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| 0 | Project skeleton, test scene, docs, test framework | 1 | ⬜ NOT STARTED | | |
+| 0 | Project skeleton, test scene, docs, test framework | 1 | 🔄 IN PROGRESS | 08.12.2026 | Built; EditMode 8/8, PlayMode 3/3, console 0. Waiting for user ✋. Template SampleScene still to delete (user). |
 | 1 | Player movement + third-person camera | 1 | ⬜ NOT STARTED | | |
 | 2 | Greybox neighborhood + NavMesh | 1 | ⬜ NOT STARTED | | |
 | 3 | Dave placeholder: stops + NavMesh walking + simple FSM | 1 | ⬜ NOT STARTED | | |
