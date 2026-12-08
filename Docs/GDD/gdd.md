@@ -17,6 +17,9 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 | 08.12.2026 | 6, 7 | Exact greybox layout and coordinates (see section 7 and `Docs/level-design.md`). The greenhouse sits behind Sir Aleric's hedge and is reached through the **garden gate**, so it is both in the sketch's corner and the farthest stop (70 m path from Kaelen's door) | Resolves the v1.0 conflict between the sketch and the text "farthest from the street" |
 | 08.12.2026 | 6, 7 | **Planned:** the neighborhood will be **enlarged** after the core mechanics work (pipeline Phase 10b). 80 × 80 m felt too small when walked. Target size is decided then | User decision (İlhan): test mechanics on the current map first |
 | 08.12.2026 | 5.1 | Dave's NavMesh agent is cat-sized: radius 0.25 m, height 0.5 m, step 0.3 m, slope 40° | Dave can walk under the balcony and through the gate |
+| 09.12.2026 | 5.1, 5.1b (new), 3, 4 | **Dave evasion ("reverse xenomorph"), layer A (Must):** cover routes via NavMesh area costs (Dave avoids the open street), senses (3 vision cones + hearing) with building / fading awareness instead of the "run within 4 m" rule, hide spots with scoring and a peek. A spooked Dave ignores the bowl; a jump landing makes noise. Research: `Docs/research/dave_evasion_report.md` | User feedback: Dave walked down the middle of the street and was too easy to find. Decided by İlhan |
+| 09.12.2026 | 5.1b, 6, 7, 10 | **Layer B (with the map scale-up, Phase 10b):** `DaveDirector` with a closeness gauge (Dave slips away when the player gets close early in the day, helps when the player is lost, gets tired at the end) and cat shortcuts only Dave can use (his "vents"). **Map size decided: 140 × 140 m** | User decision (İlhan) |
+| 09.12.2026 | 5.1b, 10 | **Layer C:** learning Dave (adapts to the player's successful tactics only). Optional, but **high priority**: last on the cut list | User decision (İlhan) |
 | 09.12.2026 | 3 Controls, 4 | **Esc pauses** the game (time scale 0, day clock stops, mouse cursor free); Esc again resumes. Replaces the temporary cursor toggle | Phase 4 (GameManager) |
 | 09.12.2026 | 4, 8 | Day timer details: Kaelen also warns at **minute 4** (240 s, from section 7) besides the last 60 s; the sun travels from east (50° high) over south to west (6° high); the GDD colours **tint** white sunlight by 60 % (full #8EC5FC looked too blue on everything), sun 1.1 → 0.75 and sky light 1.0 → 0.55 so evening reads orange. All in `SO_GameSettings` | Phase 4; checked with screenshots |
 | 09.12.2026 | 3 | When the run ends (win or lose) the game freezes; "Try again" reloads the day. Notebook knowledge carry-over arrives with the notebook (Phase 9) | Phase 4 |
@@ -82,7 +85,7 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 | Action | Key | Note |
 | :-- | :-- | :-- |
 | Move | W A S D | Walk speed 3.5 m/s, camera-relative |
-| Run | Shift (hold) | 6 m/s; Dave runs away if you are close |
+| Run | Shift (hold) | 6 m/s; **running is loud: Dave hears it from 10 m and gets spooked [v1.1]** (walking: 3 m) |
 | **Jump [v1.1]** | **Space** | **Apex 1.0 m; works 0.12 s after leaving an edge (coyote time) and if pressed 0.12 s before landing (buffer); no double jump** |
 | Look / camera | Mouse | Third-person Cinemachine camera, 4 m orbit, **start pitch 32°, range 5–70° [v1.1]** |
 | Interact | E | Inspect a clue, talk to a neighbor |
@@ -98,13 +101,13 @@ Values are starting estimates for the first prototype and will be tuned in playt
 | Mechanic | Rule | Tunable values | Edge cases |
 | :-- | :-- | :-- | :-- |
 | Movement **[v1.1 values]** | CharacterController, camera-relative, smooth acceleration, turns to the move direction | walk 3.5, run 6 m/s, acceleration 25 m/s², turn 720 °/s, gravity −20 m/s² (`SO_PlayerSettings`) | No movement without input; running only counts while moving |
-| **Jump [v1.1]** | Space jumps when grounded (or within coyote time) | jump height 1.0 m, coyote 0.12 s, buffer 0.12 s | No double jump; 1.5 m hedges cannot be jumped; jumping does not trigger Dave's hide rule (only running does) |
+| **Jump [v1.1]** | Space jumps when grounded (or within coyote time) | jump height 1.0 m, coyote 0.12 s, buffer 0.12 s | No double jump; 1.5 m hedges cannot be jumped; **[v1.1, 09.12]** a jump landing is heard by Dave within 5 m (5.1b) |
 | Day timer **[v1.1 details]** | The sun moves across the sky from morning to evening in 480 s; Kaelen warns the player at minute 4 and in the last 60 s; at 0 the run is lost ("The sun has set") | Total 480 s, warnings at 240 s and 60 s left, sun height 50° → 6°, light tint 60 %, sun 1.1 → 0.75, sky light 1.0 → 0.55 (`SO_GameSettings`) | The timer keeps running with the notebook open and stops on Esc; a big time jump still fires every warning once, in order; nothing can lose a run that is already won |
 | Clue inspection | Pressing E adds the object to the notebook as a clue; each clue has a timestamp and a location | 12 clues, interaction range 2 m | The same clue is never added twice; Dave's tracks turn "old" after 90 s |
 | Asking neighbors | The player asks "Have you seen Dave?" or shows a clue; if the clue is relevant, the neighbor gives new information | 4 neighbors, at most 3 answers each | If a neighbor never saw Dave, they say so and point to a nearby neighbor |
 | Notebook | Links clues and statements to Dave's possible stops on the map; picking a stop records the player's guess | 5 stops | Two conflicting statements are shown on the same line; the game does not say which one is true |
 | Accusation / guess | The player goes to a stop and says "he is here"; if Dave is not there, it counts as wrong | At most 3 wrong guesses | The 3rd wrong guess ends the run and Kaelen is sad |
-| Food bowl and calling | F puts a bowl on the ground; if Dave is within 6 m and hungry, he comes to the bowl | Range 6 m, bowl lasts 20 s | A full Dave does not come; if the player approaches while running, he hides |
+| Food bowl and calling | F puts a bowl on the ground; if Dave is within 6 m and hungry, he comes to the bowl | Range 6 m, bowl lasts 20 s | A full Dave does not come; **a spooked Dave does not come either [v1.1]**; if the player approaches while running, he hides |
 | Handing Dave over | With Dave at the bowl, the player gets within 2 m and presses E; Dave follows them to Kaelen's house | Follow distance 1.5 m | If the player moves too fast, Dave stays behind and must be called again |
 
 ## 5. In-game AI design
@@ -119,9 +122,9 @@ The game has two AI systems: Utility AI for Dave (the main system) and witness m
 
 **States:**
 1. **Decide:** Scores the 5 stops and picks the highest (2 s).
-2. **Walk:** Goes to the stop via the NavMesh and leaves tracks on the way (fur, paw prints).
+2. **Walk:** Goes to the stop via the NavMesh and leaves tracks on the way (fur, paw prints). **[v1.1]** He takes the *cheapest* cover route, not the shortest one (section 5.1b).
 3. **Activity:** Eats, sleeps or plays at the stop for 20 to 40 s; clue objects appear meanwhile.
-4. **Hide:** If the player runs within 4 m, Dave disappears and decides again after 15 s.
+4. **Hide:** ~~If the player runs within 4 m~~ **[v1.1]** When his awareness reaches "spooked" (5.1b), Dave runs to the best hide spot, stays 15 s, peeks, then decides again.
 5. **Go to bowl:** If the player presses F to place a bowl and Dave is hungry (hunger above 0.5), he comes to the bowl.
 
 Decide starts every cycle; Hide and Go to bowl are triggered by the player's actions.
@@ -153,7 +156,21 @@ Decide starts every cycle; Hide and Go to bowl are triggered by the player's act
 - If the NavMesh finds no path, Dave follows a fixed route list (stored in a ScriptableObject) starting from the nearest stop.
 - If all scores are below 0.2, a random stop is chosen.
 - If Dave does not move for 60 s, he is forced into the "sleep" activity and the decision loop resets.
-- If the player cannot find any trace of Dave by minute 4, Kaelen gives an extra hint.
+- If the player cannot find any trace of Dave by minute 4, Kaelen gives an extra hint (**[v1.1]** a job of the DaveDirector, 5.1b).
+
+### 5.1b [v1.1] Dave evasion: "reverse xenomorph" (decided 09.12.2026)
+Inspired by the Alien: Isolation xenomorph AI (a director that knows everything + a creature that must sense on its own + a menace gauge + vents), turned around: Dave **avoids** the player instead of hunting them. Research and full proposal: `Docs/research/dave_evasion_report.md`. All values are starting points in ScriptableObjects.
+
+**Rules that never change:** Dave never teleports and never "knows" the player's position; there is always something fair to follow (bell, meow, rustle, paw prints, a visible tail); near sunset Dave gets tired so every run stays winnable (cozy = earned, not impossible).
+
+| Layer | Part | Rule | Values (start) | Phase |
+| :-- | :-- | :-- | :-- | :-- |
+| **A (Must)** | Cover routes | NavMesh area costs for the Dave agent: he prefers hedges, walls and gardens and crosses the street short and straight | Street 6, Sidewalk 3, Cover 1, CatPath 0.8 (`SO_DaveSettings`); target: visible from the street < 30 % of his travel time | 7 |
+| **A (Must)** | Senses + awareness | Vision cones and hearing feed an awareness value that builds up and fades; walls block sight | Cones 12 m / 100°, 5 m / 220°, 1.5 m / 360°; hearing run 10 m, walk 3 m, jump landing 5 m; fade ≈ 0.2/s; Unaware < 0.3 ≤ Suspicious (stops, ears up) < 0.6 ≤ Alert (sneaks away) < 1 = Spooked (runs to hide) (`SO_DaveSenses`) | 10 |
+| **A (Must)** | Hide spots | Designer-placed spots (bush, under a bench / car, behind pots); Dave picks the one far from the player, out of sight and reachable first; peeks before leaving | Hide 15 s (GDD) | 10 |
+| **B (with 10b)** | DaveDirector | Knows both positions, only gives Dave jobs. **Closeness gauge** rises when the player is near, sees Dave or follows fresh tracks; at its peak early in the day Dave slips into a cat shortcut. If the gauge stays low, Dave stays longer, meows, shows himself, drops a track (and Kaelen's minute-4 hint). Day curve: energetic morning → tired Dave in the last 60 s (smaller senses, greenhouse rest score up for the finale) | Cooldown 25–40 s, max 2 escapes per stop visit (`SO_DaveDirector`) | 10b |
+| **B (with 10b)** | Cat shortcuts | Dave's "vents": gaps under fences, wall tops, under balconies, garden-to-garden passages; only the Dave agent can use them. Inside he is hidden, but bell / rustle sounds come from his real position and paw prints mark entries and exits; neighbors often see him at the exits | `NavMeshLink` + `CatPath` area; the 140 × 140 m map is designed around this network | 10b |
+| **C (Optional, high priority)** | Learning Dave | Adapts only to the player's **successful** tactics, never to failures: more shortcuts vs. players who chase, avoids a camped stop for 60 s, bowl hunger 0.5 → 0.6 vs. bowl spam; slow, quiet approach keeps working | Within one run only | 16 |
 
 ### 5.2 Neighbors: witness memory
 **Technique:** Each neighbor has a 10 m radius, 120 degree field of view. When Dave enters it, the neighbor records an entry: in-game time, stop name, what Dave was doing. When asked, a templated sentence is built from that entry: "I saw Dave at [place] at [time], [activity]."
@@ -169,7 +186,7 @@ Decide starts every cycle; Hide and Go to bowl are triggered by the player's act
 
 ## 6. World, story and characters
 **World:** A calm, small neighborhood of about 80 × 80 meters: one street, a grocery, a few houses, a park and a greenhouse in the back gardens. The day starts early in the morning and turns to orange light toward evening. Tone: warm, funny, non-violent.
-**[v1.1] Planned change:** after the core mechanics work, the map will be enlarged (80 × 80 m felt too small to walk). The new size is decided at pipeline Phase 10b; the layout keeps the same order of places.
+**[v1.1] Planned change:** after the core mechanics work, the map will be enlarged (80 × 80 m felt too small to walk). **Size decided 09.12.2026: 140 × 140 m** (pipeline Phase 10b); the layout keeps the same order of places and adds back alleys, garden chains and hedge corridors for Dave's cat shortcuts and hide spots (5.1b).
 
 **Story:** Kaelen's cat Dave often goes missing and usually comes home in the evening, but this time he did not. Kaelen asks the newly arrived player for help. As the player progresses, they learn that Dave is not really lost: half the neighborhood is secretly feeding him, and each person calls him by a different name. The neighbors hid this because they feared Kaelen would be jealous. The last stop is Sir Aleric's greenhouse, where Dave is sleeping among kittens, so Dave turns out to be both a father and the neighborhood's secret favorite. The game ends with Kaelen hugging Dave and forgiving her neighbors.
 
@@ -286,13 +303,13 @@ Every screen uses a cream background, dark brown text and rounded buttons. Wiref
 | Priority | Content |
 | :-- | :-- |
 | Must have (playable at the final) | One neighborhood level; Dave's Utility AI (4 needs, 5 stops, NavMesh); 4 neighbor NPCs with witness memory; 12 clues; templated dialogue; clue notebook; day timer; win/lose screens; basic sound and music |
-| Should have | Wrong-guess system, calling with a food bowl, sunlight cycle, Dave's hiding behavior, settings menu |
-| Nice to have | LLM-powered neighbor dialogue (with fallback to templated dialogue), a second area, a kitten finale scene, gamepad support (**basic bindings already done [v1.1]**) |
+| Should have | Wrong-guess system, calling with a food bowl, sunlight cycle, Dave's hiding behavior, settings menu, **[v1.1]** DaveDirector + cat shortcuts with the 140 × 140 m map (5.1b layer B) |
+| Nice to have | **[v1.1] Learning Dave (5.1b layer C, high priority)**, LLM-powered neighbor dialogue (with fallback to templated dialogue), a second area, a kitten finale scene, gamepad support (**basic bindings already done [v1.1]**) |
 | **Added [v1.1]** | Jump (done 08.12.2026); bigger map (Phase 10b) |
 
 **Out of scope:** combat, inventory management, multiplayer, cars/traffic, realistic cat simulation.
 
-**[v1.1] Cut order if time runs out** (from `Docs/production_pipeline.md`): LLM dialogue → Effekseer FX (use Particle System) → material-maker textures → meshoptimizer LOD → 4 Dave animations (keep 2) → gamepad polish → settings extras (keep volume + mouse) → Kaelen hint polish → track-aging visuals → day-cycle color polish. Never cut a Must.
+**[v1.1] Cut order if time runs out** (from `Docs/production_pipeline.md`): LLM dialogue → Effekseer FX (use Particle System) → material-maker textures → meshoptimizer LOD → 4 Dave animations (keep 2) → gamepad polish → settings extras (keep volume + mouse) → Kaelen hint polish → track-aging visuals → day-cycle color polish → **learning Dave (layer C, cut last) [v1.1]**. Never cut a Must; evasion layer A is a Must (5.1b).
 
 ## 11. References
 Web sources were last checked on 3 November 2026.

@@ -1,6 +1,6 @@
 # Rapor: Alien: Isolation'daki Xenomorph AI → Dave için "kaçan" yapay zekâ
 
-**Tarih:** 09.12.2026 · **Hazırlayan:** Claude (Opus 5.5), İlhan'ın isteğiyle · **Durum:** ÖNERİ, kullanıcı kararı bekleniyor (GDD henüz değişmedi)
+**Tarih:** 09.12.2026 · **Hazırlayan:** Claude (Opus 5.5), İlhan'ın isteğiyle · **Durum:** ✅ ONAYLANDI (İlhan, 09.12.2026). A → Faz 7 + 10 (mutlaka); B → büyük harita ile Faz 10b; C → vakit kalırsa ama yüksek öncelikli (kesme listesinde en son); harita 140×140 m. GDD bölüm 5.1b'ye işlendi.
 
 **İstek:** "Dave biraz fazla belli yollardan gidiyor, sokağın ortasından yürüyor, bulması kolay. Alien: Isolation'daki xenomorph'un haritada nasıl çalıştığını ve oyuncuyu takip sistemini araştır. Bunu takip değil kaçma olarak oyunumuza nasıl entegre edebileceğimizi düşün. Haritayı büyüteceğimiz için daha işlevli olur."
 

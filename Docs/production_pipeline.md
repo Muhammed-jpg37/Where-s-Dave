@@ -30,19 +30,19 @@ Phases 0-6                  Phases 7-13                     Phases 14-17
 | 08.12 (Tue) | Phase 1 camera fix, **Phase 2** greybox + NavMesh | ✋ walk the map |
 | 09.12 (Wed) | **Phase 3** Dave placeholder FSM, **Phase 4** GameManager + DayClock | ✋ Dave walks, day ends |
 | 10.12 (Thu) | **Phase 5** interaction + clues + notebook data, **Phase 6** 🏁 prototype gate | ✋ prototype sign-off |
-| 11.12–12.12 | **Phase 7** Utility AI (needs, scoring, tracks, signals) | ✋ AI gate |
+| 11.12–12.12 | **Phase 7** Utility AI (needs, scoring, tracks, signals) + **evasion A1** cover routes (NavMesh area costs) | ✋ AI gate |
 | 13.12 (Sun) | **Phase 8** witness memory + templated dialogue | ✋ |
 | 14.12–15.12 | **Phase 9** HUD, notebook UI, dialogue UI (+ UI list for Özgür) | ✋ |
-| 16.12 (Wed) | **Phase 10** guesses, bowl, hiding, follow, win / lose; then **10b** map scale-up (ask the user for the size) | ✋ full loop |
-| 17.12 (Thu) | **Phase 11** fallbacks + Kaelen hints + restart, **Phase 12** menus | ✋ |
-| 18.12 (Fri) | **Phase 13** 🏁 content gate: placeholder sound/music, first playtest | ✋ playtest notes |
-| 19.12 (Sat) | **Phase 14** art (one low-poly pack family), **Phase 15** light + minimal FX | ✋ |
-| 20.12 (Sun) | **Phase 16** balance (SO values) + bug fixing | ✋ playtest 2 |
+| 16.12 (Wed) | **Phase 10** guesses, bowl, follow, win / lose + **evasion A2/A3** (senses, awareness, hide spots) | ✋ full loop |
+| 17.12 (Thu) | **Phase 10b** map scale-up to **140 × 140 m** + **evasion layer B** (DaveDirector, cat shortcuts) | ✋ Dave hard to spot, still winnable |
+| 18.12 (Fri) | **Phase 11** fallbacks + Kaelen hints + restart, **Phase 12** menus | ✋ |
+| 19.12 (Sat) | **Phase 13** 🏁 content gate (placeholder sound/music, first playtest), **Phase 14** art (one low-poly pack family) | ✋ playtest notes |
+| 20.12 (Sun) | **Phase 15** light + minimal FX, **Phase 16** balance (SO values) + bug fixing (+ **evasion C** if time) | ✋ playtest 2 |
 | 21.12 (Mon) | **Phase 17** 🏁 Windows build + submission package (build, prompt log, credits, GDD) | ✋ exe tested |
 | 22.12 (Tue) | Buffer + submission | |
 
-**MUST (never cut):** player + camera; neighborhood with 5 stops + NavMesh; Dave Utility AI (needs, scoring, activity) with debug view; 4 neighbors with witness memory + reliability rules + templated dialogue; clues + notebook (clues, statements, guesses); HUD (sun clock, paws, prompt); guesses (3 wrong = lose), day timer loss, food bowl, follow to Kaelen = win; fallbacks (no path, low scores, stuck); restart keeping notebook; main / pause / game over / win screens; Windows build; `prompt_log.md`, `credits.md`, AI comments in every script.
-**OPTIONAL (cut in this order):** LLM dialogue → Effekseer FX (use Particle System) → material-maker textures → meshoptimizer LOD → 4 Dave animations (keep 2) → gamepad polish → settings menu extras (keep volume + mouse) → Kaelen minute-4 hint polish → tracks aging visuals → day-cycle color polish.
+**MUST (never cut):** player + camera; neighborhood with 5 stops + NavMesh; Dave Utility AI (needs, scoring, activity) with debug view; 4 neighbors with witness memory + reliability rules + templated dialogue; clues + notebook (clues, statements, guesses); HUD (sun clock, paws, prompt); guesses (3 wrong = lose), day timer loss, food bowl, follow to Kaelen = win; fallbacks (no path, low scores, stuck); restart keeping notebook; main / pause / game over / win screens; **Dave evasion layer A** (cover routes, senses + awareness, hide spots; decided 09.12.2026); Windows build; `prompt_log.md`, `credits.md`, AI comments in every script.
+**OPTIONAL (cut in this order):** LLM dialogue → Effekseer FX (use Particle System) → material-maker textures → meshoptimizer LOD → 4 Dave animations (keep 2) → gamepad polish → settings menu extras (keep volume + mouse) → Kaelen minute-4 hint polish → tracks aging visuals → day-cycle color polish → **learning Dave (evasion layer C, high priority: cut last)**. Evasion layer B is part of Phase 10b, not on this list.
 
 ## PROGRESS TRACKER
 Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED`. When resuming, start from the first row that is not `✅`.
@@ -53,20 +53,20 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | 1 | Player movement + third-person camera | 1 | ✅ DONE | 08.12.2026 | EditMode 11/11, PlayMode 7/7 (walk 3.50, run 6.00 m/s). Camera pitch 32° after user feedback (debug.md Bug 2). |
 | 2 | Greybox neighborhood + NavMesh | 1 | ✅ DONE | 08.12.2026 | Built (primitives, no ProBuilder); 5 SO_Stop, Dave agent, NavMesh: 15/15 paths complete; EditMode 20/20, PlayMode 7/7, console 0; top-down + player screenshots. User ✋ 08.12.2026: OK for testing mechanics, but too small → Phase 10b. |
 | 3 | Dave placeholder: stops + NavMesh walking + simple FSM | 1 | ✅ DONE | 09.12.2026 | Built: SO_DaveSettings, DaveBrain (Decide/Walk/Activity; Hide/GoToBowl stubs), IStopSelector + RandomStopSelector, DaveDebugOverlay, PF_Dave in Neighborhood. User ✋ 09.12 (Dave roams correctly, jump feels good). Also fixed z-fighting at all greybox joins (debug.md Bug 3, `ZFightingTests`). EditMode 28/28, PlayMode 11/11. |
-| 4 | GameManager + DayClock (480 s, sun, warnings, lose by time) | 1 | 🔄 IN PROGRESS | 09.12.2026 | Built: SO_GameSettings, DayTimer (pure C#), DayClock, DaySunLight, GameManager (Playing/Paused/Won/Lost, Esc pause, wrong guesses, win/lose events, restart), GameDebugOverlay (+60 s / wrong guess / win buttons in pause), menu Phase 4. EditMode 35/35, PlayMode 16/16, screenshots morning / evening / sunset. Waiting for user ✋. |
+| 4 | GameManager + DayClock (480 s, sun, warnings, lose by time) | 1 | ✅ DONE | 09.12.2026 | Built: SO_GameSettings, DayTimer (pure C#), DayClock, DaySunLight, GameManager (Playing/Paused/Won/Lost, Esc pause, wrong guesses, win/lose events, restart), GameDebugOverlay (+60 s / wrong guess / win buttons in pause), menu Phase 4. EditMode 35/35, PlayMode 16/16, screenshots morning / evening / sunset. User ✋ 09.12 ("iyi gibi duruyor"). |
 | 5 | Interaction + clues + notebook data | 1 | ⬜ NOT STARTED | | |
 | 6 | 🏁 Prototype gate | 1 | ⬜ NOT STARTED | | |
-| 7 | Dave Utility AI (needs, scoring, tracks, activity signals) | 2 | ⬜ NOT STARTED | | |
+| 7 | Dave Utility AI (needs, scoring, tracks, activity signals) + evasion A1 | 2 | ⬜ NOT STARTED | | **+ Evasion A1 (decided 09.12):** NavMesh area types Street / Sidewalk / Cover / CatPath, Dave area costs 6 / 3 / 1 / 0.8 from `SO_DaveSettings`; PlayMode exposure test (Dave visible from the street < 30 % of travel time). Spec: GDD 5.1b, `Docs/research/dave_evasion_report.md` 3.1. |
 | 8 | Neighbor witness memory + templated dialogue | 2 | ⬜ NOT STARTED | | |
 | 9 | HUD, notebook UI, dialogue UI | 2 | ⬜ NOT STARTED | | |
-| 10 | Guesses, food bowl, hiding, follow, win / lose flow | 2 | ⬜ NOT STARTED | | |
-| 10b | Map scale-up (bigger neighborhood; user: 80 × 80 m feels too small) | 2 | ⬜ NOT STARTED | | Postponed by the user 08.12.2026: "first set up the core mechanics on the current map, then enlarge". Do it right after Phase 10 (full loop works). Scale coordinates in `NeighborhoodBuilder` + `level-design.md`, re-bake, re-run all tests, re-check balance (distance term 0.02/m, day 480 s). Ask the user for the target size then. |
+| 10 | Guesses, food bowl, hiding, follow, win / lose flow + evasion A2/A3 | 2 | ⬜ NOT STARTED | | **+ Evasion A2/A3 (decided 09.12):** `DaveSenses` + `SO_DaveSenses` (3 cones, hearing, awareness build / fade, 4 levels) replace the "run within 4 m" hide rule; spooked Dave ignores the bowl; `HideSpot` markers + scoring + peek. Spec: GDD 5.1b, report 3.2–3.3. |
+| 10b | Map scale-up to **140 × 140 m** + evasion layer B | 2 | ⬜ NOT STARTED | | Postponed by the user 08.12.2026: "first set up the core mechanics on the current map, then enlarge". **Size decided 09.12: 140 × 140 m.** Do it right after Phase 10. New layout in `NeighborhoodBuilder` + `level-design.md` with back alleys, garden chains, hedge corridors; **evasion B (decided 09.12):** cat shortcuts (`NavMeshLink`, `CatPath` area, Dave only, sounds + paw prints at entries / exits) and `DaveDirector` + `SO_DaveDirector` (closeness gauge, cooldown 25–40 s, max 2 escapes per stop visit, help when the player is lost, tired Dave in the last 60 s). Re-bake, re-run all tests incl. `ZFightingTests`, re-check balance (distance term 0.02/m, day 480 s). Spec: GDD 5.1b, report 3.4–3.5. |
 | 11 | Fallbacks + Kaelen hints + day restart with kept notebook | 2 | ⬜ NOT STARTED | | |
 | 12 | Menus, pause, settings, game over / win screens | 2 | ⬜ NOT STARTED | | |
 | 13 | 🏁 Content gate (sound + music placeholders, first playtest) | 2 | ⬜ NOT STARTED | | |
 | 14 | Art integration (licensed low-poly packs, Dave/NPC models, animations) | 3 | ⬜ NOT STARTED | | |
 | 15 | Light & effects (day cycle colors, z-particles, clue sparkle) | 3 | ⬜ NOT STARTED | | |
-| 16 | Balance from playtests (SO values only) + bug fixing | 3 | ⬜ NOT STARTED | | |
+| 16 | Balance from playtests (SO values only) + bug fixing (+ evasion C if time) | 3 | ⬜ NOT STARTED | | Target first-try win rate ≈ 60–70 %. **Evasion C (optional, high priority, decided 09.12):** learning Dave from the player's successful tactics only (report 3.6). |
 | 17 | 🏁 Final build (Windows), submission package | 3 | ⬜ NOT STARTED | | |
 
 ---

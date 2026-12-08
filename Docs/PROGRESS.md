@@ -4,6 +4,20 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 09.12.2026 (end of session 3) · User decisions: Phase 4 ✋, Dave evasion approved
+
+**User decisions**
+- Phase 4 ✅ ("iyi gibi duruyor").
+- Dave evasion: layer A into Phases 7 (A1 cover routes) and 10 (A2 senses + awareness, A3 hide spots) as MUST; layer B (DaveDirector + cat shortcuts) together with the big map in Phase 10b; layer C (learning Dave) optional but high priority (last on the cut list); map size 140 × 140 m.
+
+**Done (docs only)**
+- Living GDD: new section 5.1b + changed rows (Run, Jump, Food bowl, Walk, Hide, fallbacks, world size, MoSCoW, cut order) + 3 change-log rows.
+- Pipeline: rows 4 ✅, 7, 10, 10b, 16 extended; MUST / cut list; day schedule shifted (10b + B on 17.12, Phases 13 + 14 on 19.12, 15 + 16 on 20.12).
+- CALISMA_PLANI: `SO_DaveSenses`, `SO_DaveDirector`, area costs in `SO_DaveSettings`; level-design: 10b size; report status "approved"; backoff rewritten (next: Phase 5).
+
+**Next**
+- Next session: Phase 5 (interaction + clues + notebook data), Phase 6 gate on 10.12.
+
 ## 09.12.2026 · Research: "reverse xenomorph" evasion for Dave (proposal)
 
 **User feedback:** Dave walks down the middle of the street and is too easy to find; research the Alien: Isolation xenomorph AI and turn it into an evasion system (useful for the bigger map).
