@@ -14,11 +14,12 @@ General working rules: the user-level skill **`game-dev-workflow`** (`~/.claude/
 - `Docs/backoff.md` FIRST (session handoff: hard rules, current state, next phase)
 - `Docs/production_pipeline.md` (phases + PROGRESS TRACKER: what to build next)
 - `Docs/CALISMA_PLANI.md` (work plan from the GDD: architecture, ScriptableObjects, weeks 9–14, open GDD questions)
-- Source GDD: `MetinGiriniz_Midterm_GDD.pdf` (on the user's Desktop; the course master)
+- **Living GDD: `Docs/GDD/gdd.md`** (v1.1+, with change log; diagrams in `Docs/GDD/images/`). The midterm master v1.0 is `Docs/GDD/MetinGiriniz_Midterm_GDD_v1.0.pdf` (copy of the Desktop PDF).
 - Later, as they are created: `Docs/PROGRESS.md`, `Docs/debug.md`, `Docs/credits.md`, `Docs/prompt_log.md`
 
 ## Rules
 - Answer in Turkish; plan first, report each step (see the skill).
+- **GDD rule (user decision 08.12.2026):** whenever we leave or extend the midterm design (new mechanic, changed value, changed layout, changed process), update `Docs/GDD/gdd.md` in the same task: change the section, mark it **[v1.1]** (or the next version), and add a change-log row (date, section, change, why). The user pushes it with the rest.
 - **User decision 08.12.2026:** İlhan and Claude build the WHOLE game (all roles); teammates are on another project. Only Özgür may make some UI later: when UI phases come, prepare a list of the UI pieces he needs.
 - **Git (user decision 08.12.2026):** commit directly to `main` from the command line after every working step. **Never push** — the user pushes himself. `main` must always open and run.
 - **No full-screen desktop control** (computer use) for routine work like git or editor clicks: it takes over the user's PC. Use the shell and Unity MCP; ask the user if something truly needs the UI.
