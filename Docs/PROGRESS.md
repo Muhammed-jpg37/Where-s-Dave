@@ -4,6 +4,20 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 09.12.2026 · Research: "reverse xenomorph" evasion for Dave (proposal)
+
+**User feedback:** Dave walks down the middle of the street and is too easy to find; research the Alien: Isolation xenomorph AI and turn it into an evasion system (useful for the bigger map).
+
+**Done**
+- Web research (Tommy Thompson's two Game Developer articles on the Alien: Isolation AI, GDC 2015 talk page, interviews).
+- Report `Docs/research/dave_evasion_report.md` (Turkish): the xenomorph's two brains, menace gauge, unlockable behaviours, senses and search; mapped to Dave as layers A (cover routes via NavMesh area costs, senses + awareness, hide spots; MUST), B (DaveDirector closeness gauge + cat shortcuts with the 10b map; SHOULD), C (learning Dave; COULD); GDD rows that would change; schedule; tests; risks; 4 decision questions.
+- `Docs/backoff.md` rewritten for the next session (proposal summary, what to ask first).
+
+**Not done on purpose:** no GDD / code change until the user approves the proposal.
+
+**Next**
+- User answers: Phase 4 ✋ and the proposal questions; then Phase 5.
+
 ## 09.12.2026 · Phase 4 GameManager + DayClock
 
 **Done**
