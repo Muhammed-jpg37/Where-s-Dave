@@ -20,6 +20,8 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 | 08.12.2026 | Production | **Deadline 22.12.2026**; day-by-day plan replaces the week 9–14 table (see "Production schedule"). İlhan + Claude build all roles; teammates are on another project; Özgür may make some UI | User decision (İlhan) |
 | 08.12.2026 | Technical setup | Branching: commits go **directly to `main`** from the command line after every working step; İlhan pushes. (v1.0: feature branches + pull requests) | User decision; only two people work in the repo |
 | 08.12.2026 | Technical setup | Greybox is built from Unity primitives by editor menu scripts (no ProBuilder package) | Deadline; replaced by licensed art in Phase 14 |
+| 08.12.2026 | 5.1 | **New values for Dave's movement** (not in v1.0): walk 2 m/s, flee (hide) 5 m/s, arrives within 0.75 m of a stop, turn 540 °/s, acceleration 10 m/s²; optional random seed (0 = new route each run) for tests and debugging. All in `SO_DaveSettings` | Needed by the NavMeshAgent; tune in playtests |
+| 08.12.2026 | 5.1 | Placeholder stop choice until the Utility AI exists: random stop other than the current one. The decision logic sits behind one interface so the Utility AI replaces it without touching the state machine | Build order: state machine first (Phase 3), Utility AI in Phase 7 |
 | 08.12.2026 | Technical setup | Extra folders: `_Project/Input` (IA_Player), `_Project/Tests` (EditMode / PlayMode), `Scripts/Editor`; extra scene `TestRange` for mechanics tests | Testing rule: mechanics are tested in a test scene first |
 
 ---
@@ -132,6 +134,12 @@ Decide starts every cycle; Hide and Go to bowl are triggered by the player's act
 | 5 | Sir Aleric's greenhouse | sleep 0.9, sociability 0.5 | Sleep | Sir Aleric |
 
 **[v1.1]** Data: one `SO_Stop_*` asset per stop (`ScriptableObjects/Stops`), placed in the level by a `StopMarker`. Dave's NavMesh agent type "Dave": radius 0.25 m, height 0.5 m, step 0.3 m, slope 40°.
+
+**[v1.1] Movement values (`SO_DaveSettings`):** walk 2 m/s, flee 5 m/s (hide), arrival distance 0.75 m, turn 540 °/s, acceleration 10 m/s², decide 2 s, activity 20–40 s, hide 4 m / 15 s, bowl 6 m / hunger > 0.5, stuck 60 s, random seed 0 (= new route each run).
+
+**[v1.1] Implementation:** `DaveBrain` runs the state machine; the stop choice is an `IStopSelector` (Phase 3: random placeholder, Phase 7: Utility AI scoring). A developer overlay shows state, target, time left and remaining path (debug builds only).
+
+![Dave placeholder (greybox), walking to Wren's garden](images/dave_placeholder.png)
 
 **Why this is fun and believable:**
 - Dave's needs follow a real rule, so the player can spot a pattern and predict, for example "he gets hungry toward noon, so he goes to the grocery".

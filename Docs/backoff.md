@@ -19,14 +19,16 @@ Written 08.12.2026 at the end of the setup session. The next chat starts here: r
 
 ## 1. Current state (08.12.2026, end of session 2)
 - **Project:** `C:\Users\Administrator\Where is Dave`, Unity **6000.6.12f1**, URP 17.6, Input System 1.20.1, AI Navigation 2.0.17, Cinemachine 6.6, Test Framework 1.8, MCP for Unity 10.3.0.
-- **Phase 0 ✅, Phase 1 ✅** (player + camera; pitch 32° after user feedback, debug.md Bug 2).
-- **Phase 2 built** (tracker row 2 = 🔄, waiting for the user's ✋ walking the map): Neighborhood greybox from the GDD sketch, 5 `SO_Stop`, `StopMarker`, `LevelAnchor`, Dave NavMesh agent type + baked NavMesh, player rig with deoccluder. Rebuild with `Tools > Where's Dave > Phase 2 > Build Neighborhood Greybox + NavMesh`. Coordinates: `Docs/level-design.md`. EditMode 20/20, PlayMode 7/7, console 0.
+- **Phases 0, 1, 2 ✅.** Jump added (Space, 1 m). Living GDD: `Docs/GDD/gdd.md` (update it with every design change; change log at the top).
+- **Phase 3 built** (tracker row 3 = 🔄, waiting for the user's ✋): `SO_DaveSettings`, `DaveBrain` (Decide / Walk / Activity; Hide + GoToBowl stubs), `IStopSelector` + `RandomStopSelector`, `DaveDebugOverlay`, `PF_Dave` in Neighborhood (menu `Tools > Where's Dave > Phase 3 > ...`). EditMode 26/26, PlayMode 11/11, console 0.
+- **Postponed by the user:** map scale-up → pipeline row 10b (after Phase 10; ask for the size).
 - **Git:** on `main`; committed locally. The user pushes.
 - **MCP:** stdio, 127.0.0.1:6400. After a recompile the bridge can be away for a few seconds ("No Unity Editor instances found"): read `mcpforunity://editor/state` and retry.
 
-## 2. Next: Phase 3 + Phase 4 (target 09.12.2026)
-- **Phase 3 Dave placeholder:** `SO_DaveSettings` (decide 2 s, activity 20–40 s, walk/run speeds, hide distance 4 m / 15 s, stuck 60 s, arrival radius), `DaveBrain` FSM skeleton (Decide → Walk → Activity; Hide / GoToBowl stubs) using `NavMeshAgent` with agent type "Dave" (`NeighborhoodBuilder.FindDaveAgentTypeId()`), random stop for now from `StopMarker.Active`; orange capsule `PF_Dave`; debug overlay (state, target, needs); PlayMode test with a short-timing SO instance.
-- **Phase 4:** `GameManager` (Playing / Paused / Won / Lost, C# events), `DayClock` (480 s, warnings 240 s and last 60 s, stops on pause), `SO_GameSettings`, sun rotation + colour #8EC5FC → #F6A56B; EditMode test with a fake time source.
+## 2. Next: Phase 4 + Phase 5 (target 09.12.2026), Phase 6 gate (10.12)
+- **Phase 4:** `SO_GameSettings` (day 480 s, warnings at 240 s and last 60 s, max wrong guesses 3), `GameManager` (Playing / Paused / Won / Lost, C# events; Esc pause sets timeScale 0 and replaces the temporary cursor toggle in `PlayerCameraController`), `DayClock` (elapsed game time, events, stops on pause, keeps running with notebook), sun rotation + colour #8EC5FC → #F6A56B; EditMode tests with a fake time source.
+- **Phase 5:** `Interactor` (2 m sphere check from `SO_PlayerSettings.interactionRange`, prompt event), `IInteractable`, `ClueObject`, `SO_Clue` × 12 (texts from the GDD clue list as placeholders until İlhan writes them), `Notebook` data model (clues with time + place, statements, guesses; no duplicates); tests.
+- Dave's `DaveBrain.SetStopSelector()` is where the Phase 7 Utility AI plugs in; `StartHide()` / `StartGoToBowl()` are the Phase 10 entry points.
 - After every PlayMode run: reset `EditorSettings.enterPlayModeOptions` (debug.md Bug 1).
 
 ## 3. Open points to remember

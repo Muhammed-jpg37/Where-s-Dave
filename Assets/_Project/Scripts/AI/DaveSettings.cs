@@ -1,0 +1,48 @@
+// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+using UnityEngine;
+
+namespace WhereIsDave.AI
+{
+    /// <summary>
+    /// All tunable values of Dave's movement and state machine (GDD 5.1). Asset: SO_DaveSettings.
+    /// Need values for the Utility AI come in Phase 7 (SO_DaveNeeds).
+    /// </summary>
+    [CreateAssetMenu(fileName = "SO_DaveSettings", menuName = "Where's Dave/Dave Settings")]
+    public class DaveSettings : ScriptableObject
+    {
+        [Header("State timings (s)")]
+        [Tooltip("Decide state: time spent scoring stops before walking (GDD: 2 s).")]
+        [Min(0f)] public float decideDuration = 2f;
+        [Tooltip("Activity at a stop lasts a random time between min and max (GDD: 20-40 s).")]
+        [Min(0f)] public float activityDurationMin = 20f;
+        [Min(0f)] public float activityDurationMax = 40f;
+
+        [Header("Movement (NavMeshAgent)")]
+        [Tooltip("Normal walking speed between stops (m/s).")]
+        [Min(0.1f)] public float walkSpeed = 2f;
+        [Tooltip("Speed when running away to hide (m/s).")]
+        [Min(0.1f)] public float fleeSpeed = 5f;
+        [Min(1f)] public float angularSpeed = 540f;
+        [Min(0.1f)] public float acceleration = 10f;
+        [Tooltip("Dave counts as arrived when this close to the stop (m).")]
+        [Min(0.05f)] public float arrivalDistance = 0.75f;
+
+        [Header("Player reactions (used from Phase 10)")]
+        [Tooltip("Dave hides if the player runs within this distance (GDD: 4 m).")]
+        [Min(0f)] public float hideTriggerDistance = 4f;
+        [Tooltip("Dave stays hidden this long, then decides again (GDD: 15 s).")]
+        [Min(0f)] public float hideDuration = 15f;
+        [Tooltip("Dave comes to the bowl only when hunger is above this (GDD: 0.5).")]
+        [Range(0f, 1f)] public float bowlHungerThreshold = 0.5f;
+        [Tooltip("The bowl works only if Dave is within this distance (GDD: 6 m).")]
+        [Min(0f)] public float bowlRange = 6f;
+
+        [Header("Fallbacks (used from Phase 11)")]
+        [Tooltip("If Dave does not move for this long he is forced to sleep (GDD: 60 s).")]
+        [Min(1f)] public float stuckTimeout = 60f;
+
+        [Header("Randomness")]
+        [Tooltip("0 = a new random route every run; any other value repeats the same run (tests, debugging).")]
+        public int randomSeed = 0;
+    }
+}

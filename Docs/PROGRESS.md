@@ -4,6 +4,32 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 08.12.2026 (session 2, part 5) · Jump, living GDD, Phase 3 Dave placeholder
+
+**User decisions**
+- Map feels too small → enlarge **after** the core mechanics work (pipeline row **10b**, after Phase 10; ask for the size then). Test mechanics on the current map first.
+- New mechanic **jump** (Space).
+- Every design change beyond the midterm GDD goes into the living GDD `Docs/GDD/gdd.md` (+ change log) in the same task (rule in CLAUDE.md + memory).
+
+**Done**
+- Jump: `IA_Player` Jump (Space / gamepad South; gamepad Interact moved to North), `PlayerSettings` jumpHeight 1.0 m, coyote 0.12 s, buffer 0.12 s, `PlayerController.UpdateJump`, `IsGrounded`, `Jumped` event.
+- Living GDD `Docs/GDD/gdd.md`: the whole midterm GDD in Markdown with all v1.1 changes marked and a change log; diagrams in `Docs/GDD/images/`; the v1.0 PDF copied next to it.
+- Phase 3: `DaveSettings` (SO_DaveSettings, GDD timings + new movement values), `DaveBrain` state machine (Decide 2 s → Walk → Activity 20–40 s → Decide; `StartHide()` / `StartGoToBowl()` stubs for Phase 10; events `StateChanged`, `ArrivedAtStop`; snaps to Dave's NavMesh), `IStopSelector` + `RandomStopSelector` (Phase 7 plugs the Utility AI in here), `DaveDebugOverlay` (debug builds only), `PF_Dave` (orange placeholder cat, red collar, NavMeshAgent with the Dave agent type), menu `Tools > Where's Dave > Phase 3 > Build Dave Prefab + Place In Neighborhood` (Dave starts next to stop 1).
+- Fixed 3 deprecation warnings (FindObjectsSortMode, DEVELOPMENT_BUILD → `Debug.isDebugBuild`).
+
+**Verified**
+- EditMode 26/26 (new: SO_DaveSettings = GDD values + seed 0, PF_Dave agent type + settings, selector never picks the current stop / covers all others / null when nothing to pick / same seed = same route).
+- PlayMode 11/11 (new: jump apex 0.98 m + landing, no double jump; Dave with fast test timings reaches 3 stops — balcony → grocery → park — through Decide → Walk → Activity → Decide, arrives within the arrival distance; Hide waits then decides).
+- Play with the real asset: Dave decided in 2 s, walked 2 m/s to Wren's garden, arrived 0.5 m from the stop, Activity 23 s. Screenshots: overlay in the game view, Dave close-up. Console 0.
+
+**Not verified (needs the user)**
+- Watching Dave for a few minutes in the editor (route feel, speed 2 m/s); jump feel with real input.
+
+**Next**
+- User ✋ on Phase 3, then Phase 4 (GameManager + DayClock), Phase 5 (interaction + clues + notebook data), Phase 6 prototype gate (target 09.–10.12).
+
+---
+
 ## 08.12.2026 (session 2, part 4) · Phase 2: greybox neighborhood + NavMesh
 
 **Done**
