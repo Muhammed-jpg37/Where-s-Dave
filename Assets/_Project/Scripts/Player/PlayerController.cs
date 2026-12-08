@@ -33,6 +33,13 @@ namespace WhereIsDave.Player
             if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform;
         }
 
+        void Start()
+        {
+            // Checked in Start (not Awake) so code that calls Configure() right after AddComponent is not reported.
+            if (settings == null) Debug.LogError("[PlayerController] No PlayerSettings assigned; the player will not move.", this);
+            if (_input == null) Debug.LogError("[PlayerController] No input source (PlayerInputReader) found.", this);
+        }
+
         /// <summary>Sets settings, input and camera from code (used by tests and spawners).</summary>
         public void Configure(PlayerSettings newSettings, IPlayerInputSource input, Transform cameraOverride)
         {

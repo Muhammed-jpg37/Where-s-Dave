@@ -14,6 +14,9 @@ Written 08.12.2026 at the end of the setup session. The next chat starts here: r
 9. Before handing over: test runners off, debug-only values restored, scene saved, Play mode stopped, console 0 errors.
 10. Docs stay in sync: any change to something built or decided updates `CALISMA_PLANI.md` / pipeline / other MD docs in the same task. Fill docs COMPLETELY.
 
+## 0b. Deadline
+**Final submission 22.12.2026** (user, 08.12.2026). Day-by-day plan and the MUST / OPTIONAL cut list: `production_pipeline.md` → DEADLINE SCHEDULE. Cut OPTIONAL first, never MUST.
+
 ## 1. Current state (08.12.2026, end of session 2)
 - **Project:** `C:\Users\Administrator\Where is Dave`, Unity **6000.6.12f1**, URP 17.6, Input System 1.20.1, AI Navigation 2.0.17, Cinemachine 6.6, Timeline 6.6, uGUI 2.6, Test Framework 1.8, MCP for Unity 10.3.0.
 - **Phase 0 ✅** (skeleton, scenes, asmdefs, IA_Player project-wide, smoke tests, docs).

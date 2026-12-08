@@ -4,6 +4,13 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 08.12.2026 (session 2, part 3) · Phase 1 camera fix + deadline
+- User: camera looked too low. Found and fixed debug.md **Bug 2** (camera settings reference was null in TestRange, so Cinemachine defaults were used). Pitch now starts at 32° (range 5–70°). Screenshot + runtime values checked; EditMode 11/11, PlayMode 7/7, console 0.
+- User set the **final deadline: 22.12.2026**. Day-by-day plan and MUST / OPTIONAL list added to `production_pipeline.md` (DEADLINE SCHEDULE) and `backoff.md`.
+- Phase 1 ✅ (user asked to continue to Phase 2 after the fix).
+
+---
+
 ## 08.12.2026 (session 2, part 2) · Phase 1: player movement + third-person camera
 
 **Done**

@@ -24,6 +24,8 @@ namespace WhereIsDave.Player
         {
             _orbital = GetComponent<CinemachineOrbitalFollow>();
             _composer = GetComponent<CinemachineRotationComposer>();
+            if (settings == null) Debug.LogError("[PlayerCameraController] No PlayerSettings assigned; camera keeps Cinemachine defaults.", this);
+            if (input == null) Debug.LogError("[PlayerCameraController] No PlayerInputReader assigned; camera cannot be turned.", this);
             ApplySettings();
             _orbital.VerticalAxis.Value = settings != null ? settings.startPitch : _orbital.VerticalAxis.Value;
         }

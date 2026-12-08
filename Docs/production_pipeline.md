@@ -22,13 +22,35 @@ Phases 0-6                  Phases 7-13                     Phases 14-17
 
 ---
 
+## DEADLINE SCHEDULE (user decision 08.12.2026: final submission **22.12.2026**)
+14 days for phases 2–17. Two small phases per day in Stage 1; one day = one gate where possible. If a day slips, cut from the OPTIONAL list below, never from MUST.
+
+| Date | Target | Gate |
+| :-- | :-- | :-- |
+| 08.12 (Tue) | Phase 1 camera fix, **Phase 2** greybox + NavMesh | ✋ walk the map |
+| 09.12 (Wed) | **Phase 3** Dave placeholder FSM, **Phase 4** GameManager + DayClock | ✋ Dave walks, day ends |
+| 10.12 (Thu) | **Phase 5** interaction + clues + notebook data, **Phase 6** 🏁 prototype gate | ✋ prototype sign-off |
+| 11.12–12.12 | **Phase 7** Utility AI (needs, scoring, tracks, signals) | ✋ AI gate |
+| 13.12 (Sun) | **Phase 8** witness memory + templated dialogue | ✋ |
+| 14.12–15.12 | **Phase 9** HUD, notebook UI, dialogue UI (+ UI list for Özgür) | ✋ |
+| 16.12 (Wed) | **Phase 10** guesses, bowl, hiding, follow, win / lose | ✋ full loop |
+| 17.12 (Thu) | **Phase 11** fallbacks + Kaelen hints + restart, **Phase 12** menus | ✋ |
+| 18.12 (Fri) | **Phase 13** 🏁 content gate: placeholder sound/music, first playtest | ✋ playtest notes |
+| 19.12 (Sat) | **Phase 14** art (one low-poly pack family), **Phase 15** light + minimal FX | ✋ |
+| 20.12 (Sun) | **Phase 16** balance (SO values) + bug fixing | ✋ playtest 2 |
+| 21.12 (Mon) | **Phase 17** 🏁 Windows build + submission package (build, prompt log, credits, GDD) | ✋ exe tested |
+| 22.12 (Tue) | Buffer + submission | |
+
+**MUST (never cut):** player + camera; neighborhood with 5 stops + NavMesh; Dave Utility AI (needs, scoring, activity) with debug view; 4 neighbors with witness memory + reliability rules + templated dialogue; clues + notebook (clues, statements, guesses); HUD (sun clock, paws, prompt); guesses (3 wrong = lose), day timer loss, food bowl, follow to Kaelen = win; fallbacks (no path, low scores, stuck); restart keeping notebook; main / pause / game over / win screens; Windows build; `prompt_log.md`, `credits.md`, AI comments in every script.
+**OPTIONAL (cut in this order):** LLM dialogue → Effekseer FX (use Particle System) → material-maker textures → meshoptimizer LOD → 4 Dave animations (keep 2) → gamepad polish → settings menu extras (keep volume + mouse) → Kaelen minute-4 hint polish → tracks aging visuals → day-cycle color polish.
+
 ## PROGRESS TRACKER
 Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED`. When resuming, start from the first row that is not `✅`.
 
 | # | Phase | Stage | Status | Last update | Notes |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | 0 | Project skeleton, test scene, docs, test framework | 1 | ✅ DONE | 08.12.2026 | EditMode 8/8, PlayMode 3/3, console 0. User ✋ ("Faz 1'e geç"); SampleScene deleted by the user. |
-| 1 | Player movement + third-person camera | 1 | 🔄 IN PROGRESS | 08.12.2026 | Built; EditMode 11/11, PlayMode 7/7 (walk 3.50, run 6.00 m/s), console 0, screenshot OK. Waiting for user ✋ (feel of camera / speed). |
+| 1 | Player movement + third-person camera | 1 | ✅ DONE | 08.12.2026 | EditMode 11/11, PlayMode 7/7 (walk 3.50, run 6.00 m/s). Camera pitch 32° after user feedback (debug.md Bug 2). |
 | 2 | Greybox neighborhood + NavMesh | 1 | ⬜ NOT STARTED | | |
 | 3 | Dave placeholder: stops + NavMesh walking + simple FSM | 1 | ⬜ NOT STARTED | | |
 | 4 | GameManager + DayClock (480 s, sun, warnings, lose by time) | 1 | ⬜ NOT STARTED | | |

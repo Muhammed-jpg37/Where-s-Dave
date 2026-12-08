@@ -25,8 +25,9 @@ namespace WhereIsDave.EditorTools
         public static void BuildAll()
         {
             var settings = GetOrCreateSettings();
-            var prefab = BuildPlayerPrefab(settings);
-            BuildTestRange(settings, prefab);
+            BuildPlayerPrefab(settings);
+            AssetDatabase.SaveAssets(); // new assets must be on disk before OpenScene unloads unused objects
+            BuildTestRange();
             AssetDatabase.SaveAssets();
             Debug.Log("[PlayerRigBuilder] PF_Player and TestRange rig built.");
         }
@@ -37,6 +38,7 @@ namespace WhereIsDave.EditorTools
             if (settings != null) return settings;
             settings = ScriptableObject.CreateInstance<PlayerSettings>();
             AssetDatabase.CreateAsset(settings, SettingsPath);
+            AssetDatabase.SaveAssets();
             return settings;
         }
 
@@ -95,9 +97,12 @@ namespace WhereIsDave.EditorTools
             return prefab;
         }
 
-        static void BuildTestRange(PlayerSettings settings, GameObject prefab)
+        static void BuildTestRange()
         {
             var scene = EditorSceneManager.OpenScene(TestRangePath, OpenSceneMode.Single);
+            // Reload after OpenScene: references held from before the scene switch can point to unloaded objects (debug.md Bug 2).
+            var settings = AssetDatabase.LoadAssetAtPath<PlayerSettings>(SettingsPath);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             foreach (var name in new[] { "Ground", "Obstacles", "Player", "PlayerFollowCamera" })
             {
                 var old = GameObject.Find(name);

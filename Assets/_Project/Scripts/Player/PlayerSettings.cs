@@ -38,10 +38,10 @@ namespace WhereIsDave.Player
         [Tooltip("Gamepad look: degrees per second at full stick.")]
         [Min(0f)] public float gamepadLookSpeed = 150f;
         [Tooltip("Lowest / highest camera pitch in degrees.")]
-        public float minPitch = -10f;
-        public float maxPitch = 60f;
+        public float minPitch = 5f;
+        public float maxPitch = 70f;
         [Tooltip("Starting camera pitch in degrees.")]
-        public float startPitch = 15f;
+        public float startPitch = 32f;
         public bool invertY = false;
     }
 }

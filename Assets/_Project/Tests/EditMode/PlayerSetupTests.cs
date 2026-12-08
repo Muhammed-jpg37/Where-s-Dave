@@ -58,7 +58,12 @@ namespace WhereIsDave.Tests
                 Assert.AreSame(player.transform, vcam.Follow);
                 Assert.IsNotNull(cam.GetComponent<CinemachineOrbitalFollow>());
                 Assert.IsNotNull(cam.GetComponent<CinemachineRotationComposer>());
-                Assert.IsNotNull(cam.GetComponent<PlayerCameraController>());
+                var camController = cam.GetComponent<PlayerCameraController>();
+                Assert.IsNotNull(camController);
+                var so = new SerializedObject(camController);
+                Assert.IsNotNull(so.FindProperty("settings").objectReferenceValue, "PlayerCameraController has no settings asset");
+                Assert.IsNotNull(so.FindProperty("input").objectReferenceValue, "PlayerCameraController has no input reader");
+                Assert.IsNotNull(player.GetComponent<PlayerController>().Settings, "Player instance has no settings asset");
             }
             finally
             {
