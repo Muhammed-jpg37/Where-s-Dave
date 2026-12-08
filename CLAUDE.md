@@ -11,6 +11,7 @@ General working rules: the user-level skill **`game-dev-workflow`** (`~/.claude/
 - Repo: https://github.com/Muhammed-jpg37/Where-s-Dave (team repo; local clone is this folder).
 
 ## Read first (every session)
+- `Docs/production_pipeline.md` (phases + PROGRESS TRACKER: what to build next)
 - `Docs/CALISMA_PLANI.md` (work plan from the GDD: architecture, ScriptableObjects, weeks 9–14, open GDD questions)
 - Source GDD: `MetinGiriniz_Midterm_GDD.pdf` (on the user's Desktop; the course master)
 - Later, as they are created: `Docs/PROGRESS.md`, `Docs/debug.md`, `Docs/credits.md`, `Docs/prompt_log.md`
@@ -27,4 +28,5 @@ General working rules: the user-level skill **`game-dev-workflow`** (`~/.claude/
 
 ## Lessons learned
 - 08.12.2026 Unity Hub (Store version) no longer installs editors from the command line; the user installs editors through the Hub UI.
+- 08.12.2026 MCP for Unity runs in "HTTP Local" mode: the editor starts its own server on 127.0.0.1:8080 (localhost only); Claude Code is registered as `claude mcp add --scope local --transport http UnityMCP http://127.0.0.1:8080/mcp`. A stdio registration does NOT see the editor in this mode. Command-line git has no GitHub credentials: push through GitHub Desktop.
 - 08.12.2026 The team repo was created by Muhammed from the URP template in 6000.4.1f1; it was upgraded to 6000.6.12f1 (packages auto-updated: URP 17.6, Input System 1.20, Cinemachine 6.6, AI Navigation 2.0.17).
