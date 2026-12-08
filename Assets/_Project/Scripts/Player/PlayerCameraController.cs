@@ -28,6 +28,11 @@ namespace WhereIsDave.Player
             if (input == null) Debug.LogError("[PlayerCameraController] No PlayerInputReader assigned; camera cannot be turned.", this);
             ApplySettings();
             _orbital.VerticalAxis.Value = settings != null ? settings.startPitch : _orbital.VerticalAxis.Value;
+
+            // Start behind the player: with WorldSpace binding the horizontal axis is a world yaw.
+            var vcam = GetComponent<CinemachineCamera>();
+            if (vcam != null && vcam.Follow != null)
+                _orbital.HorizontalAxis.Value = _orbital.HorizontalAxis.ClampValue(Mathf.DeltaAngle(0f, vcam.Follow.eulerAngles.y));
         }
 
         void OnEnable()

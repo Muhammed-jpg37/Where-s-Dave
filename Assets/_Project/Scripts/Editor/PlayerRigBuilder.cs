@@ -42,7 +42,7 @@ namespace WhereIsDave.EditorTools
             return settings;
         }
 
-        static Material GetOrCreateMaterial(string name, Color color)
+        public static Material GetOrCreateMaterial(string name, Color color)
         {
             if (!AssetDatabase.IsValidFolder(MaterialFolder))
                 AssetDatabase.CreateFolder("Assets/_Project/Art", "Materials");
@@ -100,10 +100,7 @@ namespace WhereIsDave.EditorTools
         static void BuildTestRange()
         {
             var scene = EditorSceneManager.OpenScene(TestRangePath, OpenSceneMode.Single);
-            // Reload after OpenScene: references held from before the scene switch can point to unloaded objects (debug.md Bug 2).
-            var settings = AssetDatabase.LoadAssetAtPath<PlayerSettings>(SettingsPath);
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
-            foreach (var name in new[] { "Ground", "Obstacles", "Player", "PlayerFollowCamera" })
+            foreach (var name in new[] { "Ground", "Obstacles" })
             {
                 var old = GameObject.Find(name);
                 if (old != null) Object.DestroyImmediate(old);
@@ -137,32 +134,55 @@ namespace WhereIsDave.EditorTools
             Block("Step_0.25m", new Vector3(-8f, 0.125f, -6f), new Vector3(3f, 0.25f, 3f), Vector3.zero);
             Block("Ramp_15deg", new Vector3(8f, 0.6f, -6f), new Vector3(3f, 0.2f, 6f), new Vector3(-15f, 0f, 0f));
 
+            PlaceRig(scene, Vector3.zero, 0f);
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+        /// <summary>
+        /// Puts PF_Player and the Cinemachine follow camera into an open scene (replacing old ones).
+        /// Assets are loaded here, after any OpenScene call (debug.md Bug 2).
+        /// </summary>
+        public static GameObject PlaceRig(UnityEngine.SceneManagement.Scene scene, Vector3 position, float yaw)
+        {
+            var settings = AssetDatabase.LoadAssetAtPath<PlayerSettings>(SettingsPath);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            if (settings == null || prefab == null)
+                throw new System.InvalidOperationException("Run 'Build Player Prefab + TestRange Rig' first (SO_PlayerSettings / PF_Player missing).");
+
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.name == "Player" || root.name == "PlayerFollowCamera") Object.DestroyImmediate(root);
+
             var player = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
             player.name = "Player";
-            player.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+            player.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
 
-            var mainCam = Camera.main != null ? Camera.main.gameObject : null;
+            GameObject mainCam = null;
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.CompareTag("MainCamera")) mainCam = root;
             if (mainCam == null)
             {
                 mainCam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(mainCam, scene);
             }
             if (mainCam.GetComponent<CinemachineBrain>() == null) mainCam.AddComponent<CinemachineBrain>();
 
             var camGo = new GameObject("PlayerFollowCamera");
-            camGo.transform.SetPositionAndRotation(new Vector3(0f, 2.5f, -4f), Quaternion.identity);
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(camGo, scene);
+            camGo.transform.SetPositionAndRotation(position + new Vector3(0f, 2.5f, -4f), Quaternion.identity);
             var vcam = camGo.AddComponent<CinemachineCamera>();
             vcam.Follow = player.transform;
             vcam.LookAt = player.transform;
             camGo.AddComponent<CinemachineOrbitalFollow>();
             camGo.AddComponent<CinemachineRotationComposer>();
+            var deoccluder = camGo.AddComponent<CinemachineDeoccluder>();
+            deoccluder.IgnoreTag = "Player";
             var camController = camGo.AddComponent<PlayerCameraController>();
             var so = new SerializedObject(camController);
             so.FindProperty("settings").objectReferenceValue = settings;
             so.FindProperty("input").objectReferenceValue = player.GetComponent<PlayerInputReader>();
             so.ApplyModifiedPropertiesWithoutUndo();
-
-            EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
+            return player;
         }
     }
 }

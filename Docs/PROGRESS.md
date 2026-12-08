@@ -4,6 +4,28 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 08.12.2026 (session 2, part 4) · Phase 2: greybox neighborhood + NavMesh
+
+**Done**
+- `NeedWeights` (hunger, sleep, curiosity, sociability + `Dot`), `DaveActivity` (Eat, Sleep, Play), `StopDefinition` SO, `StopMarker` (static `Active` list), `LevelAnchor` (PlayerStart, KaelenDoor, GardenGate).
+- 5 assets `ScriptableObjects/Stops/SO_Stop_1..5` with the GDD 5.1 weights and who knows each stop.
+- Editor menu `Tools > Where's Dave > Phase 2 > Build Neighborhood Greybox + NavMesh` (`NeighborhoodBuilder`): 80 × 80 m greybox from the GDD sketch, stop markers, anchors, cat-sized NavMesh agent type "Dave" (r 0.25, h 0.5, step 0.3), baked `NavMeshSurface`, player rig at PlayerStart. Layout + coordinates in the new `Docs/level-design.md`.
+- `PlayerRigBuilder.PlaceRig()` reusable for any scene; the follow camera now has a `CinemachineDeoccluder` (ignores tag Player) so it does not clip into houses; the camera starts behind the player (horizontal axis = player yaw).
+- ProBuilder skipped on purpose (deadline): primitives are enough for greybox.
+
+**Verified**
+- EditMode 20/20: stop assets = GDD table (5 cases), 5 markers inside the map with unique assets, anchors + player rig present, Dave agent cat-sized, all 15 NavMesh paths among Kaelen's door + 5 stops complete.
+- PlayMode 7/7, console 0. Screenshots: top-down matches the GDD sketch; player view at the start (camera behind, looking down the street).
+- Path lengths from Kaelen's door: park 32 m, grocery 34, balcony 48, Wren 62, greenhouse 70 (greenhouse farthest, as in GDD 7).
+
+**Not verified (needs the user)**
+- Walking the whole map with real input; whether the deoccluder feels right near houses / hedges; whether the scale (80 × 80 m at 3.5 m/s ≈ 23 s across) feels right.
+
+**Next**
+- User walks the map ✋, then Phase 3 (Dave placeholder: SO_DaveSettings, DaveBrain FSM skeleton, NavMeshAgent with the Dave agent type) and Phase 4 (GameManager + DayClock) on 09.12.
+
+---
+
 ## 08.12.2026 (session 2, part 3) · Phase 1 camera fix + deadline
 - User: camera looked too low. Found and fixed debug.md **Bug 2** (camera settings reference was null in TestRange, so Cinemachine defaults were used). Pitch now starts at 32° (range 5–70°). Screenshot + runtime values checked; EditMode 11/11, PlayMode 7/7, console 0.
 - User set the **final deadline: 22.12.2026**. Day-by-day plan and MUST / OPTIONAL list added to `production_pipeline.md` (DEADLINE SCHEDULE) and `backoff.md`.

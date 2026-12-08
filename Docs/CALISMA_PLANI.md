@@ -72,7 +72,7 @@ AI yardımıyla yazılan her script'in en üstünde bir yorum satırı olur.
 | `SO_GameSettings` | Gün süresi 480, uyarı 60 sn, ipucu uyarısı 240 sn, yanlış tahmin hakkı 3 |
 | `SO_PlayerSettings` | Yürüme 3.5, koşu 6 m/s, etkileşim 2 m, kamera mesafesi 4 m (+ ivme 25 m/s², dönüş 720 °/s, yerçekimi -20, kamera hedef yüksekliği 1.4 m, fare 0.12 °/px, gamepad 150 °/s, pitch 5..70, start 32° — user feedback 08.12.2026). Sınıf: `WhereIsDave.Player.PlayerSettings` (editör kodunda `UnityEditor.PlayerSettings` ile çakışır → `using` alias). |
 | `SO_DaveNeeds` | 4 ihtiyaç; başlangıç 0.2–0.6, artış 0.002–0.004/sn, aktivitede düşüş 0.02/sn, mesafe katsayısı 0.02, gürültü 0–0.1, düşük skor eşiği 0.2, karar 2 sn, aktivite 20–40 sn, saklanma 4 m / 15 sn, takılma 60 sn, aç eşiği 0.5 |
-| `SO_Stop` ×5 | Ad, konum referansı, ihtiyaç ağırlıkları, aktivite türü, bilen komşu |
+| `SO_Stop` ×5 | Ad, konum referansı, ihtiyaç ağırlıkları, aktivite türü, bilen komşu. **Yapıldı (Faz 2):** sınıf `WhereIsDave.AI.StopDefinition`, asset'ler `ScriptableObjects/Stops/SO_Stop_1..5`, konum sahnedeki `StopMarker`'da; koordinatlar `Docs/level-design.md`. |
 | `SO_FallbackRoute` | NavMesh başarısız olursa sabit durak sırası |
 | `SO_Clue` ×12 | Ad, konum, açıklama, ilgili durak, red-herring mi, ikon |
 | `SO_Neighbor` ×4 | Ad, güvenilirlik, görüş 10 m / 120°, en çok 3 cevap, davranış türü, Dave'e verdiği isim |

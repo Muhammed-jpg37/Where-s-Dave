@@ -18,18 +18,15 @@ Written 08.12.2026 at the end of the setup session. The next chat starts here: r
 **Final submission 22.12.2026** (user, 08.12.2026). Day-by-day plan and the MUST / OPTIONAL cut list: `production_pipeline.md` → DEADLINE SCHEDULE. Cut OPTIONAL first, never MUST.
 
 ## 1. Current state (08.12.2026, end of session 2)
-- **Project:** `C:\Users\Administrator\Where is Dave`, Unity **6000.6.12f1**, URP 17.6, Input System 1.20.1, AI Navigation 2.0.17, Cinemachine 6.6, Timeline 6.6, uGUI 2.6, Test Framework 1.8, MCP for Unity 10.3.0.
-- **Phase 0 ✅** (skeleton, scenes, asmdefs, IA_Player project-wide, smoke tests, docs).
-- **Phase 1 built** (tracker row 1 = 🔄, waiting for the user's ✋ on feel): `SO_PlayerSettings`, `PlayerInputReader`, `PlayerController`, `PlayerCameraController` (drives CinemachineOrbitalFollow), `PF_Player`, TestRange rig built by the editor menu `Tools > Where's Dave > Phase 1 > Build Player Prefab + TestRange Rig`. EditMode 11/11, PlayMode 7/7, console 0.
+- **Project:** `C:\Users\Administrator\Where is Dave`, Unity **6000.6.12f1**, URP 17.6, Input System 1.20.1, AI Navigation 2.0.17, Cinemachine 6.6, Test Framework 1.8, MCP for Unity 10.3.0.
+- **Phase 0 ✅, Phase 1 ✅** (player + camera; pitch 32° after user feedback, debug.md Bug 2).
+- **Phase 2 built** (tracker row 2 = 🔄, waiting for the user's ✋ walking the map): Neighborhood greybox from the GDD sketch, 5 `SO_Stop`, `StopMarker`, `LevelAnchor`, Dave NavMesh agent type + baked NavMesh, player rig with deoccluder. Rebuild with `Tools > Where's Dave > Phase 2 > Build Neighborhood Greybox + NavMesh`. Coordinates: `Docs/level-design.md`. EditMode 20/20, PlayMode 7/7, console 0.
 - **Git:** on `main`; committed locally. The user pushes.
-- **MCP:** working (stdio, 127.0.0.1:6400). Screenshots: `manage_camera screenshot` with `output_folder: Temp/Captures` (must be inside the project).
+- **MCP:** stdio, 127.0.0.1:6400. After a recompile the bridge can be away for a few seconds ("No Unity Editor instances found"): read `mcpforunity://editor/state` and retry.
 
-## 2. Next: Phase 2 (after the user's ✋ on Phase 1)
-- Add the ProBuilder package (`manage_packages`), check `credits.md`.
-- Greybox the 80 × 80 m neighborhood in `Neighborhood.unity` from the GDD sketch: street, Kaelen's house (start S), grocery, Wren's house + garden, Isolde's house + balcony, Sir Aleric's greenhouse, park with bench, back-garden gate. Write coordinates into a new `Docs/level-design.md`.
-- `SO_Stop` × 5 (name, needs weights GDD 5.1, activity type, who knows it) + `StopMarker` components.
-- `NavMeshSurface` baked for a cat-sized Dave agent type; EditMode test: `NavMesh.CalculatePath` between all 5 stops.
-- Put PF_Player + the camera rig into Neighborhood (reuse/extend `PlayerRigBuilder`); consider `CinemachineDeoccluder` so the camera does not clip into houses.
+## 2. Next: Phase 3 + Phase 4 (target 09.12.2026)
+- **Phase 3 Dave placeholder:** `SO_DaveSettings` (decide 2 s, activity 20–40 s, walk/run speeds, hide distance 4 m / 15 s, stuck 60 s, arrival radius), `DaveBrain` FSM skeleton (Decide → Walk → Activity; Hide / GoToBowl stubs) using `NavMeshAgent` with agent type "Dave" (`NeighborhoodBuilder.FindDaveAgentTypeId()`), random stop for now from `StopMarker.Active`; orange capsule `PF_Dave`; debug overlay (state, target, needs); PlayMode test with a short-timing SO instance.
+- **Phase 4:** `GameManager` (Playing / Paused / Won / Lost, C# events), `DayClock` (480 s, warnings 240 s and last 60 s, stops on pause), `SO_GameSettings`, sun rotation + colour #8EC5FC → #F6A56B; EditMode test with a fake time source.
 - After every PlayMode run: reset `EditorSettings.enterPlayModeOptions` (debug.md Bug 1).
 
 ## 3. Open points to remember

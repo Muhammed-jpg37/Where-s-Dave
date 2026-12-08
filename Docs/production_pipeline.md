@@ -51,7 +51,7 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | 0 | Project skeleton, test scene, docs, test framework | 1 | ✅ DONE | 08.12.2026 | EditMode 8/8, PlayMode 3/3, console 0. User ✋ ("Faz 1'e geç"); SampleScene deleted by the user. |
 | 1 | Player movement + third-person camera | 1 | ✅ DONE | 08.12.2026 | EditMode 11/11, PlayMode 7/7 (walk 3.50, run 6.00 m/s). Camera pitch 32° after user feedback (debug.md Bug 2). |
-| 2 | Greybox neighborhood + NavMesh | 1 | ⬜ NOT STARTED | | |
+| 2 | Greybox neighborhood + NavMesh | 1 | 🔄 IN PROGRESS | 08.12.2026 | Built (primitives, no ProBuilder); 5 SO_Stop, Dave agent, NavMesh: 15/15 paths complete; EditMode 20/20, PlayMode 7/7, console 0; top-down + player screenshots. Waiting for user ✋ (walk the map). |
 | 3 | Dave placeholder: stops + NavMesh walking + simple FSM | 1 | ⬜ NOT STARTED | | |
 | 4 | GameManager + DayClock (480 s, sun, warnings, lose by time) | 1 | ⬜ NOT STARTED | | |
 | 5 | Interaction + clues + notebook data | 1 | ⬜ NOT STARTED | | |
