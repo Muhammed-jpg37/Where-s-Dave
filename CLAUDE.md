@@ -18,7 +18,9 @@ General working rules: the user-level skill **`game-dev-workflow`** (`~/.claude/
 
 ## Rules
 - Answer in Turkish; plan first, report each step (see the skill).
-- **Team repo:** `main` must always open and run. Work on `feature/<name>-<topic>` branches, merge by pull request. Do not edit a scene someone else is working on; use your own prefab or test scene. Push only when the user asks.
+- **User decision 08.12.2026:** İlhan and Claude build the WHOLE game (all roles); teammates are on another project. Only Özgür may make some UI later: when UI phases come, prepare a list of the UI pieces he needs.
+- **Git (user decision 08.12.2026):** commit directly to `main` from the command line after every working step. **Never push** — the user pushes himself. `main` must always open and run.
+- **No full-screen desktop control** (computer use) for routine work like git or editor clicks: it takes over the user's PC. Use the shell and Unity MCP; ask the user if something truly needs the UI.
 - Folder layout: `Assets/_Project/{Scripts/{Core,Player,AI,NPC,UI},ScriptableObjects,Scenes,Prefabs,Art,Audio}`, external packs under `Assets/ThirdParty/`.
 - Names: PascalCase classes, `PF_` prefabs, `SO_` ScriptableObjects. No hard-coded numbers in DaveBrain, NpcWitness, Notebook: values come from ScriptableObjects.
 - `UIManager` only listens to `GameManager` events.
