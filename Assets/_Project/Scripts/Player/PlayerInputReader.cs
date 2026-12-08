@@ -19,10 +19,11 @@ namespace WhereIsDave.Player
         public event Action PausePressed;
 
         InputActionMap _map;
-        InputAction _move, _look, _run, _interact, _notebook, _bowl, _pause;
+        InputAction _move, _look, _run, _jump, _interact, _notebook, _bowl, _pause;
 
         public Vector2 Move => _move != null ? Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f) : Vector2.zero;
         public bool RunHeld => _run != null && _run.IsPressed();
+        public bool JumpPressed => _jump != null && _jump.WasPressedThisFrame();
         public Vector2 Look => _look != null ? _look.ReadValue<Vector2>() : Vector2.zero;
         public bool LookIsPointerDelta => _look?.activeControl?.device is Pointer;
 
@@ -39,6 +40,7 @@ namespace WhereIsDave.Player
             _move = _map.FindAction(ProjectInfo.ActionMove, true);
             _look = _map.FindAction(ProjectInfo.ActionLook, true);
             _run = _map.FindAction(ProjectInfo.ActionRun, true);
+            _jump = _map.FindAction(ProjectInfo.ActionJump, true);
             _interact = _map.FindAction(ProjectInfo.ActionInteract, true);
             _notebook = _map.FindAction(ProjectInfo.ActionNotebook, true);
             _bowl = _map.FindAction(ProjectInfo.ActionBowl, true);

@@ -18,6 +18,14 @@ namespace WhereIsDave.Player
         [Tooltip("How fast the body turns towards the move direction (degrees/s).")]
         [Min(0f)] public float turnSpeed = 720f;
 
+        [Header("Jump (added 08.12.2026, not in the midterm GDD; see Docs/gdd.md change log)")]
+        [Tooltip("Apex height of a jump above the take-off point (m).")]
+        [Min(0f)] public float jumpHeight = 1.0f;
+        [Tooltip("Jump still works this long after walking off an edge (s).")]
+        [Min(0f)] public float coyoteTime = 0.12f;
+        [Tooltip("A jump pressed this long before landing still fires on landing (s).")]
+        [Min(0f)] public float jumpBufferTime = 0.12f;
+
         [Header("Gravity")]
         [Tooltip("Gravity acceleration (m/s², negative = down).")]
         public float gravity = -20f;

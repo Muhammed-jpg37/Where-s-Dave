@@ -19,6 +19,7 @@ namespace WhereIsDave.Core
         public const string ActionMove = "Move";
         public const string ActionLook = "Look";
         public const string ActionRun = "Run";
+        public const string ActionJump = "Jump";
         public const string ActionInteract = "Interact";
         public const string ActionNotebook = "Notebook";
         public const string ActionBowl = "Bowl";
@@ -26,7 +27,7 @@ namespace WhereIsDave.Core
 
         public static readonly string[] PlayerActions =
         {
-            ActionMove, ActionLook, ActionRun, ActionInteract, ActionNotebook, ActionBowl, ActionPause
+            ActionMove, ActionLook, ActionRun, ActionJump, ActionInteract, ActionNotebook, ActionBowl, ActionPause
         };
     }
 }

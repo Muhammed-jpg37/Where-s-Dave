@@ -16,6 +16,9 @@ MonoBehaviour:
   runSpeed: 6
   acceleration: 25
   turnSpeed: 720
+  jumpHeight: 1
+  coyoteTime: 0.12
+  jumpBufferTime: 0.12
   gravity: -20
   groundedStickSpeed: -2
   interactionRange: 2

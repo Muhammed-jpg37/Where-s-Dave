@@ -13,6 +13,8 @@ namespace WhereIsDave.Player
         Vector2 Move { get; }
         /// <summary>True while the run button is held.</summary>
         bool RunHeld { get; }
+        /// <summary>True only in the frame the jump button went down.</summary>
+        bool JumpPressed { get; }
         /// <summary>Look input. Pointer: pixels this frame. Gamepad: stick -1..1.</summary>
         Vector2 Look { get; }
         /// <summary>True when <see cref="Look"/> comes from a mouse/pointer delta.</summary>

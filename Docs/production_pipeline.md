@@ -33,7 +33,7 @@ Phases 0-6                  Phases 7-13                     Phases 14-17
 | 11.12–12.12 | **Phase 7** Utility AI (needs, scoring, tracks, signals) | ✋ AI gate |
 | 13.12 (Sun) | **Phase 8** witness memory + templated dialogue | ✋ |
 | 14.12–15.12 | **Phase 9** HUD, notebook UI, dialogue UI (+ UI list for Özgür) | ✋ |
-| 16.12 (Wed) | **Phase 10** guesses, bowl, hiding, follow, win / lose | ✋ full loop |
+| 16.12 (Wed) | **Phase 10** guesses, bowl, hiding, follow, win / lose; then **10b** map scale-up (ask the user for the size) | ✋ full loop |
 | 17.12 (Thu) | **Phase 11** fallbacks + Kaelen hints + restart, **Phase 12** menus | ✋ |
 | 18.12 (Fri) | **Phase 13** 🏁 content gate: placeholder sound/music, first playtest | ✋ playtest notes |
 | 19.12 (Sat) | **Phase 14** art (one low-poly pack family), **Phase 15** light + minimal FX | ✋ |
@@ -51,7 +51,7 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | 0 | Project skeleton, test scene, docs, test framework | 1 | ✅ DONE | 08.12.2026 | EditMode 8/8, PlayMode 3/3, console 0. User ✋ ("Faz 1'e geç"); SampleScene deleted by the user. |
 | 1 | Player movement + third-person camera | 1 | ✅ DONE | 08.12.2026 | EditMode 11/11, PlayMode 7/7 (walk 3.50, run 6.00 m/s). Camera pitch 32° after user feedback (debug.md Bug 2). |
-| 2 | Greybox neighborhood + NavMesh | 1 | 🔄 IN PROGRESS | 08.12.2026 | Built (primitives, no ProBuilder); 5 SO_Stop, Dave agent, NavMesh: 15/15 paths complete; EditMode 20/20, PlayMode 7/7, console 0; top-down + player screenshots. Waiting for user ✋ (walk the map). |
+| 2 | Greybox neighborhood + NavMesh | 1 | ✅ DONE | 08.12.2026 | Built (primitives, no ProBuilder); 5 SO_Stop, Dave agent, NavMesh: 15/15 paths complete; EditMode 20/20, PlayMode 7/7, console 0; top-down + player screenshots. User ✋ 08.12.2026: OK for testing mechanics, but too small → Phase 10b. |
 | 3 | Dave placeholder: stops + NavMesh walking + simple FSM | 1 | ⬜ NOT STARTED | | |
 | 4 | GameManager + DayClock (480 s, sun, warnings, lose by time) | 1 | ⬜ NOT STARTED | | |
 | 5 | Interaction + clues + notebook data | 1 | ⬜ NOT STARTED | | |
@@ -60,6 +60,7 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | 8 | Neighbor witness memory + templated dialogue | 2 | ⬜ NOT STARTED | | |
 | 9 | HUD, notebook UI, dialogue UI | 2 | ⬜ NOT STARTED | | |
 | 10 | Guesses, food bowl, hiding, follow, win / lose flow | 2 | ⬜ NOT STARTED | | |
+| 10b | Map scale-up (bigger neighborhood; user: 80 × 80 m feels too small) | 2 | ⬜ NOT STARTED | | Postponed by the user 08.12.2026: "first set up the core mechanics on the current map, then enlarge". Do it right after Phase 10 (full loop works). Scale coordinates in `NeighborhoodBuilder` + `level-design.md`, re-bake, re-run all tests, re-check balance (distance term 0.02/m, day 480 s). Ask the user for the target size then. |
 | 11 | Fallbacks + Kaelen hints + day restart with kept notebook | 2 | ⬜ NOT STARTED | | |
 | 12 | Menus, pause, settings, game over / win screens | 2 | ⬜ NOT STARTED | | |
 | 13 | 🏁 Content gate (sound + music placeholders, first playtest) | 2 | ⬜ NOT STARTED | | |

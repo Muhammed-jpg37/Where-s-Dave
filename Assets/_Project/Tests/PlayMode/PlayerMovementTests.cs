@@ -14,6 +14,7 @@ namespace WhereIsDave.Tests
         {
             public Vector2 Move { get; set; }
             public bool RunHeld { get; set; }
+            public bool JumpPressed { get; set; }
             public Vector2 Look => Vector2.zero;
             public bool LookIsPointerDelta => false;
         }
@@ -99,6 +100,52 @@ namespace WhereIsDave.Tests
             float drift = (Flat(_player.transform.position) - start).magnitude;
             Assert.Less(drift, 0.01f);
             Assert.IsTrue(_player.GetComponent<CharacterController>().isGrounded, "player should stand on the ground");
+        }
+
+        IEnumerator PressJumpOneFrame()
+        {
+            _input.JumpPressed = true;
+            yield return null;
+            _input.JumpPressed = false;
+        }
+
+        [UnityTest]
+        public IEnumerator Jump_ReachesJumpHeight_AndLands()
+        {
+            yield return new WaitForSeconds(0.3f);
+            float groundY = _player.transform.position.y;
+            yield return PressJumpOneFrame();
+            float apex = groundY;
+            for (float t = 0f; t < 1.2f; t += Time.deltaTime)
+            {
+                apex = Mathf.Max(apex, _player.transform.position.y);
+                yield return null;
+            }
+            float height = apex - groundY;
+            Debug.Log($"[PLAYER_TEST] jump apex {height:F2} m");
+            Assert.AreEqual(_settings.jumpHeight, height, 0.12f);
+            Assert.IsTrue(_controller.IsGrounded, "player should land again");
+            Assert.AreEqual(groundY, _player.transform.position.y, 0.05f);
+        }
+
+        [UnityTest]
+        public IEnumerator Jump_NoDoubleJumpInTheAir()
+        {
+            yield return new WaitForSeconds(0.3f);
+            float groundY = _player.transform.position.y;
+            int jumps = 0;
+            _controller.Jumped += () => jumps++;
+            yield return PressJumpOneFrame();
+            yield return new WaitForSeconds(0.25f);  // in the air, past coyote time
+            yield return PressJumpOneFrame();
+            float apex = groundY;
+            for (float t = 0f; t < 1.2f; t += Time.deltaTime)
+            {
+                apex = Mathf.Max(apex, _player.transform.position.y);
+                yield return null;
+            }
+            Assert.AreEqual(1, jumps, "second press in the air must not jump");
+            Assert.LessOrEqual(apex - groundY, _settings.jumpHeight + 0.12f);
         }
 
         [UnityTest]

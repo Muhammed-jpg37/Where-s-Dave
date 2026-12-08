@@ -48,6 +48,7 @@ namespace WhereIsDave.Tests
         [TestCase("Bowl", "<Keyboard>/f")]
         [TestCase("Pause", "<Keyboard>/escape")]
         [TestCase("Run", "<Keyboard>/leftShift")]
+        [TestCase("Jump", "<Keyboard>/space")]
         public void InputAsset_KeyboardBindings_MatchGdd(string action, string path)
         {
             var asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(InputAssetPath);
