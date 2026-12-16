@@ -194,7 +194,8 @@ namespace WhereIsDave.Dev
                     ActionButton(content,$"0{n}    {name}",()=>Move(stop.Position));
                 }
             }
-            if(page>=6) Text(content,new[]{"Utility AI  /  Phase 7","Witness memory  /  Phase 8","Notebook  /  Phase 5","Dialogue  /  Phase 8"}[page-6],"accent");
+            if(page==8) ClueTools();
+            else if(page>=6) Text(content,new[]{"Utility AI  /  Phase 7","Witness memory  /  Phase 8","Notebook  /  Phase 5","Dialogue  /  Phase 8"}[page-6],"accent");
         }
 
         void Move(Vector3 point)

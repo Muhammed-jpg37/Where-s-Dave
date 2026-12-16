@@ -1,5 +1,16 @@
 # WHERE'S DAVE? · Session Handoff (backoff.md)
 
+## 17.12.2026 - Phase 5 checkpoint (paused by user)
+
+Resume on feature/interaction-clues, based on devpanel-gym at 9147b01. No push. Check git status and the active scene before work. Neighborhood had unsaved edits before this session. Do not overwrite them or stage unrelated ProjectSettings. The older handoff below is historical.
+
+- Runtime Interactor installs on the player in DevGym, TestRange and Neighborhood. Twelve definitions in Resources/DaveClues use eight temporary prefabs. E inspects the nearest visible clue within the player setting (2 m). Tab shows temporary notes. Entries store ID, location, position and elapsed time. Statements and guesses have data APIs only.
+- DevGym station 02 and F1 > Clues support range, radius, teleport, moving an existing clue to the player, collect all and reset. Reset restores original placements. Final journal UI and carry-over are later work.
+- Verified via Unity MCP by invoking NotebookTests and driving ClueTests in all three scenes and DevPanelTests in both supported scenes. Virtual E input gave zero entries far away and one nearby. Tab, panel and radius reviewed. Play stopped, input focus policy restored, no final console errors. Full Test Runner regression suite was not run.
+- Next: manual user playthrough in DevGym and TestRange, walk the Neighborhood route to check actual reachability, inspect prompt visibility and review placeholder text, models and bell cue. Run regression suite when safe, check domain reload settings, update living GDD and remove duplicated 16 Dec change-log rows in unrelated tables. Get user sign-off before Phase 6.
+
+## Archived handoff - 09.12.2026
+
 Last update **09.12.2026, end of session 3**. The next chat starts here: read this file, then `CLAUDE.md`, `Docs/production_pipeline.md`, `Docs/CALISMA_PLANI.md`, the living GDD `Docs/GDD/gdd.md`, and load the user-level skill `game-dev-workflow`.
 
 **First thing to do in the next session:** start **Phase 5** (interaction + clues + notebook data), then the Phase 6 prototype gate. The user approved Phase 4 and decided the Dave evasion proposal on 09.12.2026 (section 1b). Nothing is waiting for an answer.

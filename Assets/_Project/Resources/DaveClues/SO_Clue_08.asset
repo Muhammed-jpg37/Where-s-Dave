@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f06892e3c974f542baf1aaf0b5109cd, type: 3}
+  m_Name: SO_Clue_08
+  m_EditorClassIdentifier: WhereIsDave.Runtime::WhereIsDave.Investigation.ClueDefinition
+  id: 08
+  title: Broken flowerpot
+  location: Isolde's balcony
+  observation: A cracked pot. No paw prints in the soil.
+  mapPosition: {x: 9, y: 22.4}
+  model: {fileID: 5663948120047587011, guid: 7d2577634cc093e4da18ef6a5f9ade98, type: 3}
+  bell: 0

@@ -1,0 +1,220 @@
+// AI-assisted: Codex. See Docs/prompt_log.md.
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using WhereIsDave.Player;
+using WhereIsDave.Core;
+
+namespace WhereIsDave.Investigation
+{
+    public sealed class Interactor : MonoBehaviour
+    {
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void Register()
+        {
+            SceneManager.sceneLoaded -= Install;
+            SceneManager.sceneLoaded += Install;
+        }
+        static void Install(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name!="Neighborhood" && scene.name!="DevGym" && scene.name!="TestRange") return;
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                var player=root.GetComponentInChildren<PlayerController>();
+                if (player && !player.GetComponent<Interactor>()) player.gameObject.AddComponent<Interactor>();
+            }
+        }
+
+        public Notebook Book { get; } = new();
+        public ClueObject[] Items { get; private set; }
+        public float Range { get; set; }
+        public bool ShowRadius { get; set; }
+        public float Elapsed => game && game.Clock.Timer!=null ? game.Clock.Timer.Elapsed : Time.timeSinceLevelLoad;
+        public event Action<IInteractable> TargetChanged;
+        PlayerInputReader input;
+        PlayerController player;
+        GameManager game;
+        IInteractable target;
+        Collider[] hits=new Collider[32];
+        bool journal;
+        AudioClip chime;
+        LineRenderer ring;
+        Material ink;
+        float noticeUntil;
+        string notice;
+        bool CanUse => player && player.enabled && (!game || game.State==GameState.Playing);
+
+        void Start()
+        {
+            player=GetComponent<PlayerController>();
+            input=GetComponent<PlayerInputReader>();
+            game=GameManager.Current;
+            Range=player.Settings.interactionRange;
+            var defs=Resources.LoadAll<ClueDefinition>("DaveClues").OrderBy(c=>c.id).ToArray();
+            Items=new ClueObject[defs.Length];
+            for (int i=0;i<defs.Length;i++)
+            {
+                var c=defs[i];
+                Vector3 point=new Vector3(c.mapPosition.x,.18f,c.mapPosition.y);
+                string place=c.location;
+                if(gameObject.scene.name=="DevGym")
+                {
+                    point=new Vector3(-10+(i%4)*2,.2f,3-(i/4)*2);
+                    place="DevGym / Clues";
+                }
+                else if(gameObject.scene.name=="TestRange")
+                {
+                    point=transform.position+transform.forward*(2+i/4*2)+transform.right*(i%4-1)*2;
+                    point.y=.2f;
+                    place="TestRange";
+                }
+                var obj=Instantiate(c.model,point,Quaternion.identity);
+                SceneManager.MoveGameObjectToScene(obj,gameObject.scene);
+                obj.name=c.id+"  "+c.title;
+                Items[i]=obj.AddComponent<ClueObject>();
+                Items[i].Initialize(c,place);
+            }
+            input.InteractPressed+=Interact;
+            input.NotebookPressed+=ToggleBook;
+        }
+
+        void OnDestroy()
+        {
+            if(input) { input.InteractPressed-=Interact; input.NotebookPressed-=ToggleBook; }
+            if(chime) Destroy(chime);
+            if(ink) Destroy(ink);
+        }
+
+        void ToggleBook()
+        {
+            if(CanUse) journal=!journal;
+        }
+
+        IInteractable Nearest()
+        {
+            if(!CanUse || journal) return null;
+            Vector3 origin=transform.position;
+            int n;
+            while((n=Physics.OverlapSphereNonAlloc(origin,Range,hits,~0,QueryTriggerInteraction.Collide))==hits.Length)
+                Array.Resize(ref hits,hits.Length*2);
+            IInteractable best=null;
+            float limit=Range*Range;
+            for(int i=0;i<n;i++)
+            {
+                var candidate=hits[i].GetComponent<IInteractable>();
+                if(candidate==null || hits[i].gameObject.scene!=gameObject.scene) continue;
+                float dist=(candidate.Point-origin).sqrMagnitude;
+                if(dist>limit) continue;
+                if(Physics.Linecast(origin+Vector3.up, candidate.Point, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
+                limit=dist;
+                best=candidate;
+            }
+            return best;
+        }
+
+        void Update()
+        {
+            var next=Nearest();
+            if(next!=target) { target=next; TargetChanged?.Invoke(next); }
+            if(!player.enabled) journal=false;
+            if(ShowRadius) RenderRange();
+            else if(ring) ring.enabled=false;
+        }
+
+        void Interact() => TryInspect();
+        public bool TryInspect()
+        {
+            var item=Nearest();
+            if(item==null || !item.Inspect(this)) return false;
+            notice="+  "+item.Prompt+"     /     TAB";
+            noticeUntil=Time.unscaledTime+2;
+            if(item is ClueObject clue && clue.Definition.bell) RingBell();
+            return true;
+        }
+
+        void RingBell()
+        {
+            if(!chime)
+            {
+                const int hz=24000;
+                var data=new float[hz];
+                for(int i=0;i<hz;i++)
+                {
+                    float t=(float)i/hz;
+                    data[i]=.22f*Mathf.Exp(-6*t)*(Mathf.Sin(5529*t)+.4f*Mathf.Sin(11092*t));
+                }
+                chime=AudioClip.Create("Bell",hz,1,hz,false);
+                chime.SetData(data,0);
+            }
+            AudioSource.PlayClipAtPoint(chime,transform.position);
+        }
+
+        void RenderRange()
+        {
+            if(!ring)
+            {
+                var child=new GameObject("Inspection radius");
+                child.transform.SetParent(transform,false);
+                ring=child.AddComponent<LineRenderer>();
+                ring.sharedMaterial=ink=new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                ink.color=Color.cyan;
+                ring.loop=true;
+                ring.widthMultiplier=.045f;
+                ring.positionCount=64;
+            }
+            ring.enabled=true;
+            for(int i=0;i<ring.positionCount;i++)
+            {
+                float a=i*2*Mathf.PI/ring.positionCount;
+                ring.SetPosition(i,transform.position+new Vector3(Mathf.Cos(a)*Range,.08f,Mathf.Sin(a)*Range));
+            }
+        }
+
+        public void ResetClues()
+        {
+            Book.Clear();
+            foreach(var item in Items) item.ResetPlacement();
+            Physics.SyncTransforms();
+            noticeUntil=0;
+        }
+
+        void OnGUI()
+        {
+            if(!CanUse || Items==null) return;
+            float w=Screen.width,h=Screen.height;
+            if(journal)
+            {
+                float width=Mathf.Min(730,w-20);
+                float height=Mathf.Min(570,h-124);
+                var area=new Rect((w-width)/2,Mathf.Max(110,(h-height)/2),width,height);
+                var old=GUI.color;
+                GUI.color=new Color(1,.95f,.82f,.98f);
+                GUI.DrawTexture(area,Texture2D.whiteTexture);
+                GUI.color=old;
+                var style=new GUIStyle(GUI.skin.label){fontSize=16, fontStyle=FontStyle.Bold};
+                style.normal.textColor=new Color(.22f,.14f,.11f);
+                GUI.Label(new Rect(area.x+20,area.y+14,width-40,30),$"FIELD NOTES     /     {Book.Clues.Count} of {Items.Length}       ·       TAB to close",style);
+                if(Book.Clues.Count==0) GUI.Label(new Rect(area.x+20,area.y+60,width-40,30),"Inspect a clue with E to add your first note.",style);
+                float row=(height-56)/Mathf.Max(1,Items.Length);
+                style.fontSize=Mathf.Clamp((int)(row*.38f),10,15);
+                for(int i=0;i<Book.Clues.Count;i++)
+                {
+                    var e=Book.Clues[i];
+                    float y=area.y+48+i*row;
+                    style.fontStyle=FontStyle.Bold;
+                    GUI.Label(new Rect(area.x+20,y,width-40,row),$"{(int)e.seconds/60:00}:{(int)e.seconds%60:00}    {e.clue.title}    /    {e.place}",style);
+                    style.fontStyle=FontStyle.Normal;
+                    if(row>29) GUI.Label(new Rect(area.x+75,y+row*.46f,width-90,row*.6f),e.clue.observation,style);
+                }
+                return;
+            }
+            if(target!=null && Camera.main)
+            {
+                var screen=Camera.main.WorldToScreenPoint(target.Point+Vector3.up*.6f);
+                if(screen.z>0) GUI.Box(new Rect(Mathf.Clamp(screen.x-130,0,w-260),Mathf.Clamp(h-screen.y,110,h-70),260,29),"[E] Inspect   /   "+target.Prompt);
+            }
+            if(Time.unscaledTime<noticeUntil) GUI.Box(new Rect(w/2-150,h-84,300,28),notice);
+        }
+    }
+}

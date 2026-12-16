@@ -20,3 +20,4 @@ Every AI-assisted C# file starts with the comment `// AI-assisted: written with 
 | 16.12.2026 | Codex | “oluşturalım ayrıca bi de llm kuralları için md oluştursana” | Codex guide, runtime LLM rules and Phase 8 scope update | Documentation only, runtime verification pending |
 | 16.12.2026 | Codex + Unity MCP | f1'e basınca mouse ile kontrol edilebilen bi panel ui çıksın | Added DevGym, separate UI Toolkit panel and documentation | Verified in Play Mode with existing overlays intact |
 | 17.12.2026 | Codex + Unity MCP | oke bunları da ekleyebilirsin | Added free camera, NavMesh, route, distance, panel styling and PlayMode tests | Both scene cases passed via MCP coroutine execution |
+| 17.12.2026 | Codex + Unity MCP | oke doke oluştur branchi ardından hallet | Phase 5 checkpoint, clue assets, notebook, tools and tests | Paused at user request pending playthrough |
