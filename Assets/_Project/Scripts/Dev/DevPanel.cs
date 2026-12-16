@@ -1,4 +1,4 @@
-﻿// AI-assisted: Codex. See Docs/prompt_log.md.
+// AI-assisted: Codex. See Docs/prompt_log.md.
 
 using System;
 using Cursor = UnityEngine.Cursor;
@@ -12,7 +12,7 @@ using WhereIsDave.Core;
 
 namespace WhereIsDave.Dev
 {
-    public sealed class DevPanel : MonoBehaviour
+    public sealed partial class DevPanel : MonoBehaviour
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Register()
@@ -67,6 +67,8 @@ namespace WhereIsDave.Dev
             root = doc.rootVisualElement;
             root.pickingMode = PickingMode.Ignore;
             root.styleSheets.Add(Resources.Load<StyleSheet>("GymPanel"));
+            telemetry = Text(root, "", "telemetry");
+            telemetry.pickingMode = PickingMode.Ignore;
             frame = Box(root, "panel");
             var top = Box(frame, "bar");
             Text(top,"WHERE'S DAVE?   /   DEV PANEL","title");
@@ -142,9 +144,11 @@ namespace WhereIsDave.Dev
                 }
                 else
                 {
-                    var toggle = new Toggle("Panel FPS"){value=showFps};
+                    var topOptions = Box(content,"row");
+                    var toggle = new Toggle("Show FPS"){value=showFps};
                     toggle.RegisterValueChangedCallback(e=>showFps=e.newValue);
-                    content.Add(toggle);
+                    topOptions.Add(toggle);
+                    Tools();
                     Text(content,"QUICK ACTIONS","heading");
                 }
             }
@@ -167,6 +171,8 @@ namespace WhereIsDave.Dev
             }
             if(page==2)
             {
+                Option(content,"Dave route",showRoute,DrawRoute);
+                Option(content,"Distance",showDistance,v=>showDistance=v);
                 ActionButton(content,"Call Dave (test)",()=>dave.StartGoToBowl(player.transform.position));
                 ActionButton(content,"Hide (test)",dave.StartHide);
             }
@@ -206,11 +212,11 @@ namespace WhereIsDave.Dev
             frame.style.display=open?DisplayStyle.Flex:DisplayStyle.None;
             if(open)
             {
-                wasEnabled=player.enabled;
+                if(!flying) wasEnabled=player.enabled;
                 player.enabled=false;
                 Select(page);
             }
-            else player.enabled=wasEnabled;
+            else player.enabled=wasEnabled && !flying;
             UpdateCursor();
         }
 
@@ -228,6 +234,7 @@ namespace WhereIsDave.Dev
 
         void LateUpdate()
         {
+            InspectWorld();
             if(!open) return;
             if(Cursor.lockState!=CursorLockMode.None || !Cursor.visible) UpdateCursor();
             float scale=Mathf.Clamp(Mathf.Min(Screen.width/840f,(Screen.height-190)/510f),.35f,1.15f);
@@ -237,12 +244,15 @@ namespace WhereIsDave.Dev
             average=Mathf.Lerp(average,Time.unscaledDeltaTime,.1f);
             fps.text=showFps?$"{1/Mathf.Max(.001f,average):0} FPS":"";
             status.text=$"{gameObject.scene.name}    /    {game.State}    /    {game.Clock.Remaining:0}s";
-            info.text=page==2 || page==6 ? $"Dave   {dave.State}    /    {dave.TargetStop?.name ?? "Idle"}" :
+            info.text=page==2 || page==6 ? $"Dave   {Distance:0.0} m    /    {dave.State}    /    {dave.TargetStop?.name ?? "Idle"}" :
                 $"XYZ  {player.transform.position:F1}    /    Guesses  {game.WrongGuesses}/{game.MaxWrongGuesses}    /    {Time.timeScale:0.##}x";
         }
 
         void OnDestroy()
         {
+            if(wire) Destroy(wire);
+            if(meshInk) Destroy(meshInk);
+            if(routeInk) Destroy(routeInk);
             if(tuning) Destroy(tuning);
             if(settings) Destroy(settings);
         }

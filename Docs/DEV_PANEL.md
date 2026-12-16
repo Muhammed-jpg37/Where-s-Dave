@@ -11,3 +11,11 @@ The 40 by 36 metre grid has a ramp, stairs, jump blocks and five marked stations
 - AI shows current Dave state. Utility AI, Clues, NPC and LLM tools await their gameplay phases.
 
 For new tools, extend DevPanel.Select and bind to scene-local services. Keep controls below the existing overlays. Test opening and closing during both play and pause. Never save runtime tuning to project assets.
+
+## Inspection tools
+
+In F1 > General, select Free camera, close the panel, then use WASD and the mouse. Q descends, E rises, left Shift boosts speed. Turn Free camera off in the panel to return to the player. Escape pauses flight and gameplay.
+
+NavMesh snapshots the loaded navigation triangles in teal. Toggle it again after a rebake. Dave route draws the remaining agent path in orange at 10 Hz and clears when idle. Distance shows straight-line metres between the player and Dave even while flying. Route and distance are also available under Dave.
+
+Run DevPanelTests.InspectionTools in PlayMode for DevGym and Neighborhood.

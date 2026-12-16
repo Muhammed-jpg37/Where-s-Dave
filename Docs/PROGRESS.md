@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 17.12.2026 · Inspection tools
+
+F1 General now controls free flight, NavMesh, Dave path and distance. Both DevPanelTests cases passed in Play Mode via MCP. Verified flight and overlays in DevGym. Full regression suite pending. Phase 5 remains next.
+
 ## 16.12.2026 · DevGym and F1
 
 Added [DevGym](DEV_PANEL.md) before Phase 5. Play Mode checks covered both scenes, menu actions, F1, ESC and mouse navigation. Phase 5 remains next.
