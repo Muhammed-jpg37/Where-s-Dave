@@ -9,6 +9,7 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 ## Change log (vs. midterm GDD v1.0)
 | Date | Section | Change | Why / decided by |
 | :-- | :-- | :-- | :-- |
+| 16.12.2026 | Technical setup | [v1.2] Add DevGym and F1 controls. | User requested independent testing alongside existing overlays. |
 | 16.12.2026 | 5, 10, Parts A–C, risks | [v1.2] Require runtime LLM witness dialogue with offline templates in Phase 8. | User requested in-game LLM integration. |
 | 08.12.2026 | 2, Technical setup | Engine **Unity 6000.6.12f1** (was 6000.4.1f1); packages URP 17.6, Input System 1.20, Cinemachine 6.6, AI Navigation 2.0.17 | Project upgrade; whole team must use the same editor |
 | 08.12.2026 | 3 Controls, 4 | **New mechanic: Jump** (Space). Apex height 1.0 m, coyote time 0.12 s, jump buffer 0.12 s. Jumping is not running: Dave's hide rule only reacts to running | User decision (İlhan) |
@@ -405,6 +406,8 @@ Script and class names use PascalCase, prefabs start with `PF_`, ScriptableObjec
 DaveBrain, NpcWitness and Notebook read their settings from ScriptableObjects; there are no hard-coded numbers. UIManager only listens to GameManager's events.
 
 ![Main systems: 7 classes, 1 data layer](images/main_systems.png)
+
+[v1.2] Test mechanics in [DevGym](../DEV_PANEL.md) before integrating them in Neighborhood. F1 opens development controls in either scene.
 
 ## Production schedule
 v1.0 followed the course calendar (weeks 9–14):

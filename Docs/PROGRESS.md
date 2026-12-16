@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 16.12.2026 · DevGym and F1
+
+Added [DevGym](DEV_PANEL.md) before Phase 5. Play Mode checks covered both scenes, menu actions, F1, ESC and mouse navigation. Phase 5 remains next.
+
 ## 16.12.2026 · Codex and dialogue rules
 
 Added AGENTS.md and [LLM rules](LLM_RULES.md). Phase 8 now requires live inference and offline fallback. Documentation only. Next is Phase 5. Provider selection remains open.

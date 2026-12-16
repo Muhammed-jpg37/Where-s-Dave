@@ -44,6 +44,8 @@ Phases 0-6                  Phases 7-13                     Phases 14-17
 **MUST (never cut):** player + camera; neighborhood with 5 stops + NavMesh; Dave Utility AI (needs, scoring, activity) with debug view; runtime LLM dialogue with offline fallback, 4 neighbors with witness memory + reliability rules + templated dialogue; clues + notebook (clues, statements, guesses); HUD (sun clock, paws, prompt); guesses (3 wrong = lose), day timer loss, food bowl, follow to Kaelen = win; fallbacks (no path, low scores, stuck); restart keeping notebook; main / pause / game over / win screens; **Dave evasion layer A** (cover routes, senses + awareness, hide spots; decided 09.12.2026); Windows build; `prompt_log.md`, `credits.md`, AI comments in every script.
 **OPTIONAL (cut in this order):** Effekseer FX (use Particle System) → material-maker textures → meshoptimizer LOD → 4 Dave animations (keep 2) → gamepad polish → settings menu extras (keep volume + mouse) → Kaelen minute-4 hint polish → tracks aging visuals → day-cycle color polish → **learning Dave (evasion layer C, high priority: cut last)**. Evasion layer B is part of Phase 10b, not on this list.
 
+Development workflow · Use [DevGym and the F1 panel](DEV_PANEL.md) to test new features before Neighborhood integration.
+
 ## PROGRESS TRACKER
 Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED`. When resuming, start from the first row that is not `✅`.
 

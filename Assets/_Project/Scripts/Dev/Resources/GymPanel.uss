@@ -1,0 +1,16 @@
+﻿.panel { position:absolute; width: 780px; left:50%; margin-left:-390px; max-height:580px; background-color:rgba(17,25,36,.97); border-radius:16px; overflow:hidden; color:rgb(232,242,249); font-size:16px; }
+.bar,.main,.row { flex-direction:row; align-items:center; }
+.bar { background-color:rgb(26,39,52); padding:10px 20px; justify-content:space-between; flex-shrink:0; }
+.title,.heading,.accent { color:rgb(94,230,201); -unity-font-style:bold; }
+.title { font-size:18px; flex-grow:1; }
+.main { align-items:stretch; flex-grow:1; min-height:0; }
+.nav { width:170px; background-color:rgb(21,32,45); padding:10px; flex-shrink:0; }
+.body { padding:16px 24px; flex-grow:1; }
+.panel Button { background-image:none; background-color:rgb(43,60,77); color:rgb(226,237,248); border-width:0; border-radius:7px; padding:7px 14px; margin:3px; min-height:32px; font-size:15px; }
+.nav Button { -unity-text-align:middle-left; background-color:rgba(0,0,0,0); }
+.panel Button:hover { background-color:rgb(57,84,101); }
+.nav Button.selected,.panel Button:active { color:rgb(12,37,42); background-color:rgb(87,218,191); -unity-font-style:bold; }
+.heading { margin:8px 2px; letter-spacing:2px; }
+.hint,.panel Toggle Label { color:rgb(181,201,219); margin:5px 2px; }
+.panel Slider,.panel Toggle { margin:7px 4px; min-height:22px; }
+.row Button { flex-grow:1; }

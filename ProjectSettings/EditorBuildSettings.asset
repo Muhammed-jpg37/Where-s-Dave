@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/TestRange.unity
     guid: ebbfdbe4b102c304ab4f85f0281c3b6a
+  - enabled: 1
+    path: Assets/_Project/Scenes/DevGym.unity
+    guid: bfcfc60c6e632344dbad6015714e52a6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 6006bf6e133b60943b835a0619e1358b, type: 3}
