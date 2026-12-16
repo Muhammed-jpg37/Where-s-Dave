@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 16.12.2026 · Codex and dialogue rules
+
+Added AGENTS.md and [LLM rules](LLM_RULES.md). Phase 8 now requires live inference and offline fallback. Documentation only. Next is Phase 5. Provider selection remains open.
+
 ## 09.12.2026 (end of session 3) · User decisions: Phase 4 ✋, Dave evasion approved
 
 **User decisions**

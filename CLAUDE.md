@@ -1,6 +1,6 @@
 # WHERE'S DAVE? · Agent Front Door (CLAUDE.md)
 
-Claude reads this file automatically when it opens the project. For Codex, copy it as `AGENTS.md`.
+Claude reads this file automatically when it opens the project. Codex uses `AGENTS.md`.
 General working rules: the user-level skill **`game-dev-workflow`** (`~/.claude/skills/game-dev-workflow/SKILL.md`). This file only adds what is specific to this project; it wins on conflicts.
 
 ## Project
@@ -27,7 +27,7 @@ General working rules: the user-level skill **`game-dev-workflow`** (`~/.claude/
 - Names: PascalCase classes, `PF_` prefabs, `SO_` ScriptableObjects. No hard-coded numbers in DaveBrain, NpcWitness, Notebook: values come from ScriptableObjects.
 - `UIManager` only listens to `GameManager` events.
 - **AI disclosure (course rule):** every AI-assisted script starts with a comment saying so; prompts go into `Docs/prompt_log.md`; every line must be explainable by a team member.
-- No API keys in the repo (`.env` / `secrets.json` are git-ignored). The LLM dialogue is nice-to-have only and must fall back to templates.
+- No API keys in the repo (`.env` / `secrets.json` are git-ignored). Phase 8 requires runtime LLM dialogue and offline templates. See Docs/LLM_RULES.md.
 - Reference repos (outside the project, never compiled in): `C:\Users\Administrator\Where is Dave References\` (Effekseer, recastnavigation, material-maker, meshoptimizer).
 
 ## Lessons learned

@@ -32,7 +32,7 @@ Bu plan GDD'deki kararları uygulanabilir görevlere böler. GDD'de yazan sayıl
 - **Hedef:** Güneş batmadan (480 sn) Dave'i bul, mama kabıyla çağır, Kaelen'in evine götür.
 - **Kaybetme:** Süre biter **veya** 3 yanlış "burada" tahmini. Gün yeniden başlar; defterdeki bilgi ve komşu profilleri kalır, Dave'in ihtiyaçları yeniden rastgele olur.
 - **Döngü:** Keşfet → ipucu bul → komşuya sor → defterde eşleştir → Dave'in sonraki durağını tahmin et → git (koşu başına 5–8 tekrar).
-- **İki AI sistemi:** Dave için Utility AI + durum makinesi; komşular için tanık hafızası. LLM diyaloğu yalnızca "nice to have".
+- **Oyun içi AI:** Dave için Utility AI + durum makinesi; komşular için tanık hafızası. Faz 8’de [LLM diyaloğu ve çevrimdışı şablonlar](LLM_RULES.md) zorunlu.
 
 ---
 
@@ -138,7 +138,7 @@ Hafta 10'dan itibaren `main` her hafta oynanabilir kalır.
 - [ ] Teslim paketi: build, prompt log, asset lisans tablosu, güncel GDD
 
 ### Nice to have (zaman kalırsa, Hafta 13 öncesi değil)
-LLM komşu diyaloğu (şablona geri düşer, API anahtarı `.gitignore`'da), yavru kedi final sahnesi, gamepad, ikinci alan.
+Yavru kedi final sahnesi, gamepad, ikinci alan.
 
 ---
 
@@ -161,7 +161,7 @@ Git kuralı: `main` her zaman çalışır; herkes `feature/isim-konu` dalında �
 |---|---|
 | 3D asset yükü, stil tutarsızlığı | Tek paket ailesi, daha az prop, Dave animasyonu 2'ye (walk, sleep) iner |
 | Utility AI gecikir/saçmalar | İhtiyaç 4 → 3; kötüleşirse sabit rota listesi |
-| AI kodu anlaşılmıyor / LLM yavaş-pahalı | LLM tamamen çıkarılır; açıklanamayan kod sadeleştirilir |
+| AI kodu anlaşılmıyor / LLM yavaş-pahalı | İstekler sınırlandırılır, hata durumunda şablon kullanılır; açıklanamayan kod sadeleştirilir |
 
 ---
 
