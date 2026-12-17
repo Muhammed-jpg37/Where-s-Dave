@@ -1,6 +1,6 @@
 # Where's Dave? – Game Design Document (living version)
 
-**Version 1.3 (living) · last update 17.12.2026** · Team: Metin Giriniz
+**Version 1.4 (living) · last update 17.12.2026** · Team: Metin Giriniz
 Master copy of the midterm: [`MetinGiriniz_Midterm_GDD_v1.0.pdf`](MetinGiriniz_Midterm_GDD_v1.0.pdf) (3 November 2026, submitted 07.11.2026).
 This file is the **living GDD**: every time the team decides to leave or extend the midterm design, the change is written here in the same task, with a line in the change log below. Places that differ from v1.0 are marked **[v1.1]** or later version tags.
 
@@ -9,6 +9,7 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 ## Change log (vs. midterm GDD v1.0)
 | Date | Section | Change | Why / decided by |
 | :-- | :-- | :-- | :-- |
+| 17.12.2026 | 5, 7 | [v1.4] Implement needs, cover, activity signals and dynamic tracks. | Make Dave traceable without exposing the whole route. |
 | 17.12.2026 | 4, 7 | [v1.3] Twelve static clues and a temporary notebook. Fixed inspection prompt. | Keep the prompt readable when the player covers an item. |
 | 16.12.2026 | Technical setup | [v1.2] Add DevGym and F1 controls. | User requested independent testing alongside existing overlays. |
 | 16.12.2026 | 5, 10, Parts A–C, risks | [v1.2] Require runtime LLM witness dialogue with offline templates in Phase 8. | User requested in-game LLM integration. |
@@ -119,6 +120,8 @@ Values are starting estimates for the first prototype and will be tuned in playt
 ### 5.1 Dave: Utility AI + state machine
 **Technique:** Four need values (hunger, sleep, curiosity, sociability; each from 0 to 1) rise over time. At every decision, Dave scores 5 stops and walks to the highest-scoring one using the NavMesh. The behavior itself is a small state machine.
 
+**[v1.4]** SO_DaveSettings stores all four independent growth rates as a sampling range. Play reduces curiosity and sociability together. Dave excludes his current stop and chooses randomly if every eligible score falls below 0.2. Street, Sidewalk, Cover and CatPath costs are scaled together so the smallest cost is one. The current map uses marked back lanes, with actual exclusive shortcuts reserved for Phase 10b.
+
 **Score formula:** `score(stop) = Σ(need × stop weight) − 0.02 × distance(m) + random(0 to 0.1)`
 
 **Need growth:** Each need grows by 0.002 to 0.004 per second (random, different each run). While an activity runs at a stop, the matching need drops by 0.02 per second. At the start of each run, needs start at random values between 0.2 and 0.6, which produces a new daily route.
@@ -219,9 +222,11 @@ The player starts at S. The greenhouse (5) is the farthest from the street and t
 - Path lengths for Dave from Kaelen's door: park 32 m, grocery 34 m, balcony 48 m, Wren's garden 62 m, greenhouse 70 m.
 - Exact coordinates: `Docs/level-design.md`.
 
+**[v1.4] Dynamic tracks.** Dave alternates fur and paw prints every four metres while walking. Up to 48 remain in the scene. Tracks shrink and read Old after 90 seconds of scaled simulation time. E records the latest trail observation separately. A fixed clue has priority. Nearby activity text signals eating, sleeping or play.
+
 ### Clue list (12 items)
 
-**[v1.3]** At runtime, the nearest visible clue within two metres shows a fixed E prompt. Inspection records the unique clue, elapsed game time, location and position. Tab toggles temporary field notes without pausing. The greenhouse bell plays on inspection. The eight shared models and text are provisional. Moving tracks, final UI and knowledge carry-over remain later work.
+**[v1.3]** At runtime, the nearest visible clue within two metres shows a fixed E prompt. Inspection records the unique clue, elapsed game time, location and position. Tab toggles temporary field notes without pausing. The greenhouse bell plays on inspection. The eight shared models and text are provisional. Final UI and knowledge carry-over remain later work.
 
 | # | Clue | Location | What it shows |
 | :-- | :-- | :-- | :-- |

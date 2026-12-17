@@ -25,4 +25,20 @@ MonoBehaviour:
   bowlHungerThreshold: 0.5
   bowlRange: 6
   stuckTimeout: 60
+  pawModel: {fileID: 5133264371119483593, guid: feeb72e17686432478b5b9cef9ed7d69, type: 3}
+  furModel: {fileID: 5525178702936340052, guid: 65ee3583d1dfdad4ea1f1756db349edc, type: 3}
+  initialNeeds: {x: 0.2, y: 0.6}
+  growthPerSecond: {x: 0.002, y: 0.004}
+  reliefPerSecond: 0.02
+  distancePenalty: 0.02
+  noiseMax: 0.1
+  minimumScore: 0.2
+  trackSpacing: 4
+  oldTrackSeconds: 90
+  maxTracks: 48
+  streetCost: 6
+  sidewalkCost: 3
+  coverCost: 1
+  catPathCost: 0.8
+  signalDistance: 10
   randomSeed: 0

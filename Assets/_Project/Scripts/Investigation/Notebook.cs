@@ -1,4 +1,4 @@
-﻿// AI-assisted: Codex. See Docs/prompt_log.md.
+// AI-assisted: Codex. See Docs/prompt_log.md.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -44,9 +44,15 @@ namespace WhereIsDave.Investigation
             guesses.Add((stop,time,correct));
             Changed?.Invoke();
         }
+        public (string text, Vector3 point, float time)? LastTrack { get; private set; }
+        public void RecordTrack(string text,Vector3 point,float time)
+        {
+            LastTrack=(text,point,time);
+            Changed?.Invoke();
+        }
         public void Clear()
         {
-            ids.Clear(); entries.Clear(); statements.Clear(); guesses.Clear();
+            LastTrack=null; ids.Clear(); entries.Clear(); statements.Clear(); guesses.Clear();
             Changed?.Invoke();
         }
     }

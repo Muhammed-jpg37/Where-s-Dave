@@ -18,7 +18,7 @@ namespace WhereIsDave.AI
     /// <summary>
     /// Dave's state machine: Decide (score / pick a stop) → Walk (NavMesh) → Activity (20-40 s) → Decide.
     /// Hide and GoToBowl are entered from player actions (wired in Phase 10).
-    /// The stop choice is delegated to an <see cref="IStopSelector"/> (random now, Utility AI in Phase 7).
+    /// The stop choice is delegated to an <see cref="IStopSelector"/> (utility by default).
     /// All numbers come from <see cref="DaveSettings"/>.
     /// </summary>
     [RequireComponent(typeof(NavMeshAgent))]
@@ -28,6 +28,7 @@ namespace WhereIsDave.AI
 
         NavMeshAgent _agent;
         IStopSelector _selector;
+        public DaveUtility Utility { get; private set; }
         System.Random _random;
         float _stateTimeLeft;
         bool _warnedNoStops;
@@ -49,7 +50,7 @@ namespace WhereIsDave.AI
         void Awake()
         {
             _agent = GetComponent<NavMeshAgent>();
-            _selector ??= new RandomStopSelector();
+
             ApplySettings();
         }
 
@@ -61,6 +62,7 @@ namespace WhereIsDave.AI
                 enabled = false;
                 return;
             }
+            if(!GetComponent<DaveTrail>()) gameObject.AddComponent<DaveTrail>();
             SnapToNavMesh();
             EnterState(DaveState.Decide);
         }
@@ -76,17 +78,30 @@ namespace WhereIsDave.AI
         }
 
         /// <summary>Swaps the decision logic (Phase 7: Utility AI).</summary>
-        public void SetStopSelector(IStopSelector selector) => _selector = selector ?? new RandomStopSelector();
+        public void SetStopSelector(IStopSelector selector) => _selector = selector;
 
         void ApplySettings()
         {
             if (settings == null || _agent == null) return;
+            // Keep cost ratios while respecting Unity's lower bound of one.
+            float unit=Mathf.Min(1f,settings.streetCost,settings.sidewalkCost,settings.coverCost,settings.catPathCost);
+            void Cost(string area,float value)
+            {
+                int index=NavMesh.GetAreaFromName(area);
+                if(index>=0) _agent.SetAreaCost(index,value/unit);
+            }
+            Cost("Walkable",1f);
+            Cost("Street",settings.streetCost);
+            Cost("Sidewalk",settings.sidewalkCost);
+            Cost("Cover",settings.coverCost);
+            Cost("CatPath",settings.catPathCost);
             _agent.speed = settings.walkSpeed;
             _agent.angularSpeed = settings.angularSpeed;
             _agent.acceleration = settings.acceleration;
             _agent.stoppingDistance = settings.arrivalDistance * 0.5f;
             _agent.autoBraking = true;
             _random = settings.randomSeed != 0 ? new System.Random(settings.randomSeed) : new System.Random();
+            Utility=new DaveUtility(settings,_random);
         }
 
         void SnapToNavMesh()
@@ -100,6 +115,8 @@ namespace WhereIsDave.AI
         void Update()
         {
             float dt = Time.deltaTime;
+            if(dt<=0) return;
+            Utility.Tick(dt,State==DaveState.Activity && CurrentStop ? CurrentStop.Definition.activity : null);
             switch (State)
             {
                 case DaveState.Decide: UpdateDecide(dt); break;
@@ -122,7 +139,7 @@ namespace WhereIsDave.AI
                 DavePosition = transform.position,
                 Random = _random,
             };
-            var next = _selector.Choose(context);
+            var next = (_selector ?? Utility).Choose(context);
             if (next == null)
             {
                 if (!_warnedNoStops) Debug.LogWarning("[DaveBrain] No stop to choose (no StopMarkers in the scene?). Retrying.", this);

@@ -1,0 +1,85 @@
+// AI-assisted: Codex. See Docs/prompt_log.md.
+using System.Collections.Generic;
+using UnityEngine;
+
+
+namespace WhereIsDave.AI
+{
+    [RequireComponent(typeof(DaveBrain))]
+    public class DaveTrail : MonoBehaviour
+    {
+        readonly List<DaveTrack> pool=new();
+        DaveBrain brain;
+        Vector3 last;
+        float distance;
+        int cursor;
+        public int Count => pool.Count;
+        public string Signal => brain.State==DaveState.Activity && brain.CurrentStop ?
+            brain.CurrentStop.Definition.activity switch {
+                DaveActivity.Eat => "Munch...",
+                DaveActivity.Sleep => "Z z z",
+                _ => "Pounce!"
+            } : "";
+
+        void Start()
+        {
+            brain=GetComponent<DaveBrain>();
+            last=transform.position;
+        }
+
+        void LateUpdate()
+        {
+            Vector3 point=transform.position;
+            float step=Vector3.Distance(last,point);
+            last=point;
+            if(Time.deltaTime<=0 || !brain.Settings || !brain.Settings.pawModel || !brain.Settings.furModel) return;
+            if(brain.State!=DaveState.Walk) { distance=0; return; }
+            distance+=step;
+            if(distance<brain.Settings.trackSpacing) return;
+            distance=0;
+            bool fur=cursor%2==1;
+            int slot=cursor++%brain.Settings.maxTracks;
+            DaveTrack track;
+            if(slot>=pool.Count)
+            {
+                var obj=new GameObject("Dave trail");
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(obj,gameObject.scene);
+                var col=obj.AddComponent<SphereCollider>();
+                col.isTrigger=true;
+                col.radius=.17f;
+                track=obj.AddComponent<DaveTrack>();
+                pool.Add(track);
+                foreach(var model in new[]{brain.Settings.pawModel,brain.Settings.furModel})
+                {
+                    if(!model) continue;
+                    var visual=Instantiate(model,obj.transform);
+                    // The first three children are the shared static evidence pedestal and marker.
+                    for(int i=0;i<Mathf.Min(3,visual.transform.childCount);i++)
+                        visual.transform.GetChild(i).gameObject.SetActive(false);
+                }
+            }
+            else track=pool[slot];
+            for(int i=0;i<track.transform.childCount;i++)
+                track.transform.GetChild(i).gameObject.SetActive(i==(fur ? 1 : 0));
+            if(Physics.Raycast(point+Vector3.up*.4f,Vector3.down,out var hit,1f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))
+                point=hit.point;
+            track.Place(point+Vector3.up*(fur ? .11f : .035f),transform.rotation,brain.Settings.oldTrackSeconds,fur);
+        }
+
+        void OnGUI()
+        {
+            if(!brain || Signal.Length==0 || !Camera.main || !brain.Settings) return;
+            var cam=Camera.main;
+            var p=transform.position+Vector3.up*.65f;
+            if(Vector3.Distance(cam.transform.position,p)>brain.Settings.signalDistance ||
+                Physics.Linecast(cam.transform.position,p,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)) return;
+            var pos=cam.WorldToScreenPoint(p);
+            if(pos.z>0) GUI.Box(new Rect(pos.x-48,Screen.height-pos.y-38,96,28),Signal);
+        }
+
+        void OnDestroy()
+        {
+            foreach(var item in pool) if(item) Destroy(item.gameObject);
+        }
+    }
+}

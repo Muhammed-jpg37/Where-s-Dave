@@ -40,7 +40,7 @@ namespace WhereIsDave.Tests
             Walk(0,-7,4); Walk(12,-6); Walk(12,-25); Walk(0,-25,3);
             Walk(16,-25); Walk(16,-22); Walk(21,-22,5);
             Walk(21,-29); Walk(26,-30,6); Walk(21,-29); Walk(21,-22);
-            Walk(16,-22); Walk(16,0); Walk(5,21.5f,7); Walk(9,21.5f,8);
+            Walk(16,-22); Walk(19.5f,-7); Walk(19.5f,0); Walk(9.5f,0); Walk(9.5f,7); Walk(5,21.5f,7); Walk(9,21.5f,8);
             Walk(16,6); Walk(23.5f,6); Walk(23.5f,15,9);
             Walk(31,16,10); Walk(31,21,11); Walk(34,19.5f,12);
             Assert.AreEqual(12,actor.Book.Clues.Count);

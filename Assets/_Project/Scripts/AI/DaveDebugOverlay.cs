@@ -33,7 +33,7 @@ namespace WhereIsDave.AI
                 $"State: <b>{_brain.State}</b>   time left: {_brain.StateTimeLeft:F1} s\n" +
                 $"Target: {target}   path left: {path}\n" +
                 $"At / last stop: {at}\n" +
-                "Needs: (Phase 7)";
+                (_brain.Utility == null ? "" : $"Food {_brain.Utility.Needs.hunger:F2}   Rest {_brain.Utility.Needs.sleep:F2}   Cur {_brain.Utility.Needs.curiosity:F2}   Soc {_brain.Utility.Needs.sociability:F2}");
             GUI.Box(new Rect(screenPosition.x, screenPosition.y, 330f, 92f), text, _style);
         }
     }

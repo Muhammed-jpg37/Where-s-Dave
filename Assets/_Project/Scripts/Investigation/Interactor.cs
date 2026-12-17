@@ -105,6 +105,9 @@ namespace WhereIsDave.Investigation
                 var candidate=hits[i].GetComponent<IInteractable>();
                 if(candidate==null || hits[i].gameObject.scene!=gameObject.scene) continue;
                 float dist=(candidate.Point-origin).sqrMagnitude;
+                // A passing trail must never block a fixed clue.
+                if(best is ClueObject && candidate is not ClueObject) continue;
+                if(candidate is ClueObject && best is not ClueObject) limit=Range*Range;
                 if(dist>limit) continue;
                 if(Physics.Linecast(origin+Vector3.up, candidate.Point, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
                 limit=dist;
@@ -196,7 +199,10 @@ namespace WhereIsDave.Investigation
                 style.normal.textColor=new Color(.22f,.14f,.11f);
                 GUI.Label(new Rect(area.x+20,area.y+14,width-40,30),$"FIELD NOTES     /     {Book.Clues.Count} of {Items.Length}       ·       TAB to close",style);
                 if(Book.Clues.Count==0) GUI.Label(new Rect(area.x+20,area.y+60,width-40,30),"Inspect a clue with E to add your first note.",style);
-                float row=(height-56)/Mathf.Max(1,Items.Length);
+                if(Book.LastTrack is { } track)
+                    GUI.Label(new Rect(area.x+18,area.yMax-30,width-36,26),
+                        $"Trail  {(int)track.time/60:00}:{(int)track.time%60:00}    {track.text}    ({track.point.x:0}, {track.point.z:0})",style);
+                float row=(height-82)/Mathf.Max(1,Items.Length);
                 style.fontSize=Mathf.Clamp((int)(row*.38f),10,15);
                 for(int i=0;i<Book.Clues.Count;i++)
                 {

@@ -5,7 +5,7 @@ namespace WhereIsDave.AI
 {
     /// <summary>
     /// All tunable values of Dave's movement and state machine (GDD 5.1). Asset: SO_DaveSettings.
-    /// Need values for the Utility AI come in Phase 7 (SO_DaveNeeds).
+    /// Includes utility weights, navigation and trail settings.
     /// </summary>
     [CreateAssetMenu(fileName = "SO_DaveSettings", menuName = "Where's Dave/Dave Settings")]
     public class DaveSettings : ScriptableObject
@@ -40,6 +40,20 @@ namespace WhereIsDave.AI
         [Header("Fallbacks (used from Phase 11)")]
         [Tooltip("If Dave does not move for this long he is forced to sleep (GDD: 60 s).")]
         [Min(1f)] public float stuckTimeout = 60f;
+
+        [Header("Utility and investigation")]
+        public GameObject pawModel, furModel;
+        public Vector2 initialNeeds = new Vector2(.2f,.6f);
+        public Vector2 growthPerSecond = new Vector2(.002f,.004f);
+        [Min(0)] public float reliefPerSecond=.02f;
+        [Min(0)] public float distancePenalty=.02f;
+        [Min(0)] public float noiseMax=.1f;
+        public float minimumScore=.2f;
+        [Min(.1f)] public float trackSpacing=4f;
+        [Min(1)] public float oldTrackSeconds=90;
+        [Min(1)] public int maxTracks=48;
+        [Min(.1f)] public float streetCost=6, sidewalkCost=3, coverCost=1, catPathCost=.8f;
+        [Min(1)] public float signalDistance=10;
 
         [Header("Randomness")]
         [Tooltip("0 = a new random route every run; any other value repeats the same run (tests, debugging).")]

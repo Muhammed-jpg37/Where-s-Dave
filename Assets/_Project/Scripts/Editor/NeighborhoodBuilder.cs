@@ -303,6 +303,7 @@ namespace WhereIsDave.EditorTools
             surface.agentTypeID = agentTypeId;
             surface.collectObjects = CollectObjects.Children;
             surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+            DaveRoutes.Layout(level);
             surface.BuildNavMesh();
 
             var data = surface.navMeshData;

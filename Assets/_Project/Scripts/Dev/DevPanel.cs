@@ -194,8 +194,16 @@ namespace WhereIsDave.Dev
                     ActionButton(content,$"0{n}    {name}",()=>Move(stop.Position));
                 }
             }
-            if(page==8) ClueTools();
-            else if(page>=6) Text(content,new[]{"Utility AI  /  Phase 7","Witness memory  /  Phase 8","Notebook  /  Phase 5","Dialogue  /  Phase 8"}[page-6],"accent");
+            if(page==6)
+            {
+                Option(Box(content,"row"),"Dave route",showRoute,DrawRoute);
+                Option(Box(content,"row"),"NavMesh",showMesh,DrawMesh);
+                Text(content,"NEEDS AND LAST DECISION","heading");
+                aiReadout=Text(content,"","hint");
+                ActionButton(content,"Go to Dave",()=>Move(dave.transform.position+Vector3.back*1.5f));
+            }
+            else if(page==8) ClueTools();
+            else if(page==7 || page==9) Text(content,page==7 ? "Witness memory  /  Phase 8" : "Dialogue  /  Phase 8","accent");
         }
 
         void Move(Vector3 point)
@@ -233,6 +241,8 @@ namespace WhereIsDave.Dev
             if(Keyboard.current?.f1Key.wasPressedThisFrame==true) Toggle();
         }
 
+        Label aiReadout;
+        float refreshAt;
         void LateUpdate()
         {
             InspectWorld();
@@ -245,6 +255,17 @@ namespace WhereIsDave.Dev
             average=Mathf.Lerp(average,Time.unscaledDeltaTime,.1f);
             fps.text=showFps?$"{1/Mathf.Max(.001f,average):0} FPS":"";
             status.text=$"{gameObject.scene.name}    /    {game.State}    /    {game.Clock.Remaining:0}s";
+            if(page==6 && aiReadout!=null && Time.unscaledTime>=refreshAt)
+            {
+                refreshAt=Time.unscaledTime+.2f;
+                var utility=dave.Utility;
+                var needs=utility.Needs;
+                string report=$"Hunger {needs.hunger:P0}      Sleep {needs.sleep:P0}      Curiosity {needs.curiosity:P0}      Social {needs.sociability:P0}\n";
+                report+=utility.Scores.Count==0 ? "Evaluating" : utility.UsedFallback ? "Low scores / random choice" : "Highest score";
+                foreach(var pair in utility.Scores)
+                    report+=$"\n{(pair.Key==dave.TargetStop ? "> " : "   ")}{pair.Key.Definition.displayName}     {pair.Value:0.000}";
+                aiReadout.text=report;
+            }
             info.text=page==2 || page==6 ? $"Dave   {Distance:0.0} m    /    {dave.State}    /    {dave.TargetStop?.name ?? "Idle"}" :
                 $"XYZ  {player.transform.position:F1}    /    Guesses  {game.WrongGuesses}/{game.MaxWrongGuesses}    /    {Time.timeScale:0.##}x";
         }

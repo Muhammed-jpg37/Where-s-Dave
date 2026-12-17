@@ -4,6 +4,12 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 17.12.2026 - Phase 7 complete
+
+On main. Phase 6 verified and Phase 7 implemented. Test Runner passed 37 EditMode and 25 PlayMode cases after separating the flat speed test from level geometry, synchronizing physics and testing trails on a trip longer than the first one-metre walk. The 12-clue collision route still passes via the new gaps. Three fixed seeds produced three repeatable decision sequences.
+
+Neighborhood street exposure is a distance-weighted constant-speed estimate across all 20 directed routes, not actual player sightings. Worst of five fixed street observers 22.66%, nearest street-axis point 27.30%. F1 > AI shows needs, scores, selected destination and low-score fallback. Debug camera shots were taken in Play Mode. Track inspection writes only the most recent observation separately from the twelve clues. Ask for player feedback on finding Dave and readability. Next is Phase 8 witness memory and LLM dialogue. Confirm model choice and budget before any paid usage.
+
 ## 17.12.2026 - Phase 6 prototype
 
 Neighborhood Play Mode via MCP. Moved the character to the photo and bench, collected both clues, paused at 474.22 seconds remaining and verified clock and Dave stayed fixed. Resumed, advanced the clock for the last-minute warning and sunset, observed Lost/Sunset, then restarted into Playing with zero mistakes. No console errors. Notebook persistence is still planned for a later phase. Player feel and bell loudness need human review. User authorised Phase 7.

@@ -28,7 +28,9 @@ namespace WhereIsDave.Tests
         public void SetUp()
         {
             _ground = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            _ground.transform.position = new Vector3(0f, -0.5f, 0f);
+            // Keep the flat test lane outside any loaded gameplay scene's colliders.
+            var origin = new Vector3(300f, 0f, 0f);
+            _ground.transform.position = origin + new Vector3(0f, -0.5f, 0f);
             _ground.transform.localScale = new Vector3(200f, 1f, 200f);
 
             _settings = ScriptableObject.CreateInstance<PlayerSettings>(); // defaults = GDD values
@@ -36,9 +38,10 @@ namespace WhereIsDave.Tests
             _camera = new GameObject("TestCamera");
 
             _player = new GameObject("TestPlayer");
+            _player.transform.position = origin + new Vector3(0f, 0.05f, 0f);
             var cc = _player.AddComponent<CharacterController>();
             cc.height = 1.8f; cc.radius = 0.35f; cc.center = new Vector3(0f, 0.9f, 0f);
-            _player.transform.position = new Vector3(0f, 0.05f, 0f);
+            Physics.SyncTransforms();
             _controller = _player.AddComponent<PlayerController>();
             _controller.Configure(_settings, _input, _camera.transform);
         }

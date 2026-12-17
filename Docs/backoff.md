@@ -1,6 +1,12 @@
 # WHERE'S DAVE? · Session Handoff (backoff.md)
 
-## 17.12.2026 - Phase 5 implemented
+## 17.12.2026 - Phase 7 complete
+
+On main. Phase 6 verified and Phase 7 implemented. Test Runner passed 37 EditMode and 25 PlayMode cases after separating the flat speed test from level geometry, synchronizing physics and testing trails on a trip longer than the first one-metre walk. The 12-clue collision route still passes via the new gaps. Three fixed seeds produced three repeatable decision sequences.
+
+Neighborhood street exposure is a distance-weighted constant-speed estimate across all 20 directed routes, not actual player sightings. Worst of five fixed street observers 22.66%, nearest street-axis point 27.30%. F1 > AI shows needs, scores, selected destination and low-score fallback. Debug camera shots were taken in Play Mode. Track inspection writes only the most recent observation separately from the twelve clues. Ask for player feedback on finding Dave and readability. Next is Phase 8 witness memory and LLM dialogue. Confirm model choice and budget before any paid usage.
+
+## Archived Phase 5 implementation
 
 Continue on main after the Phase 5 merge. The user prefers direct main development in subsequent phases. Send screenshots, results and a short hands-on checklist after each phase. Ask before using desktop controls if Unity MCP is unavailable.
 

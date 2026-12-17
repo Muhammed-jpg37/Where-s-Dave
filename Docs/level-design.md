@@ -46,3 +46,7 @@ Built by the editor menu `Tools > Where's Dave > Phase 2 > Build Neighborhood Gr
 - Leading the player (GDD 7): warm greenhouse light (Phase 15) and bell / meow sounds (Phase 13) are not built yet.
 - **Greybox joins (09.12.2026):** boxes must never overlap with faces on the same plane (z-fighting). Pieces butt against each other; the EditMode test `ZFightingTests` checks every scene.
 - **Map scale-up (Phase 10b, decided 09.12.2026):** 140 × 140 m. The new layout must include back alleys, garden chains and hedge corridors for Dave's cat shortcuts (`CatPath`, `NavMeshLink`) and designer-placed hide spots (GDD 5.1b, `Docs/research/dave_evasion_report.md`).
+
+## Phase 7 cover
+
+The south street hedge has gaps at x -28 to -25, -11 to -8 and 18 to 21. The north gaps are at -24 to -20 and 8 to 11. DaveRoutes.Layout creates the planting and area volumes before NeighborhoodBuilder bakes. Recheck StreetExposure and WalkNeighborhoodWithoutTeleporting after any layout change.
