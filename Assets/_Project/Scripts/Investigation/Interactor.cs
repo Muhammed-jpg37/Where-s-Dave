@@ -209,12 +209,32 @@ namespace WhereIsDave.Investigation
                 }
                 return;
             }
-            if(target!=null && Camera.main)
+            if (Time.unscaledTime < noticeUntil)
+                Banner(notice);
+            else if (target != null)
+                Banner("[E]   Inspect    /    " + target.Prompt);
+        }
+
+        GUIStyle bannerStyle;
+        void Banner(string text)
+        {
+            // A fixed prompt remains readable if the player obscures the clue.
+            bannerStyle ??= new GUIStyle(GUI.skin.label)
             {
-                var screen=Camera.main.WorldToScreenPoint(target.Point+Vector3.up*.6f);
-                if(screen.z>0) GUI.Box(new Rect(Mathf.Clamp(screen.x-130,0,w-260),Mathf.Clamp(h-screen.y,110,h-70),260,29),"[E] Inspect   /   "+target.Prompt);
-            }
-            if(Time.unscaledTime<noticeUntil) GUI.Box(new Rect(w/2-150,h-84,300,28),notice);
+                alignment=TextAnchor.MiddleCenter,
+                fontStyle=FontStyle.Bold
+            };
+            bannerStyle.fontSize=Mathf.Clamp(Screen.height/54,14,22);
+            bannerStyle.normal.textColor=new Color(1f,.96f,.84f);
+            float width=Mathf.Min(Screen.width-16, bannerStyle.CalcSize(new GUIContent(text)).x+52);
+            var area=new Rect((Screen.width-width)/2,Screen.height-116,width,46);
+            var old=GUI.color;
+            GUI.color=new Color(.13f,.095f,.075f,.94f);
+            GUI.DrawTexture(area,Texture2D.whiteTexture);
+            GUI.color=new Color(1f,.72f,.23f);
+            GUI.DrawTexture(new Rect(area.x,area.y,5,area.height),Texture2D.whiteTexture);
+            GUI.color=old;
+            GUI.Label(area,text,bannerStyle);
         }
     }
 }

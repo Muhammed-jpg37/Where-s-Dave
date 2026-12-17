@@ -77,7 +77,7 @@ AI yardımıyla yazılan her script'in en üstünde bir yorum satırı olur.
 | `SO_DaveSenses` | **[09.12 karar, Faz 10]** Görüş konileri 12 m/100°, 5 m/220°, 1.5 m/360°; işitme koşma 10 m, yürüme 3 m, zıplayıp inme 5 m; farkındalık sönmesi ≈0.2/sn; eşikler 0.3 / 0.6 / 1.0 (GDD 5.1b). |
 | `SO_DaveDirector` | **[09.12 karar, Faz 10b]** Yakınlık göstergesi artış/azalış hızları, tavan eşiği, bekleme 25–40 sn, durak başına en çok 2 kaçış, gün eğrisi (son 60 sn yorgun Dave). |
 | `SO_FallbackRoute` | NavMesh başarısız olursa sabit durak sırası |
-| `SO_Clue` ×12 | Ad, konum, açıklama, ilgili durak, red-herring mi, ikon |
+| `SO_Clue` ×12 | Faz 5 tamamlandı. Kimlik, ad, konum, gözlem, koordinatlar, model ve zil bilgisi. Durak bağlantısı ve ikonlar sonraki arayüz aşamasında. |
 | `SO_Neighbor` ×4 | Ad, güvenilirlik, görüş 10 m / 120°, en çok 3 cevap, davranış türü, Dave'e verdiği isim |
 | `SO_DialogueTemplates` | Şablon cümleler + varsayılan cümleler |
 | `SO_FoodBowl` | Menzil 6 m, süre 20 sn, takip mesafesi 1.5 m |

@@ -8,7 +8,7 @@ The 40 by 36 metre grid has a ramp, stairs, jump blocks and five marked stations
 - Player adjusts a runtime copy of movement settings. Reset player returns to spawn.
 - Dave can be called to the player or put into the existing temporary hide state.
 - Game triggers a wrong guess, win or sunset. The original debug buttons remain available.
-- AI shows current Dave state. Utility AI, Clues, NPC and LLM tools await their gameplay phases.
+- AI shows current Dave state. Utility AI, NPC and LLM tools await their gameplay phases.
 
 For new tools, extend DevPanel.Select and bind to scene-local services. Keep controls below the existing overlays. Test opening and closing during both play and pause. Never save runtime tuning to project assets.
 
@@ -19,3 +19,7 @@ In F1 > General, select Free camera, close the panel, then use WASD and the mous
 NavMesh snapshots the loaded navigation triangles in teal. Toggle it again after a rebake. Dave route draws the remaining agent path in orange at 10 Hz and clears when idle. Distance shows straight-line metres between the player and Dave even while flying. Route and distance are also available under Dave.
 
 Run DevPanelTests.InspectionTools in PlayMode for DevGym and Neighborhood.
+
+## Clues
+
+F1 > Clues adjusts reach and toggles the radius. Go to clue moves the player. Spawn here moves one uncollected clue. Collect all fills the notebook. Reset clues clears entries and restores placements. Default range restores the player setting. Close F1 before interacting. Tab opens the temporary notebook.

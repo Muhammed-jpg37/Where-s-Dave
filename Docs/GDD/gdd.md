@@ -1,14 +1,15 @@
 # Where's Dave? – Game Design Document (living version)
 
-**Version 1.2 (living) · last update 16.12.2026** · Team: Metin Giriniz
+**Version 1.3 (living) · last update 17.12.2026** · Team: Metin Giriniz
 Master copy of the midterm: [`MetinGiriniz_Midterm_GDD_v1.0.pdf`](MetinGiriniz_Midterm_GDD_v1.0.pdf) (3 November 2026, submitted 07.11.2026).
-This file is the **living GDD**: every time the team decides to leave or extend the midterm design, the change is written here in the same task, with a line in the change log below. Places that differ from v1.0 are marked **[v1.1]** or **[v1.2]**.
+This file is the **living GDD**: every time the team decides to leave or extend the midterm design, the change is written here in the same task, with a line in the change log below. Places that differ from v1.0 are marked **[v1.1]** or later version tags.
 
 ---
 
 ## Change log (vs. midterm GDD v1.0)
 | Date | Section | Change | Why / decided by |
 | :-- | :-- | :-- | :-- |
+| 17.12.2026 | 4, 7 | [v1.3] Twelve static clues and a temporary notebook. Fixed inspection prompt. | Keep the prompt readable when the player covers an item. |
 | 16.12.2026 | Technical setup | [v1.2] Add DevGym and F1 controls. | User requested independent testing alongside existing overlays. |
 | 16.12.2026 | 5, 10, Parts A–C, risks | [v1.2] Require runtime LLM witness dialogue with offline templates in Phase 8. | User requested in-game LLM integration. |
 | 08.12.2026 | 2, Technical setup | Engine **Unity 6000.6.12f1** (was 6000.4.1f1); packages URP 17.6, Input System 1.20, Cinemachine 6.6, AI Navigation 2.0.17 | Project upgrade; whole team must use the same editor |
@@ -102,7 +103,6 @@ Values are starting estimates for the first prototype and will be tuned in playt
 
 | Mechanic | Rule | Tunable values | Edge cases |
 | :-- | :-- | :-- | :-- |
-| 16.12.2026 | 5, 10, Parts A–C, risks | [v1.2] Require runtime LLM witness dialogue with offline templates in Phase 8. | User requested in-game LLM integration. |
 | Movement **[v1.1 values]** | CharacterController, camera-relative, smooth acceleration, turns to the move direction | walk 3.5, run 6 m/s, acceleration 25 m/s², turn 720 °/s, gravity −20 m/s² (`SO_PlayerSettings`) | No movement without input; running only counts while moving |
 | **Jump [v1.1]** | Space jumps when grounded (or within coyote time) | jump height 1.0 m, coyote 0.12 s, buffer 0.12 s | No double jump; 1.5 m hedges cannot be jumped; **[v1.1, 09.12]** a jump landing is heard by Dave within 5 m (5.1b) |
 | Day timer **[v1.1 details]** | The sun moves across the sky from morning to evening in 480 s; Kaelen warns the player at minute 4 and in the last 60 s; at 0 the run is lost ("The sun has set") | Total 480 s, warnings at 240 s and 60 s left, sun height 50° → 6°, light tint 60 %, sun 1.1 → 0.75, sky light 1.0 → 0.55 (`SO_GameSettings`) | The timer keeps running with the notebook open and stops on Esc; a big time jump still fires every warning once, in order; nothing can lose a run that is already won |
@@ -135,8 +135,7 @@ Decide starts every cycle; Hide and Go to bowl are triggered by the player's act
 ![Dave state diagram: 5 states](images/dave_state_diagram.png)
 
 | # | Stop | Needs it satisfies (weight) | Activity | Who knows about it |
-| :-- | :-- | :-- | :-- |
-| 16.12.2026 | 5, 10, Parts A–C, risks | [v1.2] Require runtime LLM witness dialogue with offline templates in Phase 8. | User requested in-game LLM integration. | :-- |
+| :-- | :-- | :-- | :-- | :-- |
 | 1 | Behind the grocery | hunger 0.8, curiosity 0.2 | Eat | Grocer Bram |
 | 2 | Wren's garden | sociability 0.7, curiosity 0.5 | Play | Wren (child) |
 | 3 | Park bench | sleep 0.6, sociability 0.2 | Sleep | Gossip Isolde |
@@ -168,8 +167,7 @@ Inspired by the Alien: Isolation xenomorph AI (a director that knows everything 
 **Rules that never change:** Dave never teleports and never "knows" the player's position; there is always something fair to follow (bell, meow, rustle, paw prints, a visible tail); near sunset Dave gets tired so every run stays winnable (cozy = earned, not impossible).
 
 | Layer | Part | Rule | Values (start) | Phase |
-| :-- | :-- | :-- | :-- |
-| 16.12.2026 | 5, 10, Parts A–C, risks | [v1.2] Require runtime LLM witness dialogue with offline templates in Phase 8. | User requested in-game LLM integration. | :-- |
+| :-- | :-- | :-- | :-- | :-- |
 | **A (Must)** | Cover routes | NavMesh area costs for the Dave agent: he prefers hedges, walls and gardens and crosses the street short and straight | Street 6, Sidewalk 3, Cover 1, CatPath 0.8 (`SO_DaveSettings`); target: visible from the street < 30 % of his travel time | 7 |
 | **A (Must)** | Senses + awareness | Vision cones and hearing feed an awareness value that builds up and fades; walls block sight | Cones 12 m / 100°, 5 m / 220°, 1.5 m / 360°; hearing run 10 m, walk 3 m, jump landing 5 m; fade ≈ 0.2/s; Unaware < 0.3 ≤ Suspicious (stops, ears up) < 0.6 ≤ Alert (sneaks away) < 1 = Spooked (runs to hide) (`SO_DaveSenses`) | 10 |
 | **A (Must)** | Hide spots | Designer-placed spots (bush, under a bench / car, behind pots); Dave picks the one far from the player, out of sight and reachable first; peeks before leaving | Hide 15 s (GDD) | 10 |
@@ -197,7 +195,6 @@ Inspired by the Alien: Isolation xenomorph AI (a director that knows everything 
 
 | Character | Role | Look | Ability / behavior |
 | :-- | :-- | :-- | :-- |
-| 16.12.2026 | 5, 10, Parts A–C, risks | [v1.2] Require runtime LLM witness dialogue with offline templates in Phase 8. | User requested in-game LLM integration. |
 | Player | New neighbor, investigator | Ordinary young person with a backpack, cartoon style | Walks, runs, **jumps [v1.1]**, inspects clues, talks, takes notes |
 | Kaelen | Quest giver, neighborhood auntie | Round, flowered apron, big glasses | Grows impatient over time, gives a warning at minute 4 and in the last minute |
 | Dave | Target cat | Orange, chubby, red collar | Roams via Utility AI, leaves paw prints, hides if the player runs |
@@ -223,9 +220,11 @@ The player starts at S. The greenhouse (5) is the farthest from the street and t
 - Exact coordinates: `Docs/level-design.md`.
 
 ### Clue list (12 items)
+
+**[v1.3]** At runtime, the nearest visible clue within two metres shows a fixed E prompt. Inspection records the unique clue, elapsed game time, location and position. Tab toggles temporary field notes without pausing. The greenhouse bell plays on inspection. The eight shared models and text are provisional. Moving tracks, final UI and knowledge carry-over remain later work.
+
 | # | Clue | Location | What it shows |
 | :-- | :-- | :-- | :-- |
-| 16.12.2026 | 5, 10, Parts A–C, risks | [v1.2] Require runtime LLM witness dialogue with offline templates in Phase 8. | User requested in-game LLM integration. |
 | 1 | Old photo (Dave and Kaelen) | Kaelen's house | Dave's normal daily habit |
 | 2 | Tuft of orange fur | Park bench | Dave slept here |
 | 3 | Fish bone | Behind the grocery | Dave ate here |
@@ -335,15 +334,13 @@ Web sources were last checked on 3 November 2026.
 ## Part A: AI in the game
 | AI feature | What it does | Technique / tool | Why AI makes the game better |
 | :-- | :-- | :-- | :-- |
-| 16.12.2026 | 5, 10, Parts A–C, risks | [v1.2] Require runtime LLM witness dialogue with offline templates in Phase 8. | User requested in-game LLM integration. |
 | Dave's decisions | Picks one of 5 stops based on his 4 needs and walks there | Our own C# code: Utility AI + state machine, Unity NavMesh | A target that is not fixed makes every run different, so the player cannot memorize the solution |
 | Neighbor witness memory | Records the Dave moments they saw and turns them into sentences when asked | Our own C# code, templated dialogue | Statements come from the simulation, not from invention; contradictions make the player think |
 | [v1.2] Required LLM neighbor dialogue | Says the same record data with more natural sentences | An LLM API or a local model; falls back to templated dialogue on failure | More variety in conversation, but the game must stay fully playable without an LLM |
 
 ## Part B: AI in your workflow
 | Task area | Tool (suggested) | What you will use it for | How you will check the output | Cost and access |
-| :-- | :-- | :-- | :-- |
-| 16.12.2026 | 5, 10, Parts A–C, risks | [v1.2] Require runtime LLM witness dialogue with offline templates in Phase 8. | User requested in-game LLM integration. | :-- |
+| :-- | :-- | :-- | :-- | :-- |
 | Coding (C#) | A chat assistant and/or GitHub Copilot, Unity AI Assistant (**[v1.1] Claude Code + MCP for Unity**) | Utility AI skeleton, ScriptableObject structure, debugging | We compile and run all code, a team member can explain it line by line, an AI comment goes at the top of each script; **[v1.1] automated EditMode / PlayMode tests for every system** | Claude |
 | Art and textures | An image generation model, licensed low-poly packs | Texture and concept experiments | Style consistency check, hand fixes, license record | Low poly assets gathered from asset stores |
 | Audio and music | A music/sound generation tool or a CC0 library | Background music, short effects | Check for similarity to copyrighted music, tool terms of use | Not decided |

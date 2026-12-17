@@ -1,6 +1,12 @@
 # WHERE'S DAVE? · Session Handoff (backoff.md)
 
-## 17.12.2026 - Phase 5 checkpoint (paused by user)
+## 17.12.2026 - Phase 5 implemented
+
+Continue on main after the Phase 5 merge. The user prefers direct main development in subsequent phases. Send screenshots, results and a short hands-on checklist after each phase. Ask before using desktop controls if Unity MCP is unavailable.
+
+All 36 EditMode and 22 PlayMode tests passed, including a collision-checked route through all twelve Neighborhood clues. Domain reload restored. Check prompt readability, bell volume, notebook and reset with the player. Next is Phase 6 prototype review, pending player feedback. Do not repeat the setup from earlier notes.
+
+## Archived Phase 5 checkpoint
 
 Resume on feature/interaction-clues, based on devpanel-gym at 9147b01. No push. Check git status and the active scene before work. Neighborhood had unsaved edits before this session. Do not overwrite them or stage unrelated ProjectSettings. The older handoff below is historical.
 
