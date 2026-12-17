@@ -24,7 +24,10 @@ namespace WhereIsDave.Tests
             var director=cat.GetComponent<DaveDirector>();
             var actor=Object.FindAnyObjectByType<Interactor>();
             Assert.AreEqual(12,actor.Items.Length);
-            Assert.AreEqual(4,Object.FindObjectsByType<NpcWitness>(FindObjectsSortMode.None).Length);
+            var witnesses=Object.FindObjectsByType<NpcWitness>(FindObjectsSortMode.None);
+            Assert.AreEqual(4,witnesses.Length);
+            Assert.Greater(witnesses.Single(w=>w.Memory.Who==Neighbor.Bram).Memory.Entries.Count,0,
+                "The grocery stop decal must not block Bram's view at the start of the day.");
             Assert.AreEqual(5,StopMarker.Active.Count);
             Assert.IsNotNull(LevelAnchor.Find(LevelAnchorType.KaelenDoor));
             var path=new NavMeshPath();

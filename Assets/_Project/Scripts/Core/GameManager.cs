@@ -3,6 +3,7 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using WhereIsDave.Player;
+using WhereIsDave.Investigation;
 
 namespace WhereIsDave.Core
 {
@@ -19,6 +20,20 @@ namespace WhereIsDave.Core
         [SerializeField] GameSettings settings;
         [SerializeField] DayClock clock;
         [SerializeField] PlayerInputReader input;
+
+        static (string scene, Notebook book)? nextDay;
+        Notebook carriedBook;
+        bool restarting;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetRestartState()=>nextDay=null;
+
+        public Notebook TakeRestartNotebook()
+        {
+            var book=carriedBook;
+            carriedBook=null;
+            return book;
+        }
 
         public static GameManager Current { get; private set; }
 
@@ -47,6 +62,11 @@ namespace WhereIsDave.Core
         void Awake()
         {
             Current = this;
+            if(nextDay is { } carry)
+            {
+                if(carry.scene==gameObject.scene.path)carriedBook=carry.book;
+                nextDay=null;
+            }
             Time.timeScale = 1f;
             if (settings == null) Debug.LogError("[GameManager] No GameSettings assigned.", this);
             if (clock == null) Debug.LogError("[GameManager] No DayClock assigned.", this);
@@ -121,10 +141,19 @@ namespace WhereIsDave.Core
             GameLost?.Invoke(reason);
         }
 
-        /// <summary>Reloads the level for a new day (notebook knowledge carry-over comes with the notebook, Phase 9).</summary>
+        /// <summary>Reloads this level and carries the notebook's learned knowledge into the next day.</summary>
         public void RestartDay()
         {
             Time.timeScale = 1f;
+            if(restarting)return;
+            restarting=true;
+            foreach(var root in gameObject.scene.GetRootGameObjects())
+            {
+                var actor=root.GetComponentInChildren<Interactor>();
+                if(!actor)continue;
+                nextDay=(gameObject.scene.path,actor.Book.ForNextDay());
+                break;
+            }
             SceneManager.LoadScene(gameObject.scene.name);
         }
 

@@ -24,6 +24,9 @@ namespace WhereIsDave.EditorTools
             ground.localScale=new Vector3(140,1,140);
             foreach(var collider in level.GetComponentsInChildren<Collider>())
                 if(collider.name is "Central park lawn" or "Tree crown" or "Crop")collider.enabled=false;
+            foreach(var marker in Object.FindObjectsByType<StopMarker>())
+                foreach(var collider in marker.GetComponentsInChildren<Collider>())
+                    if(collider.name=="Stop decal")collider.enabled=false;
             var generated=level.transform.Find("Gameplay geometry");
             if(generated)Object.DestroyImmediate(generated.gameObject);
             generated=new GameObject("Gameplay geometry").transform;

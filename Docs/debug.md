@@ -47,3 +47,7 @@ Template:
 ## 17 December 2026 · Witness dialogue
 
 A trail near Bram could consume E. Prefer fixed clues, then witnesses, then trails. The first live answer combined near with Behind the grocery. Render prepositional map labels directly. Late model completions must never replace a later conversation, tested with a pending task and close.
+
+## 17 December 2026 · Park witness occlusion
+
+The prototype stop decals were solid cylinder colliders. Bram's line of sight hit the grocery decal instead of Dave. The scene builder now disables decal colliders before baking. The park PlayMode check verifies Bram sees the grocery startup sighting.

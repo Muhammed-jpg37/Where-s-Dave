@@ -20,16 +20,36 @@ namespace WhereIsDave.Investigation
         }
         readonly List<Entry> entries = new();
         readonly HashSet<string> ids = new();
-        readonly List<(string witness,string stop,string text,float time)> statements = new();
+        readonly List<(string witness,string stop,string text,float time,int day)> statements = new();
         readonly List<(string stop,float time,bool correct)> guesses = new();
         public IReadOnlyList<Entry> Clues => entries;
-        public IReadOnlyList<(string witness,string stop,string text,float time)> Statements => statements;
+        public IReadOnlyList<(string witness,string stop,string text,float time,int day)> Statements => statements;
         public IReadOnlyList<(string stop,float time,bool correct)> Guesses => guesses;
+        readonly SortedSet<string> profiles=new(StringComparer.Ordinal);
+        public IReadOnlyCollection<string> Profiles => profiles;
+        public int Day {get;private set;}=1;
+        public int EvidenceToday {get;private set;}
         public event Action Changed;
+
+        public Notebook ForNextDay()
+        {
+            var next=new Notebook {Day=Day+1};
+            next.entries.AddRange(entries);
+            next.ids.UnionWith(ids);
+            next.statements.AddRange(statements);
+            next.profiles.UnionWith(profiles);
+            return next;
+        }
+
+        public void Meet(string witness)
+        {
+            if(profiles.Add(witness))Changed?.Invoke();
+        }
         public bool Has(ClueDefinition clue) => ids.Contains(clue.id);
         public bool Record(ClueDefinition clue,float time,Vector3 position,string place)
         {
             if (!clue || string.IsNullOrEmpty(clue.id) || !ids.Add(clue.id)) return false;
+            EvidenceToday++;
             entries.Add(new Entry(clue,time,position,place));
             Changed?.Invoke();
             return true;
@@ -41,7 +61,9 @@ namespace WhereIsDave.Investigation
         }
         public void AddStatement(string witness,string stop,string text,float time)
         {
-            statements.Add((witness,stop,text,time));
+            EvidenceToday++;
+            profiles.Add(witness);
+            statements.Add((witness,stop,text,time,Day));
             Changed?.Invoke();
         }
         public void AddGuess(string stop,float time,bool correct)
@@ -52,12 +74,13 @@ namespace WhereIsDave.Investigation
         public (string text, Vector3 point, float time)? LastTrack { get; private set; }
         public void RecordTrack(string text,Vector3 point,float time)
         {
+            EvidenceToday++;
             LastTrack=(text,point,time);
             Changed?.Invoke();
         }
         public void Clear()
         {
-            LastTrack=null; observations.Clear(); ids.Clear(); entries.Clear(); statements.Clear(); guesses.Clear();
+            LastTrack=null; EvidenceToday=0; profiles.Clear(); observations.Clear(); ids.Clear(); entries.Clear(); statements.Clear(); guesses.Clear();
             Changed?.Invoke();
         }
     }

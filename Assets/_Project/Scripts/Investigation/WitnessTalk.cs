@@ -71,6 +71,7 @@ namespace WhereIsDave.Investigation
         {
             if(npc) return;
             npc=witness;
+            actor.Book.Meet(witness.Memory.Name);
             input.InDialogue=true;
             Cursor.lockState=CursorLockMode.None;
             Cursor.visible=true;

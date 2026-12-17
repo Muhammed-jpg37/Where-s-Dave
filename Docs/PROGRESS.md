@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 17.12.2026 - Phase 11 verified
+
+A daily restart preserves gathered clues, day-labeled statements and known witnesses in the same level. Daily guesses and the last fresh trail reset. Kaelen gives a midday lead when no evidence is collected that day. Dave tries a fixed stop order when a path fails and sleeps briefly before retrying if stuck. Park stop decals no longer block sightings. See PHASE11_TEST.md. Next is Phase 12 menus and settings.
+
 ## 17.12.2026 - Phase 10b verified
 
 The park prototype now runs a complete day with its own NavMesh, evidence and witnesses. Three Dave-only shortcuts, tracks and a local director are active. The approved compact layout sits within a 140 × 140 m boundary. Verified all 20 directed routes, one live passage traversal and a controlled win at Kaelen's door. 70 automated tests passed. Next is Phase 11 fallback and notebook persistence.

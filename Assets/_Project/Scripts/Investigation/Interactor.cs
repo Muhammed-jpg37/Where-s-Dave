@@ -29,7 +29,7 @@ namespace WhereIsDave.Investigation
             }
         }
 
-        public Notebook Book { get; } = new();
+        public Notebook Book { get; private set; } = new();
         public ClueObject[] Items { get; private set; }
         public float Range { get; set; }
         public bool ShowRadius { get; set; }
@@ -56,6 +56,7 @@ namespace WhereIsDave.Investigation
             player=GetComponent<PlayerController>();
             input=GetComponent<PlayerInputReader>();
             game=GameManager.Current;
+            if(game)Book=game.TakeRestartNotebook()??Book;
             Range=player.Settings.interactionRange;
             var defs=Resources.LoadAll<ClueDefinition>("DaveClues").OrderBy(c=>c.id).ToArray();
             Items=new ClueObject[defs.Length];
@@ -85,10 +86,12 @@ namespace WhereIsDave.Investigation
                 obj.name=c.id+"  "+c.title;
                 Items[i]=obj.AddComponent<ClueObject>();
                 Items[i].Initialize(c,place);
+                if(Book.Has(c))obj.SetActive(false);
             }
             if(game && gameObject.scene.name!="TestRange")
             {
                 NpcWitness.Install(this);
+                gameObject.AddComponent<KaelenHints>().Bind(game,Book);
                 var cat=FindAnyObjectByType<DaveBrain>();
                 if(cat)
                 {
@@ -278,7 +281,7 @@ namespace WhereIsDave.Investigation
             GUI.BeginGroup(bounds);
             FieldUI.Fill(new(0,0,width,height),FieldUI.Paper);
             FieldUI.Fill(new(0,0,width,68),FieldUI.Green);
-            GUI.Label(new(22,15,width-142,36),"Field notes",FieldUI.Label(27,Color.white,true));
+            GUI.Label(new(22,15,width-142,36),"Field notes    /    Day "+Book.Day,FieldUI.Label(27,Color.white,true));
             if(GUI.Button(new(width-108,17,86,31),"Close  [Tab]")) SetJournal(false);
             string[] tabs={"Clues","Witnesses","Map","Guesses"};
             float tabWidth=(width-48)/tabs.Length;
@@ -300,13 +303,16 @@ namespace WhereIsDave.Investigation
             var title=FieldUI.Label(17,FieldUI.Ink,true);
             var body=FieldUI.Label(15,FieldUI.Ink);
             bool clues=page==0;
+            var known=clues?"":string.Join("  ·  ",Book.Profiles);
+            float header=known.Length==0?0:35;
             int count=clues?Book.Clues.Count:Book.Statements.Count;
             bool track=clues && Book.LastTrack.HasValue;
             float entryHeight=76;
             float width=view.width-20;
-            scroll=GUI.BeginScrollView(view,scroll,new Rect(0,0,width,Mathf.Max(view.height-1,(count+(track?1:0))*entryHeight)));
+            scroll=GUI.BeginScrollView(view,scroll,new Rect(0,0,width,Mathf.Max(view.height-1,(count+(track?1:0))*entryHeight+header)));
+            if(header>0)GUI.Label(new(4,4,width-8,30),known,body);
             if(count==0 && !track)
-                GUI.Label(new(4,6,width-8,60),clues?"Inspect clues with E to fill these pages.":"Talk to a neighbor to record a sighting.",body);
+                GUI.Label(new(4,header+6,width-8,60),clues?"Inspect clues with E to fill these pages.":"Talk to a neighbor to record a sighting.",body);
             for(int i=0;i<count;i++)
             {
                 string heading,detail;
@@ -319,10 +325,10 @@ namespace WhereIsDave.Investigation
                 else
                 {
                     var entry=Book.Statements[count-1-i];
-                    heading=entry.witness;
+                    heading=entry.witness+"   /   Day "+entry.day;
                     detail=entry.text;
                 }
-                float y=i*entryHeight;
+                float y=header+i*entryHeight;
                 FieldUI.Fill(new(0,y,width,1),new Color(.78f,.70f,.58f));
                 GUI.Label(new(4,y+5,width-8,28),heading,title);
                 GUI.Label(new(4,y+31,width-8,43),detail,body);

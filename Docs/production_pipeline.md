@@ -63,7 +63,7 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | 9 | HUD, notebook UI, dialogue UI | 2 | VERIFIED | 17.12.2026 | Live UI captures, 66 passing tests and UI handoff. |
 | 10 | Guesses, food bowl, hiding, follow, win / lose flow + evasion A2/A3 | 2 | VERIFIED | 17.12.2026 | **+ Evasion A2/A3 (decided 09.12):** `DaveSenses` + `SO_DaveSenses` (3 cones, hearing, awareness build / fade, 4 levels) replace the "run within 4 m" hide rule; spooked Dave ignores the bowl; `HideSpot` markers + scoring + peek. Spec: GDD 5.1b, report 3.2–3.3. |
 | 10b | Park-centered neighborhood scene within a 140 × 140 m boundary + Dave shortcuts and director | 2 | VERIFIED | 17.12.2026 | Separate playable prototype with compact central layout. All 20 directed stop routes pass. See PHASE10B_TEST.md. |
-| 11 | Fallbacks + Kaelen hints + day restart with kept notebook | 2 | ⬜ NOT STARTED | | |
+| 11 | Fallbacks + Kaelen hints + day restart with kept notebook | 2 | VERIFIED | 17.12.2026 | See PHASE11_TEST.md. |
 | 12 | Menus, pause, settings, game over / win screens | 2 | ⬜ NOT STARTED | | |
 | 13 | 🏁 Content gate (sound + music placeholders, first playtest) | 2 | ⬜ NOT STARTED | | |
 | 14 | Art integration (licensed low-poly packs, Dave/NPC models, animations) | 3 | ⬜ NOT STARTED | | |

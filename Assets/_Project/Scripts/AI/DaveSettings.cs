@@ -40,6 +40,8 @@ namespace WhereIsDave.AI
         [Header("Fallbacks (used from Phase 11)")]
         [Tooltip("If Dave does not move for this long he is forced to sleep (GDD: 60 s).")]
         [Min(1f)] public float stuckTimeout = 60f;
+        [Min(.1f)] public float recoverySleep = 8f;
+        public int[] fallbackRoute = {1,2,5,4,3};
 
         [Header("Utility and investigation")]
         public GameObject pawModel, furModel;

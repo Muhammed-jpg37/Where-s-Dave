@@ -14,7 +14,7 @@ namespace WhereIsDave.AI
         float distance;
         int cursor;
         public int Count => pool.Count;
-        public string Signal => brain.Peeking ? "Peek..." :
+        public string Signal => brain.State==DaveState.RecoverySleep ? "Z z z" : brain.Peeking ? "Peek..." :
             brain.State==DaveState.Hide ? "" :
             brain.Reaction==DaveAwareness.Alert ? "!" :
             brain.Reaction==DaveAwareness.Suspicious ? "?" :

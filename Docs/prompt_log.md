@@ -40,3 +40,7 @@ Codex implemented the recovery loop, senses, notebook guesses, outcome feedback 
 ## 17 December 2026 · Phase 10b
 
 Codex used the approved park illustration as a blockout reference, wired the scene and implemented the cat passages, director and regression tests. Human playtest pending.
+
+## 17 December 2026 · Phase 11
+
+Codex implemented day-scoped notebook carry-over, Kaelen's midday hint, fixed-route fallback and timed recovery sleep. Codex reproduced and removed park decal occlusion and added regression coverage. Human playtest pending.

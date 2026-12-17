@@ -15,6 +15,7 @@ namespace WhereIsDave.AI
         GoToBowl,
         Follow,
         Shortcut,
+        RecoverySleep,
     }
 
     /// <summary>
@@ -40,6 +41,11 @@ namespace WhereIsDave.AI
         bool _bowlArrived;
         Vector3 _shortcutExit;
         bool _headingToExit;
+        float _stillTime;
+        Vector3 _movementAnchor;
+        int _routeCursor=-1;
+        public string LastRecovery {get;private set;}
+        public bool OnFallbackRoute => _routeCursor>=0;
         public bool InShortcut => State==DaveState.Shortcut && _agent.isOnOffMeshLink;
         public DaveAwareness Reaction {get;internal set;}
         public bool AtBowl => State==DaveState.GoToBowl && _bowlArrived;
@@ -76,6 +82,7 @@ namespace WhereIsDave.AI
             }
             if(!GetComponent<DaveTrail>()) gameObject.AddComponent<DaveTrail>();
             SnapToNavMesh();
+            _movementAnchor=transform.position;
             EnterState(DaveState.Decide);
         }
 
@@ -86,7 +93,13 @@ namespace WhereIsDave.AI
             if (selector != null) _selector = selector;
             enabled = settings != null;
             ApplySettings();
-            if (enabled) EnterState(DaveState.Decide);
+            if (enabled)
+            {
+                _routeCursor=-1;
+                _stillTime=0;
+                _movementAnchor=transform.position;
+                EnterState(DaveState.Decide);
+            }
         }
 
         /// <summary>Swaps the decision logic (Phase 7: Utility AI).</summary>
@@ -128,7 +141,9 @@ namespace WhereIsDave.AI
         {
             float dt = Time.deltaTime;
             if(dt<=0) return;
-            Utility.Tick(dt,State==DaveState.Activity && CurrentStop ? CurrentStop.Definition.activity : null);
+            Utility.Tick(dt,State==DaveState.RecoverySleep?DaveActivity.Sleep:
+                State==DaveState.Activity && CurrentStop?CurrentStop.Definition.activity:null);
+            if(WatchMovement(dt))return;
             switch (State)
             {
                 case DaveState.Decide: UpdateDecide(dt); break;
@@ -138,6 +153,7 @@ namespace WhereIsDave.AI
                 case DaveState.GoToBowl: UpdateGoToBowl(); break;
                 case DaveState.Follow: UpdateFollow(); break;
                 case DaveState.Shortcut: UpdateShortcut(dt); break;
+                case DaveState.RecoverySleep: UpdateTimed(dt,DaveState.Decide); break;
             }
         }
 
@@ -145,6 +161,12 @@ namespace WhereIsDave.AI
         {
             _stateTimeLeft -= dt;
             if (_stateTimeLeft > 0f) return;
+
+            if(OnFallbackRoute)
+            {
+                if(!TryFallbackRoute())_stateTimeLeft=Mathf.Max(1f,settings.decideDuration);
+                return;
+            }
 
             var context = new StopChoiceContext
             {
@@ -162,11 +184,9 @@ namespace WhereIsDave.AI
                 return;
             }
 
-            if (!_agent.isOnNavMesh || !_agent.SetDestination(next.Position))
+            if(!TryRoute(next.Position))
             {
-                // Phase 11 fallback (fixed route list) goes here; for now try again next decision.
-                Debug.LogWarning($"[DaveBrain] Cannot path to {next.name}. Deciding again.", this);
-                _stateTimeLeft = settings.decideDuration;
+                RecoverRoute("No path to "+next.name);
                 return;
             }
 
@@ -177,18 +197,94 @@ namespace WhereIsDave.AI
         void UpdateWalk()
         {
             if (_agent.pathPending) return;
-            if (_agent.pathStatus == NavMeshPathStatus.PathInvalid)
+            if (!_agent.isOnNavMesh || _agent.pathStatus!=NavMeshPathStatus.PathComplete)
             {
-                Debug.LogWarning($"[DaveBrain] Path to {TargetStop?.name} became invalid. Deciding again.", this);
-                EnterState(DaveState.Decide);
+                RecoverRoute("Incomplete path to "+TargetStop?.name);
                 return;
             }
             if (_agent.remainingDistance <= settings.arrivalDistance)
             {
                 CurrentStop = TargetStop;
+                _routeCursor=-1;
                 ArrivedAtStop?.Invoke(CurrentStop);
                 EnterState(DaveState.Activity);
             }
+        }
+
+        bool WatchMovement(float dt)
+        {
+            if((transform.position-_movementAnchor).sqrMagnitude>=.0625f ||
+                State is DaveState.Hide or DaveState.GoToBowl or DaveState.RecoverySleep ||
+                _agent.isOnOffMeshLink)
+            {
+                _movementAnchor=transform.position;
+                _stillTime=0;
+                return false;
+            }
+
+            _stillTime+=dt;
+            if(_stillTime<settings.stuckTimeout)return false;
+            LastRecovery="No movement. Sleeping before retrying.";
+            if(!OnFallbackRoute)BeginFallbackRoute();
+            _stillTime=0;
+            TargetStop=null;
+            EnterState(DaveState.RecoverySleep);
+            return true;
+        }
+
+        void RecoverRoute(string reason)
+        {
+            LastRecovery=reason+" / fixed route";
+            if(!OnFallbackRoute)BeginFallbackRoute();
+            if(!TryFallbackRoute())
+            {
+                TargetStop=null;
+                EnterState(DaveState.Decide);
+                _stateTimeLeft=Mathf.Max(1f,settings.decideDuration);
+            }
+        }
+
+        void BeginFallbackRoute()
+        {
+            var route=settings.fallbackRoute;
+            _routeCursor=0;
+            if(route==null || route.Length==0)return;
+            float closest=float.PositiveInfinity;
+            for(int i=0;i<route.Length;i++)
+            {
+                var mark=FindRouteStop(route[i]);
+                if(!mark)continue;
+                float distance=(mark.Position-transform.position).sqrMagnitude;
+                if(distance<closest){closest=distance;_routeCursor=i;}
+            }
+        }
+
+        static StopMarker FindRouteStop(int number)
+        {
+            foreach(var mark in StopMarker.Active)
+                if(mark && mark.Definition && mark.Definition.mapNumber==number)return mark;
+            return null;
+        }
+
+        bool TryFallbackRoute()
+        {
+            var route=settings.fallbackRoute;
+            if(route==null || route.Length==0)return false;
+            if(!_agent.isOnNavMesh)
+            {
+                var filter=new NavMeshQueryFilter{agentTypeID=_agent.agentTypeID,areaMask=_agent.areaMask};
+                if(!NavMesh.SamplePosition(transform.position,out var hit,4f,filter) || !_agent.Warp(hit.position))return false;
+            }
+            for(int i=0;i<route.Length;i++)
+            {
+                var mark=FindRouteStop(route[_routeCursor]);
+                _routeCursor=(_routeCursor+1)%route.Length;
+                if(!mark || mark==CurrentStop || !TryRoute(mark.Position))continue;
+                TargetStop=mark;
+                EnterState(DaveState.Walk);
+                return true;
+            }
+            return false;
         }
 
         void UpdateTimed(float dt, DaveState next)
@@ -331,6 +427,10 @@ namespace WhereIsDave.AI
                 case DaveState.Hide:
                     _stateTimeLeft = settings.hideDuration;
                     if (_agent.isOnNavMesh) _agent.isStopped = true;
+                    break;
+                case DaveState.RecoverySleep:
+                    _stateTimeLeft=settings.recoverySleep;
+                    if(_agent.isOnNavMesh){_agent.ResetPath();_agent.isStopped=true;}
                     break;
                 case DaveState.GoToBowl:
                     _stateTimeLeft = 0f;

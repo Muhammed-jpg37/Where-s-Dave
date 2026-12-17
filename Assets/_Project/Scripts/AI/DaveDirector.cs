@@ -93,14 +93,14 @@ namespace WhereIsDave.AI
                 nextEscape=Time.time+Random.Range(settings.cooldown.x,settings.cooldown.y);
                 Closeness=0;
             }
-            if((alone>=settings.helpAfter || actor.Elapsed>=240 && !fresh && actor.Book.Statements.Count==0)
+            if(alone>=settings.helpAfter
                 && Time.time>=nextHelp && cat.State==DaveState.Activity && cat.CurrentStop)
             {
                 nextHelp=Time.time+settings.helpInterval;
                 alone=0;
                 if(trail)trail.Drop(transform.position);
                 audioCue.PlayOneShot(chime);
-                loop.Say("Kaelen: Try asking around "+cat.CurrentStop.Definition.displayName.ToLowerInvariant()+".");
+                if(actor.TryGetComponent<KaelenHints>(out var hints) && actor.Elapsed>=240)hints.OfferHint();
             }
         }
 
