@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ef9e6b93a7570b4988828db649f3ae6, type: 3}
+  m_Name: SO_DaveDirector
+  m_EditorClassIdentifier: WhereIsDave.Runtime::WhereIsDave.AI.DaveDirectorSettings
+  nearRange: 8
+  sightRange: 13
+  rise: 0.23
+  fade: 0.11
+  cooldown: {x: 25, y: 40}
+  maxEscapesPerStop: 2
+  helpAfter: 50
+  helpInterval: 45
+  lastMinute: 60

@@ -46,7 +46,7 @@ namespace WhereIsDave.EditorTools
                 if (root.name == RootName) { Wire(root); return; }
         }
 
-        static void Wire(GameObject go)
+        internal static void Wire(GameObject go)
         {
             var settings = AssetDatabase.LoadAssetAtPath<GameSettings>(SettingsPath);
             Light sun = null;

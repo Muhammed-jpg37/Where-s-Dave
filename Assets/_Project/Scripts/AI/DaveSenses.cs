@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using WhereIsDave.Player;
+using WhereIsDave.Core;
 
 namespace WhereIsDave.AI
 {
@@ -30,7 +31,7 @@ namespace WhereIsDave.AI
             motor=controller.GetComponent<CharacterController>();
             input=controller.GetComponent<PlayerInputReader>();
             agent=cat.GetComponent<NavMeshAgent>();
-            hideSpots=gym?new[]{new Vector3(-12,0,9),new Vector3(2,0,11),new Vector3(12,0,9)}:
+            hideSpots=cat.gameObject.scene.name==ParkLayout.SceneName?ParkLayout.HideSpots:gym?new[]{new Vector3(-12,0,9),new Vector3(2,0,11),new Vector3(12,0,9)}:
                 new[]{new Vector3(-4,0,-24),new Vector3(-23,0,24),new Vector3(9,0,23),
                       new Vector3(28,0,-28),new Vector3(34,0,23)};
         }
@@ -47,6 +48,7 @@ namespace WhereIsDave.AI
 
         public void Tick(float dt)
         {
+            if(cat.State==DaveState.Shortcut)return;
             bool grounded=motor.isGrounded;
             bool landed=grounded&&!wasGrounded;
             wasGrounded=grounded;
@@ -68,8 +70,9 @@ namespace WhereIsDave.AI
             bool moving=new Vector2(motor.velocity.x,motor.velocity.z).sqrMagnitude>.16f;
             bool running=moving && input.RunHeld;
             float angle=Vector3.Angle(cat.transform.forward,Vector3.ProjectOnPlane(delta,Vector3.up));
-            bool visible=(distance<=settings.nearSight || (distance<=settings.peripheralSight && angle<=settings.peripheralAngle*.5f)
-                || (distance<=settings.farSight && angle<=settings.frontAngle*.5f))
+            float sightScale=GameManager.Current.Clock.Remaining<=60?.75f:1f;
+            bool visible=(distance<=settings.nearSight*sightScale || (distance<=settings.peripheralSight*sightScale && angle<=settings.peripheralAngle*.5f)
+                || (distance<=settings.farSight*sightScale && angle<=settings.frontAngle*.5f))
                 && Clear(cat.transform.position+Vector3.up*.35f,player.position+Vector3.up*.95f);
             float noise=landed && distance<=settings.landingHearing?.26f:0;
             float evidence=running && distance<=settings.runHearing?.78f:moving && distance<=settings.walkHearing?.14f:0;

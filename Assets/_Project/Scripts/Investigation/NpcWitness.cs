@@ -69,7 +69,7 @@ namespace WhereIsDave.Investigation
             if(!cat || GameManager.Current?.State!=GameState.Playing) return;
             Vector3 pos=cat.transform.position;
             Vector3 eye=Point+Vector3.up*.45f;
-            if(cat.State==DaveState.Hide || !InCone(transform.forward,pos-transform.position,settings.radius,settings.fieldOfView)
+            if(cat.State==DaveState.Hide || cat.InShortcut || !InCone(transform.forward,pos-transform.position,settings.radius,settings.fieldOfView)
                 || (Physics.Linecast(eye,pos+Vector3.up*.3f,out var hit,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)
                     && !hit.transform.IsChildOf(cat.transform)))
             { seen=false; return; }
@@ -142,7 +142,14 @@ namespace WhereIsDave.Investigation
                     Part("Hand",new(.37f*side,.69f,0),Vector3.one*.19f,"F1B580",PrimitiveType.Sphere);
                 }
             }
-            if(gym)
+            if(player.gameObject.scene.name==ParkLayout.SceneName)
+            {
+                Spawn(Neighbor.Bram,-29,-27,115,"277568");
+                Spawn(Neighbor.Wren,34,-37,-90,"CE5833");
+                Spawn(Neighbor.Aleric,43,24,-45,"355280");
+                Spawn(Neighbor.Isolde,-39,18,65,"984572");
+            }
+            else if(gym)
             {
                 Spawn(Neighbor.Bram,-2,-1,60,"277568");
                 Spawn(Neighbor.Wren,-7,3,0,"CE5833");

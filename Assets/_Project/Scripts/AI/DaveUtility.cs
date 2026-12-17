@@ -11,6 +11,7 @@ namespace WhereIsDave.AI
         readonly List<StopMarker> candidates = new();
         public readonly Dictionary<StopMarker,float> Scores = new();
         public NeedWeights Needs { get; private set; }
+        public float GreenhouseBonus {get;set;}
         public bool UsedFallback { get; private set; }
 
         public DaveUtility(DaveSettings config, System.Random random)
@@ -50,6 +51,7 @@ namespace WhereIsDave.AI
             {
                 float score=Score(stop.Definition.needWeights,Vector3.Distance(context.DavePosition,stop.Position),
                     (float)context.Random.NextDouble());
+                if(stop.Definition.mapNumber==5)score+=GreenhouseBonus;
                 Scores[stop]=score;
                 if(score>best) { best=score; winner=stop; }
             }

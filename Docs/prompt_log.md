@@ -36,3 +36,7 @@ User requested Phase 9. Codex authored the gameplay HUD, field notes tabs and ma
 ## 17 December 2026 · Phase 10
 
 Codex implemented the recovery loop, senses, notebook guesses, outcome feedback and regression tests. The live verification uses a reproducible hungry Dave setup near Kaelen and the normal follow logic. Human playtest pending.
+
+## 17 December 2026 · Phase 10b
+
+Codex used the approved park illustration as a blockout reference, wired the scene and implemented the cat passages, director and regression tests. Human playtest pending.

@@ -63,7 +63,7 @@ namespace WhereIsDave.Investigation
             skin.SetColor("_BaseColor",new Color(.72f,.26f,.13f));
             bowl.GetComponent<Renderer>().SetPropertyBlock(skin);
             expires=Time.time+settings.bowlLifetime;
-            if(cat.State==DaveState.Hide || Senses.Level==DaveAwareness.Spooked)Say("Dave is spooked. Give him space.");
+            if(cat.State==DaveState.Hide || cat.State==DaveState.Shortcut || Senses.Level==DaveAwareness.Spooked)Say("Dave is spooked. Give him space.");
             else if(Vector3.Distance(cat.transform.position,position)>settings.bowlRange)Say("Bowl placed. Dave is too far away.");
             else if(cat.Utility.Needs.hunger<settings.bowlHunger)Say("Dave isn't hungry yet.");
             else if(cat.StartGoToBowl(position))Say("Dave noticed the food. Wait for him to reach it.");

@@ -21,7 +21,7 @@ namespace WhereIsDave.Investigation
         }
         static void Install(Scene scene, LoadSceneMode mode)
         {
-            if (scene.name!="Neighborhood" && scene.name!="DevGym" && scene.name!="TestRange") return;
+            if (scene.name!="Neighborhood" && scene.name!="DevGym" && scene.name!=ParkLayout.SceneName && scene.name!="TestRange") return;
             foreach (var root in scene.GetRootGameObjects())
             {
                 var player=root.GetComponentInChildren<PlayerController>();
@@ -68,6 +68,11 @@ namespace WhereIsDave.Investigation
                 {
                     point=new Vector3(-10+(i%4)*2,.2f,3-(i/4)*2);
                     place="DevGym / Clues";
+                }
+                else if(gameObject.scene.name==ParkLayout.SceneName && int.TryParse(c.id,out int number)
+                    && number>0 && number<=ParkLayout.Clues.Length)
+                {
+                    point=ParkLayout.Clues[number-1];
                 }
                 else if(gameObject.scene.name=="TestRange")
                 {

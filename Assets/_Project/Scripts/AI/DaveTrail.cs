@@ -41,7 +41,12 @@ namespace WhereIsDave.AI
             distance+=step;
             if(distance<brain.Settings.trackSpacing) return;
             distance=0;
-            bool fur=cursor%2==1;
+            Drop(point,cursor%2==1);
+        }
+
+        public void Drop(Vector3 point,bool fur=false)
+        {
+            if(!brain.Settings.pawModel || !brain.Settings.furModel)return;
             int slot=cursor++%brain.Settings.maxTracks;
             DaveTrack track;
             if(slot>=pool.Count)

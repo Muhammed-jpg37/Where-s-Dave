@@ -25,7 +25,7 @@ namespace WhereIsDave.Dev
 
         static void Install(Scene scene, LoadSceneMode mode)
         {
-            if (scene.name != "Neighborhood" && scene.name != "DevGym") return;
+            if (scene.name != "Neighborhood" && scene.name != "DevGym" && scene.name != ParkLayout.SceneName) return;
             var host = new GameObject("Dev Panel (F1)");
             SceneManager.MoveGameObjectToScene(host, scene);
             host.AddComponent<DevPanel>();

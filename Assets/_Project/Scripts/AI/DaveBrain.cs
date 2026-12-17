@@ -14,6 +14,7 @@ namespace WhereIsDave.AI
         Hide,
         GoToBowl,
         Follow,
+        Shortcut,
     }
 
     /// <summary>
@@ -37,6 +38,9 @@ namespace WhereIsDave.AI
         float _hideTravelLeft;
         Transform _leader;
         bool _bowlArrived;
+        Vector3 _shortcutExit;
+        bool _headingToExit;
+        public bool InShortcut => State==DaveState.Shortcut && _agent.isOnOffMeshLink;
         public DaveAwareness Reaction {get;internal set;}
         public bool AtBowl => State==DaveState.GoToBowl && _bowlArrived;
         public bool Peeking => State==DaveState.Hide && !_travelingToHide && _stateTimeLeft<=2f;
@@ -133,6 +137,7 @@ namespace WhereIsDave.AI
                 case DaveState.Hide: UpdateHide(dt); break;
                 case DaveState.GoToBowl: UpdateGoToBowl(); break;
                 case DaveState.Follow: UpdateFollow(); break;
+                case DaveState.Shortcut: UpdateShortcut(dt); break;
             }
         }
 
@@ -258,6 +263,30 @@ namespace WhereIsDave.AI
             _agent.speed=settings.walkSpeed;
             EnterState(DaveState.Follow);
             return true;
+        }
+
+        public bool StartShortcut(Vector3 entry,Vector3 exit)
+        {
+            if ((State!=DaveState.Activity && State!=DaveState.Walk) || !TryRoute(entry))return false;
+            _shortcutExit=exit;
+            _headingToExit=false;
+            EnterState(DaveState.Shortcut);
+            _stateTimeLeft=14;
+            _agent.speed=settings.walkSpeed*1.5f;
+            _agent.isStopped=false;
+            return true;
+        }
+
+        void UpdateShortcut(float dt)
+        {
+            _stateTimeLeft-=dt;
+            if (_agent.isOnOffMeshLink)return;
+            if (_stateTimeLeft<=0 || (!_agent.pathPending && _agent.pathStatus!=NavMeshPathStatus.PathComplete))
+            {CancelRecovery();return;}
+            if (_agent.pathPending || _agent.remainingDistance>settings.arrivalDistance)return;
+            if (_headingToExit || !TryRoute(_shortcutExit)){CancelRecovery();return;}
+            _headingToExit=true;
+            _agent.isStopped=false;
         }
 
         void UpdateFollow()

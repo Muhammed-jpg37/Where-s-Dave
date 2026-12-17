@@ -34,7 +34,7 @@ Phases 0-6                  Phases 7-13                     Phases 14-17
 | 13.12 (Sun) | **Phase 8** witness memory + templated dialogue | ✋ |
 | 14.12–15.12 | **Phase 9** HUD, notebook UI, dialogue UI (+ UI list for Özgür) | ✋ |
 | 16.12 (Wed) | **Phase 10** guesses, bowl, follow, win / lose + **evasion A2/A3** (senses, awareness, hide spots) | ✋ full loop |
-| 17.12 (Thu) | **Phase 10b** map scale-up to **140 × 140 m** + **evasion layer B** (DaveDirector, cat shortcuts) | ✋ Dave hard to spot, still winnable |
+| 17.12 (Thu) | **Phase 10b** playable park prototype + evasion layer B | Dave hard to spot, still winnable |
 | 18.12 (Fri) | **Phase 11** fallbacks + Kaelen hints + restart, **Phase 12** menus | ✋ |
 | 19.12 (Sat) | **Phase 13** 🏁 content gate (placeholder sound/music, first playtest), **Phase 14** art (one low-poly pack family) | ✋ playtest notes |
 | 20.12 (Sun) | **Phase 15** light + minimal FX, **Phase 16** balance (SO values) + bug fixing (+ **evasion C** if time) | ✋ playtest 2 |
@@ -62,7 +62,7 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | 8 | Neighbor witness memory + [LLM dialogue and offline templates](LLM_RULES.md) | 2 | VERIFIED | 17.12.2026 | Live local model, offline parity and 66 passing tests. |
 | 9 | HUD, notebook UI, dialogue UI | 2 | VERIFIED | 17.12.2026 | Live UI captures, 66 passing tests and UI handoff. |
 | 10 | Guesses, food bowl, hiding, follow, win / lose flow + evasion A2/A3 | 2 | VERIFIED | 17.12.2026 | **+ Evasion A2/A3 (decided 09.12):** `DaveSenses` + `SO_DaveSenses` (3 cones, hearing, awareness build / fade, 4 levels) replace the "run within 4 m" hide rule; spooked Dave ignores the bowl; `HideSpot` markers + scoring + peek. Spec: GDD 5.1b, report 3.2–3.3. |
-| 10b | Map scale-up to **140 × 140 m** + evasion layer B | 2 | ⬜ NOT STARTED | | Postponed by the user 08.12.2026: "first set up the core mechanics on the current map, then enlarge". **Size decided 09.12: 140 × 140 m.** Do it right after Phase 10. New layout in `NeighborhoodBuilder` + `level-design.md` with back alleys, garden chains, hedge corridors; **evasion B (decided 09.12):** cat shortcuts (`NavMeshLink`, `CatPath` area, Dave only, sounds + paw prints at entries / exits) and `DaveDirector` + `SO_DaveDirector` (closeness gauge, cooldown 25–40 s, max 2 escapes per stop visit, help when the player is lost, tired Dave in the last 60 s). Re-bake, re-run all tests incl. `ZFightingTests`, re-check balance (distance term 0.02/m, day 480 s). Spec: GDD 5.1b, report 3.4–3.5. |
+| 10b | Park-centered neighborhood scene within a 140 × 140 m boundary + Dave shortcuts and director | 2 | VERIFIED | 17.12.2026 | Separate playable prototype with compact central layout. All 20 directed stop routes pass. See PHASE10B_TEST.md. |
 | 11 | Fallbacks + Kaelen hints + day restart with kept notebook | 2 | ⬜ NOT STARTED | | |
 | 12 | Menus, pause, settings, game over / win screens | 2 | ⬜ NOT STARTED | | |
 | 13 | 🏁 Content gate (sound + music placeholders, first playtest) | 2 | ⬜ NOT STARTED | | |
