@@ -14,7 +14,11 @@ namespace WhereIsDave.AI
         float distance;
         int cursor;
         public int Count => pool.Count;
-        public string Signal => brain.State==DaveState.Activity && brain.CurrentStop ?
+        public string Signal => brain.Peeking ? "Peek..." :
+            brain.State==DaveState.Hide ? "" :
+            brain.Reaction==DaveAwareness.Alert ? "!" :
+            brain.Reaction==DaveAwareness.Suspicious ? "?" :
+            brain.State==DaveState.Activity && brain.CurrentStop ?
             brain.CurrentStop.Definition.activity switch {
                 DaveActivity.Eat => "Munch...",
                 DaveActivity.Sleep => "Z z z",

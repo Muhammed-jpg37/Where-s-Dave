@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 17.12.2026 - Phase 10 verified
+
+Neighborhood supports nearby guesses, wrong-guess loss, the food bowl, Dave following and delivery at Kaelen's door. Dave senses movement and noise, accumulates awareness and looks for a reachable hide point. 40 EditMode and 28 PlayMode tests passed. Live captures show the map guess action, the bowl interaction and the win screen. The capture uses a controlled starting position and hunger. See PHASE10_TEST.md for player checks. Next is wiring gameplay into the new park scene.
+
 ## 17.12.2026 - Phase 9
 
 Added the HUD, scrollable notebook, fixed-stop map and dialogue layout. Live UI captures verify the HUD, map and Bram reply. See UI_HANDOFF.md for review.

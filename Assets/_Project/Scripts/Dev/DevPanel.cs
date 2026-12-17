@@ -176,6 +176,8 @@ namespace WhereIsDave.Dev
                 Option(content,"Distance",showDistance,v=>showDistance=v);
                 ActionButton(content,"Call Dave (test)",()=>dave.StartGoToBowl(player.transform.position));
                 ActionButton(content,"Hide (test)",dave.StartHide);
+                var recovery=player.GetComponent<RecoveryLoop>();
+                if(recovery)Text(content,"Awareness: "+recovery.Senses.Level+" / "+recovery.Senses.Awareness.ToString("0.00"),"accent");
             }
             if(page==4)
             {

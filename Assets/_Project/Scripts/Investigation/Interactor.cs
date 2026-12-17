@@ -38,6 +38,7 @@ namespace WhereIsDave.Investigation
         PlayerInputReader input;
         PlayerController player;
         GameManager game;
+        RecoveryLoop recovery;
         IInteractable target;
         Collider[] hits=new Collider[32];
         bool journal;
@@ -80,14 +81,24 @@ namespace WhereIsDave.Investigation
                 Items[i]=obj.AddComponent<ClueObject>();
                 Items[i].Initialize(c,place);
             }
-            if(game && gameObject.scene.name!="TestRange") NpcWitness.Install(this);
+            if(game && gameObject.scene.name!="TestRange")
+            {
+                NpcWitness.Install(this);
+                var cat=FindAnyObjectByType<DaveBrain>();
+                if(cat)
+                {
+                    recovery=gameObject.AddComponent<RecoveryLoop>();
+                    recovery.Bind(cat,game,player);
+                    input.BowlPressed+=PlaceBowl;
+                }
+            }
             input.InteractPressed+=Interact;
             input.NotebookPressed+=ToggleBook;
         }
 
         void OnDestroy()
         {
-            if(input) { input.InteractPressed-=Interact; input.NotebookPressed-=ToggleBook; }
+            if(input) { input.InteractPressed-=Interact; input.NotebookPressed-=ToggleBook; input.BowlPressed-=PlaceBowl; }
             if(chime) Destroy(chime);
             if(ink) Destroy(ink);
         }
@@ -141,7 +152,7 @@ namespace WhereIsDave.Investigation
 
         void Update()
         {
-            if(journal && Keyboard.current?.qKey.wasPressedThisFrame==true) SelectPage((page+1)%3);
+            if(journal && Keyboard.current?.qKey.wasPressedThisFrame==true) SelectPage((page+1)%4);
             var next=Nearest();
             if(next!=target) { target=next; TargetChanged?.Invoke(next); }
             if(journal && !CanUse) SetJournal(false);
@@ -149,7 +160,16 @@ namespace WhereIsDave.Investigation
             else if(ring) ring.enabled=false;
         }
 
-        void Interact() => TryInspect();
+        void PlaceBowl()
+        {
+            if(CanUse && !journal && recovery) recovery.PlaceBowl();
+        }
+
+        void Interact()
+        {
+            if(CanUse && !journal && recovery && recovery.Invite())return;
+            TryInspect();
+        }
         public bool TryInspect()
         {
             var item=Nearest();
@@ -209,14 +229,32 @@ namespace WhereIsDave.Investigation
 
         void OnGUI()
         {
-            if(Items==null || !player.enabled || (game && game.State!=GameState.Playing)) return;
+            if(Items==null || !player.enabled) return;
+            if(recovery && game.IsRunOver){DrawOutcome();return;}
+            if(game && game.State!=GameState.Playing)return;
             if(journal){ DrawNotebook(Screen.width,Screen.height); return; }
             if(game && game.Clock) FieldUI.Hud(game,Book.Clues.Count,Items.Length);
             if(!CanUse) return;
+            if(recovery && !string.IsNullOrEmpty(recovery.Prompt)){Banner(recovery.Prompt);return;}
             if (Time.unscaledTime < noticeUntil)
                 Banner(notice);
             else if (target != null)
                 Banner((target is NpcWitness?"[E]   Talk    /    ":"[E]   Inspect    /    ") + target.Prompt);
+            else if(recovery && recovery.CanFeedNearby)Banner("[F]   Place food bowl");
+        }
+
+        void DrawOutcome()
+        {
+            float width=Mathf.Min(480,Screen.width-28);
+            var box=new Rect((Screen.width-width)/2,(Screen.height-176)/2,width,176);
+            FieldUI.Fill(box,FieldUI.Paper);
+            FieldUI.Fill(new(box.x,box.y,width,49),FieldUI.Green);
+            string title=game.State==GameState.Won?"Dave is home!":"The search is over";
+            GUI.Label(new(box.x+16,box.y+8,width-32,38),title,FieldUI.Label(23,Color.white,true));
+            var detail=game.State==GameState.Won?"You brought Dave back to Kaelen.":
+                game.WrongGuesses>=game.MaxWrongGuesses?"You used all your guesses.":"The sun has set.";
+            GUI.Label(new(box.x+16,box.y+63,width-32,38),detail,FieldUI.Label(17,FieldUI.Ink));
+            if(GUI.Button(new(box.x+16,box.y+114,145,36),"Try another day"))game.RestartDay();
         }
 
         void SelectPage(int index)
@@ -237,7 +275,7 @@ namespace WhereIsDave.Investigation
             FieldUI.Fill(new(0,0,width,68),FieldUI.Green);
             GUI.Label(new(22,15,width-142,36),"Field notes",FieldUI.Label(27,Color.white,true));
             if(GUI.Button(new(width-108,17,86,31),"Close  [Tab]")) SetJournal(false);
-            string[] tabs={"Clues","Witnesses","Map"};
+            string[] tabs={"Clues","Witnesses","Map","Guesses"};
             float tabWidth=(width-48)/tabs.Length;
             for(int j=0;j<tabs.Length;j++)
             {
@@ -247,6 +285,7 @@ namespace WhereIsDave.Investigation
             }
             var view=new Rect(22,131,width-44,height-152);
             if(page==2) DrawMap(view);
+            else if(page==3) DrawGuesses(view);
             else DrawEntries(view);
             GUI.EndGroup();
         }
@@ -288,6 +327,21 @@ namespace WhereIsDave.Investigation
             GUI.EndScrollView();
         }
 
+        void DrawGuesses(Rect view)
+        {
+            float width=view.width-20;
+            scroll=GUI.BeginScrollView(view,scroll,new Rect(0,0,width,Mathf.Max(view.height-1,Book.Guesses.Count*38)));
+            var style=FieldUI.Label(16,FieldUI.Ink,true);
+            if(Book.Guesses.Count==0)GUI.Label(new(4,6,width,38),"Visit a stop and submit a guess from the map.",style);
+            for(int i=0;i<Book.Guesses.Count;i++)
+            {
+                var entry=Book.Guesses[Book.Guesses.Count-1-i];
+                GUI.Label(new(4,i*38,width-8,36),FieldUI.TimeLabel(entry.time)+"   "+entry.stop+"   /   "+
+                    (entry.correct?"Found":"Wrong"),style);
+            }
+            GUI.EndScrollView();
+        }
+
         void DrawMap(Rect view)
         {
             var markers=StopMarker.Active.Where(marker=>marker && marker.Definition).OrderBy(marker=>marker.Definition.mapNumber).ToArray();
@@ -296,6 +350,7 @@ namespace WhereIsDave.Investigation
                 GUI.Label(view,"No mapped stops in this scene.",FieldUI.Label(16,FieldUI.Ink));
                 return;
             }
+            StopMarker nearby=null;
             float mapWidth=view.width*.57f;
             var map=new Rect(view.x,view.y,mapWidth,view.height);
             FieldUI.Fill(map,new Color(.86f,.89f,.78f));
@@ -306,6 +361,7 @@ namespace WhereIsDave.Investigation
             for(int i=0;i<markers.Length;i++)
             {
                 var marker=markers[i];
+                if(recovery && recovery.CanGuess(marker) && (!nearby || (marker.Position-transform.position).sqrMagnitude<(nearby.Position-transform.position).sqrMagnitude)) nearby=marker;
                 float x=map.x+20+(map.width-62)*Mathf.InverseLerp(minX,maxX,marker.Position.x);
                 float y=map.y+40+(map.height-77)*(1-Mathf.InverseLerp(minZ,maxZ,marker.Position.z));
                 FieldUI.Fill(new(x,y,26,26),FieldUI.Green);
@@ -313,6 +369,16 @@ namespace WhereIsDave.Investigation
                 GUI.Label(new(map.xMax+12,view.y+i*37,view.width-mapWidth-12,37),
                     marker.Definition.mapNumber+"   "+marker.Definition.displayName,style);
             }
+            var action=new Rect(map.xMax+12,view.yMax-60,view.width-mapWidth-12,49);
+            if(nearby)
+            {
+                if(GUI.Button(action,"Dave is here\n"+nearby.Definition.displayName))
+                {
+                    SetJournal(false);
+                    recovery.Guess(nearby,Book,Elapsed);
+                }
+            }
+            else GUI.Label(action,"Go to a stop to make a guess.",style);
         }
 
         GUIStyle bannerStyle;

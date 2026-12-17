@@ -32,3 +32,7 @@ User requested Phase 8. Codex authored the runtime, witness primitives, dialogue
 ## 17 December 2026 · Phase 9
 
 User requested Phase 9. Codex authored the gameplay HUD, field notes tabs and map, dialogue presentation and UI handoff. Unity MCP verified live HUD, map and Qwen dialogue. Human UI review pending.
+
+## 17 December 2026 · Phase 10
+
+Codex implemented the recovery loop, senses, notebook guesses, outcome feedback and regression tests. The live verification uses a reproducible hungry Dave setup near Kaelen and the normal follow logic. Human playtest pending.

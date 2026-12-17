@@ -1,0 +1,112 @@
+// AI-assisted: Codex. See Docs/prompt_log.md.
+using UnityEngine;
+using UnityEngine.AI;
+using WhereIsDave.Player;
+
+namespace WhereIsDave.AI
+{
+    public enum DaveAwareness { Unaware, Suspicious, Alert, Spooked }
+
+    public sealed class DaveSenses
+    {
+        readonly DaveBrain cat;
+        readonly DaveSensesSettings settings;
+        readonly Transform player;
+        readonly CharacterController motor;
+        readonly PlayerInputReader input;
+        readonly NavMeshAgent agent;
+        readonly Vector3[] hideSpots;
+        bool wasGrounded=true;
+        float immunity;
+        public float Awareness {get;private set;}
+        public DaveAwareness Level => Awareness>=settings.spooked ? DaveAwareness.Spooked
+            : Awareness>=settings.alert ? DaveAwareness.Alert
+            : Awareness>=settings.suspicion ? DaveAwareness.Suspicious : DaveAwareness.Unaware;
+        public DaveSenses(DaveBrain cat,PlayerController controller,DaveSensesSettings settings,bool gym)
+        {
+            this.cat=cat;
+            this.settings=settings;
+            player=controller.transform;
+            motor=controller.GetComponent<CharacterController>();
+            input=controller.GetComponent<PlayerInputReader>();
+            agent=cat.GetComponent<NavMeshAgent>();
+            hideSpots=gym?new[]{new Vector3(-12,0,9),new Vector3(2,0,11),new Vector3(12,0,9)}:
+                new[]{new Vector3(-4,0,-24),new Vector3(-23,0,24),new Vector3(9,0,23),
+                      new Vector3(28,0,-28),new Vector3(34,0,23)};
+        }
+
+        public bool Clear(Vector3 from,Vector3 to)
+        {
+            foreach(var hit in Physics.RaycastAll(from,to-from,Vector3.Distance(from,to),
+                Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore))
+            {
+                if (!hit.transform.IsChildOf(player) && !hit.transform.IsChildOf(cat.transform)) return false;
+            }
+            return true;
+        }
+
+        public void Tick(float dt)
+        {
+            bool grounded=motor.isGrounded;
+            bool landed=grounded&&!wasGrounded;
+            wasGrounded=grounded;
+            if(cat.State==DaveState.Hide)
+            {
+                immunity=2f;
+                var peekDirection=Vector3.ProjectOnPlane(player.position-cat.transform.position,Vector3.up);
+                if(cat.Peeking && peekDirection.sqrMagnitude>.01f)
+                    cat.transform.rotation=Quaternion.RotateTowards(cat.transform.rotation,Quaternion.LookRotation(peekDirection),120*dt);
+                return;
+            }
+            if(cat.State is DaveState.Follow or DaveState.GoToBowl){ResetAwareness();return;}
+            immunity-=dt;
+            if(immunity>0){ResetAwareness();return;}
+            Vector3 delta=player.position-cat.transform.position;
+            float distance=delta.magnitude;
+            if(distance>Mathf.Max(settings.farSight,settings.runHearing))
+            { Awareness=Mathf.Max(0,Awareness-settings.fade*dt);cat.Reaction=Level;if(cat.State==DaveState.Walk)agent.speed=cat.Settings.walkSpeed;return; }
+            bool moving=new Vector2(motor.velocity.x,motor.velocity.z).sqrMagnitude>.16f;
+            bool running=moving && input.RunHeld;
+            float angle=Vector3.Angle(cat.transform.forward,Vector3.ProjectOnPlane(delta,Vector3.up));
+            bool visible=(distance<=settings.nearSight || (distance<=settings.peripheralSight && angle<=settings.peripheralAngle*.5f)
+                || (distance<=settings.farSight && angle<=settings.frontAngle*.5f))
+                && Clear(cat.transform.position+Vector3.up*.35f,player.position+Vector3.up*.95f);
+            float noise=landed && distance<=settings.landingHearing?.26f:0;
+            float evidence=running && distance<=settings.runHearing?.78f:moving && distance<=settings.walkHearing?.14f:0;
+            if(visible && moving) evidence=Mathf.Max(evidence,running?1.1f:.22f);
+            if(visible && !moving && distance<=settings.nearSight)evidence=.09f;
+            Awareness=Mathf.Clamp(Awareness+noise+(evidence>0?evidence:-settings.fade)*dt,0,settings.spooked);
+            cat.Reaction=Level;
+            if(Level==DaveAwareness.Alert && cat.State==DaveState.Activity)cat.CancelRecovery();
+            if(cat.State==DaveState.Walk)
+                agent.speed=cat.Settings.walkSpeed*(Level==DaveAwareness.Alert?.72f:1f);
+            if(Level==DaveAwareness.Spooked) Escape();
+        }
+
+        void ResetAwareness()
+        {
+            Awareness=0;
+            cat.Reaction=DaveAwareness.Unaware;
+        }
+
+        void Escape()
+        {
+            float best=float.NegativeInfinity;
+            Vector3? destination=null;
+            var filter=new NavMeshQueryFilter{agentTypeID=agent.agentTypeID,areaMask=agent.areaMask};
+            var route=new NavMeshPath();
+            foreach(var spot in hideSpots)
+            {
+                if(Vector3.Distance(spot,cat.transform.position)>16f
+                    || !NavMesh.SamplePosition(spot,out var hit,1.1f,filter)
+                    || !agent.isOnNavMesh || !agent.CalculatePath(hit.position,route)
+                    || route.status!=NavMeshPathStatus.PathComplete) continue;
+                float score=Vector3.Distance(hit.position,player.position)-Vector3.Distance(hit.position,cat.transform.position)*.65f;
+                if(!Clear(player.position+Vector3.up*1.1f,hit.position+Vector3.up*.3f)) score+=12;
+                if(score>best){best=score;destination=hit.position;}
+            }
+            if(destination.HasValue)cat.HideAt(destination.Value);
+            else cat.StartHide();
+        }
+    }
+}

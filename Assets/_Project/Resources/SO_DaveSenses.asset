@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdd7ffc4bf845e942862bd9d3cd30790, type: 3}
+  m_Name: SO_DaveSenses
+  m_EditorClassIdentifier: WhereIsDave.Runtime::WhereIsDave.AI.DaveSensesSettings
+  farSight: 12
+  peripheralSight: 5
+  nearSight: 1.5
+  frontAngle: 100
+  peripheralAngle: 220
+  runHearing: 10
+  walkHearing: 3
+  landingHearing: 5
+  fade: 0.2
+  suspicion: 0.3
+  alert: 0.6
+  spooked: 1
+  bowlRange: 6
+  bowlLifetime: 20
+  bowlHunger: 0.5
+  guessRadius: 3
+  inviteRadius: 2
+  deliveryRadius: 2.5

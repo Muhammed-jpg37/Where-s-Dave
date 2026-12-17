@@ -13,11 +13,12 @@ namespace WhereIsDave.AI
         Activity,
         Hide,
         GoToBowl,
+        Follow,
     }
 
     /// <summary>
     /// Dave's state machine: Decide (score / pick a stop) → Walk (NavMesh) → Activity (20-40 s) → Decide.
-    /// Hide and GoToBowl are entered from player actions (wired in Phase 10).
+    /// Recovery gameplay adds bowl, follow and hiding states.
     /// The stop choice is delegated to an <see cref="IStopSelector"/> (utility by default).
     /// All numbers come from <see cref="DaveSettings"/>.
     /// </summary>
@@ -32,6 +33,13 @@ namespace WhereIsDave.AI
         System.Random _random;
         float _stateTimeLeft;
         bool _warnedNoStops;
+        bool _travelingToHide;
+        float _hideTravelLeft;
+        Transform _leader;
+        bool _bowlArrived;
+        public DaveAwareness Reaction {get;internal set;}
+        public bool AtBowl => State==DaveState.GoToBowl && _bowlArrived;
+        public bool Peeking => State==DaveState.Hide && !_travelingToHide && _stateTimeLeft<=2f;
 
         public DaveSettings Settings => settings;
         public DaveState State { get; private set; } = DaveState.Decide;
@@ -122,8 +130,9 @@ namespace WhereIsDave.AI
                 case DaveState.Decide: UpdateDecide(dt); break;
                 case DaveState.Walk: UpdateWalk(); break;
                 case DaveState.Activity: UpdateTimed(dt, DaveState.Decide); break;
-                case DaveState.Hide: UpdateTimed(dt, DaveState.Decide); break;
+                case DaveState.Hide: UpdateHide(dt); break;
                 case DaveState.GoToBowl: UpdateGoToBowl(); break;
+                case DaveState.Follow: UpdateFollow(); break;
             }
         }
 
@@ -185,23 +194,88 @@ namespace WhereIsDave.AI
 
         void UpdateGoToBowl()
         {
-            // Phase 10: wait at the bowl until the player picks Dave up or the bowl runs out.
-            if (!_agent.pathPending && _agent.remainingDistance <= settings.arrivalDistance) EnterState(DaveState.Decide);
+            if (_bowlArrived || _agent.pathPending) return;
+            if (_agent.pathStatus!=NavMeshPathStatus.PathComplete) { CancelRecovery(); return; }
+            if (_agent.remainingDistance>settings.arrivalDistance) return;
+            _bowlArrived=true;
+            _agent.isStopped=true;
         }
 
-        /// <summary>Phase 10 entry point: the player ran too close. Stub: stop and wait hideDuration.</summary>
+        void UpdateHide(float dt)
+        {
+            if (_travelingToHide)
+            {
+                _hideTravelLeft-=dt;
+                if (_hideTravelLeft>0 && (_agent.pathPending ||
+                    (_agent.pathStatus==NavMeshPathStatus.PathComplete && _agent.remainingDistance>settings.arrivalDistance))) return;
+                _travelingToHide=false;
+                _agent.isStopped=true;
+            }
+            UpdateTimed(dt,DaveState.Decide);
+        }
+
         public void StartHide()
         {
-            if (settings == null) return;
+            if (settings==null) return;
+            _travelingToHide=false;
             EnterState(DaveState.Hide);
         }
 
-        /// <summary>Phase 10 entry point: a bowl was placed. Stub: walk to it, then decide again.</summary>
+        public void HideAt(Vector3 position)
+        {
+            StartHide();
+            if (!TryRoute(position)) return;
+            _travelingToHide=true;
+            _hideTravelLeft=8f;
+            _agent.speed=settings.walkSpeed*1.7f;
+            _agent.isStopped=false;
+        }
+
+        bool TryRoute(Vector3 point)
+        {
+            if (!_agent || !_agent.isOnNavMesh) return false;
+            var filter=new NavMeshQueryFilter { agentTypeID=_agent.agentTypeID,areaMask=_agent.areaMask };
+            if (!NavMesh.SamplePosition(point,out var hit,1.1f,filter)) return false;
+            var route=new NavMeshPath();
+            return _agent.CalculatePath(hit.position,route) && route.status==NavMeshPathStatus.PathComplete
+                && _agent.SetPath(route);
+        }
+
         public bool StartGoToBowl(Vector3 bowlPosition)
         {
-            if (settings == null || !_agent.isOnNavMesh || !_agent.SetDestination(bowlPosition)) return false;
+            if (settings==null || !TryRoute(bowlPosition)) return false;
+            _bowlArrived=false;
             EnterState(DaveState.GoToBowl);
             return true;
+        }
+
+        public bool BeginFollow(Transform leader)
+        {
+            if (!AtBowl || !leader || !_agent.isOnNavMesh) return false;
+            _leader=leader;
+            _agent.ResetPath();
+            _agent.isStopped=true;
+            _agent.speed=settings.walkSpeed;
+            EnterState(DaveState.Follow);
+            return true;
+        }
+
+        void UpdateFollow()
+        {
+            if (!_leader || !_agent.isOnNavMesh) { CancelRecovery(); return; }
+            float gap=Vector3.Distance(_leader.position,transform.position);
+            if (gap>7.5f) { CancelRecovery(); return; }
+            if (gap<=1.5f) { _agent.isStopped=true; return; }
+            if ((_agent.destination-_leader.position).sqrMagnitude>.25f || !_agent.hasPath)
+                if (!TryRoute(_leader.position)) { _agent.isStopped=true; return; }
+            _agent.isStopped=false;
+        }
+
+        public void CancelRecovery()
+        {
+            _leader=null;
+            _bowlArrived=false;
+            EnterState(DaveState.Decide);
         }
 
         void EnterState(DaveState next)
