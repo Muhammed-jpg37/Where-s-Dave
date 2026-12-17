@@ -57,7 +57,7 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | 3 | Dave placeholder: stops + NavMesh walking + simple FSM | 1 | ✅ DONE | 09.12.2026 | Built: SO_DaveSettings, DaveBrain (Decide/Walk/Activity; Hide/GoToBowl stubs), IStopSelector + RandomStopSelector, DaveDebugOverlay, PF_Dave in Neighborhood. User ✋ 09.12 (Dave roams correctly, jump feels good). Also fixed z-fighting at all greybox joins (debug.md Bug 3, `ZFightingTests`). EditMode 28/28, PlayMode 11/11. |
 | 4 | GameManager + DayClock (480 s, sun, warnings, lose by time) | 1 | ✅ DONE | 09.12.2026 | Built: SO_GameSettings, DayTimer (pure C#), DayClock, DaySunLight, GameManager (Playing/Paused/Won/Lost, Esc pause, wrong guesses, win/lose events, restart), GameDebugOverlay (+60 s / wrong guess / win buttons in pause), menu Phase 4. EditMode 35/35, PlayMode 16/16, screenshots morning / evening / sunset. User ✋ 09.12 ("iyi gibi duruyor"). |
 | 5 | Interaction + clues + notebook data | 1 | IMPLEMENTED | 17.12.2026 | 36 EditMode + 22 PlayMode passed. Player review pending. |
-| 6 | 🏁 Prototype gate | 1 | ⬜ NOT STARTED | | |
+| 6 | 🏁 Prototype gate | 1 | VERIFIED | 17.12.2026 | MCP gameplay check. User authorised Phase 7. |
 | 7 | Dave Utility AI (needs, scoring, tracks, activity signals) + evasion A1 | 2 | ⬜ NOT STARTED | | **+ Evasion A1 (decided 09.12):** NavMesh area types Street / Sidewalk / Cover / CatPath, Dave area costs 6 / 3 / 1 / 0.8 from `SO_DaveSettings`; PlayMode exposure test (Dave visible from the street < 30 % of travel time). Spec: GDD 5.1b, `Docs/research/dave_evasion_report.md` 3.1. |
 | 8 | Neighbor witness memory + [LLM dialogue and offline templates](LLM_RULES.md) | 2 | ⬜ NOT STARTED | | |
 | 9 | HUD, notebook UI, dialogue UI | 2 | ⬜ NOT STARTED | | |

@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 17.12.2026 - Phase 6 prototype
+
+Neighborhood Play Mode via MCP. Moved the character to the photo and bench, collected both clues, paused at 474.22 seconds remaining and verified clock and Dave stayed fixed. Resumed, advanced the clock for the last-minute warning and sunset, observed Lost/Sunset, then restarted into Playing with zero mistakes. No console errors. Notebook persistence is still planned for a later phase. Player feel and bell loudness need human review. User authorised Phase 7.
+
 ## 17.12.2026 - Phase 5 implementation complete
 
 Fixed the prompt at bottom centre and verified collection without teleportation through the park, alleys, garden gate and greenhouse. Test Runner passed 36/36 EditMode and 22/22 PlayMode. Captured the prompt, 12/12 field notes and F1 panel. The bell created an audio source. Human volume and readability review remain open before Phase 6.
