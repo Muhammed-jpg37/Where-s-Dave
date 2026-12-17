@@ -1,6 +1,14 @@
 # Runtime dialogue rules · Phase 8
 
-**Status · 16 December 2026** — Required design target for the final demo. Implementation pending. Provider, model, budget and player input UI remain open. See the [living GDD](GDD/gdd.md).
+**17 December 2026** · Local English witness dialogue is available in Neighborhood and DevGym.
+
+## Running the demo on Windows
+
+From the repository root run `./Tools/Start-DaveModel.ps1 -Install` in PowerShell for the first download (about 500 MB plus the CPU runtime). Subsequent runs use `./Tools/Start-DaveModel.ps1`. Use the PID it prints to stop the process. The server only listens on 127.0.0.1 port 18085. Keep it separate from the Unity build. No cloud provider or key is configured.
+
+Use E when the Talk prompt appears. Opening asks once. Edit the question and click Ask or show any collected clue. Close releases movement. Tab opens notes and Q switches pages. The clock keeps running. F1 provides witness visits and a local/offline switch in development. SO_WitnessSettings controls defaults (10 m, 120 degrees, 4.5 s, 72 tokens, 32 calls per run). Failure always leaves the approved reply visible.
+
+The model composes English phrases within a generated grammar for the latest observation. It cannot answer arbitrary questions. C# supplies the approved names and facts, checks the entire line and records the canonical sentence once. The clock in the sentence is elapsed play time. A sighting away from stops uses the street. Isolde rolls once per observation. No-sighting and locked replies stay deterministic.
 
 ## Responsibility
 C# determines what the witness saw and what they will disclose. The model writes the character's phrasing. The game remains playable offline.

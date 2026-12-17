@@ -13,3 +13,7 @@ Every external asset, sound, music track, font and code package used in the game
 
 Art, audio and fonts: none yet (Phase 13 placeholders, Phase 14 licensed low-poly packs).
 CC0 packs keep their license file in `Docs/third_party/`.
+
+## Witness dialogue · 17 December 2026
+
+Optional external runtime downloaded separately by the player. [Qwen2.5 0.5B Instruct GGUF Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) by Qwen, Apache 2.0. [llama.cpp b13413](https://github.com/ggml-org/llama.cpp/releases/tag/b13413) by ggml contributors, MIT. No weights or server binaries in the repository. Witness figures are Unity primitives assembled by Codex.

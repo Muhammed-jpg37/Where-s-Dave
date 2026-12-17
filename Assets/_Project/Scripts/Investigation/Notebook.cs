@@ -34,6 +34,11 @@ namespace WhereIsDave.Investigation
             Changed?.Invoke();
             return true;
         }
+        readonly HashSet<string> observations=new();
+        public void AddWitness(string id,string name,string place,string text,float time)
+        {
+            if(observations.Add(id)) AddStatement(name,place,text,time);
+        }
         public void AddStatement(string witness,string stop,string text,float time)
         {
             statements.Add((witness,stop,text,time));
@@ -52,7 +57,7 @@ namespace WhereIsDave.Investigation
         }
         public void Clear()
         {
-            LastTrack=null; ids.Clear(); entries.Clear(); statements.Clear(); guesses.Clear();
+            LastTrack=null; observations.Clear(); ids.Clear(); entries.Clear(); statements.Clear(); guesses.Clear();
             Changed?.Invoke();
         }
     }

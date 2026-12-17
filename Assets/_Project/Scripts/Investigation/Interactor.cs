@@ -37,13 +37,14 @@ namespace WhereIsDave.Investigation
         GameManager game;
         IInteractable target;
         Collider[] hits=new Collider[32];
-        bool journal;
+        bool journal, testimony;
+        Vector2 scroll;
         AudioClip chime;
         LineRenderer ring;
         Material ink;
         float noticeUntil;
         string notice;
-        bool CanUse => player && player.enabled && (!game || game.State==GameState.Playing);
+        bool CanUse => input && !input.InDialogue && player && player.enabled && (!game || game.State==GameState.Playing);
 
         void Start()
         {
@@ -75,6 +76,7 @@ namespace WhereIsDave.Investigation
                 Items[i]=obj.AddComponent<ClueObject>();
                 Items[i].Initialize(c,place);
             }
+            if(game && gameObject.scene.name!="TestRange") NpcWitness.Install(this);
             input.InteractPressed+=Interact;
             input.NotebookPressed+=ToggleBook;
         }
@@ -88,7 +90,7 @@ namespace WhereIsDave.Investigation
 
         void ToggleBook()
         {
-            if(CanUse) journal=!journal;
+            if(CanUse){ journal=!journal; testimony=Book.Statements.Count>0; }
         }
 
         IInteractable Nearest()
@@ -108,6 +110,8 @@ namespace WhereIsDave.Investigation
                 // A passing trail must never block a fixed clue.
                 if(best is ClueObject && candidate is not ClueObject) continue;
                 if(candidate is ClueObject && best is not ClueObject) limit=Range*Range;
+                if(best is NpcWitness && candidate is not ClueObject && candidate is not NpcWitness) continue;
+                if(candidate is NpcWitness && best is not NpcWitness) limit=Range*Range;
                 if(dist>limit) continue;
                 if(Physics.Linecast(origin+Vector3.up, candidate.Point, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) continue;
                 limit=dist;
@@ -118,6 +122,7 @@ namespace WhereIsDave.Investigation
 
         void Update()
         {
+            if(journal && UnityEngine.InputSystem.Keyboard.current?.qKey.wasPressedThisFrame==true) testimony=!testimony;
             var next=Nearest();
             if(next!=target) { target=next; TargetChanged?.Invoke(next); }
             if(!player.enabled) journal=false;
@@ -130,6 +135,7 @@ namespace WhereIsDave.Investigation
         {
             var item=Nearest();
             if(item==null || !item.Inspect(this)) return false;
+            if(item is NpcWitness) { noticeUntil=0; return true; }
             notice="+  "+item.Prompt+"     /     TAB";
             noticeUntil=Time.unscaledTime+2;
             if(item is ClueObject clue && clue.Definition.bell) RingBell();
@@ -197,7 +203,21 @@ namespace WhereIsDave.Investigation
                 GUI.color=old;
                 var style=new GUIStyle(GUI.skin.label){fontSize=16, fontStyle=FontStyle.Bold};
                 style.normal.textColor=new Color(.22f,.14f,.11f);
-                GUI.Label(new Rect(area.x+20,area.y+14,width-40,30),$"FIELD NOTES     /     {Book.Clues.Count} of {Items.Length}       ·       TAB to close",style);
+                GUI.Label(new Rect(area.x+20,area.y+14,width-40,30),$"FIELD NOTES     /     {Book.Clues.Count} of {Items.Length}       ·       Q pages   /   TAB close",style);
+                if(testimony)
+                {
+                    GUI.Label(new Rect(area.x+20,area.y+46,width-40,28),"WITNESSES    /    Q for clues",style);
+                    scroll=GUI.BeginScrollView(new Rect(area.x+20,area.y+80,width-40,height-90),scroll,
+                        new Rect(0,0,width-65,Book.Statements.Count*82));
+                    style.wordWrap=true;
+                    for(int j=0;j<Book.Statements.Count;j++)
+                    {
+                        var s=Book.Statements[Book.Statements.Count-1-j];
+                        GUI.Label(new Rect(0,j*82,width-70,78),s.witness+"    /    "+s.text,style);
+                    }
+                    GUI.EndScrollView();
+                    return;
+                }
                 if(Book.Clues.Count==0) GUI.Label(new Rect(area.x+20,area.y+60,width-40,30),"Inspect a clue with E to add your first note.",style);
                 if(Book.LastTrack is { } track)
                     GUI.Label(new Rect(area.x+18,area.yMax-30,width-36,26),
@@ -218,7 +238,7 @@ namespace WhereIsDave.Investigation
             if (Time.unscaledTime < noticeUntil)
                 Banner(notice);
             else if (target != null)
-                Banner("[E]   Inspect    /    " + target.Prompt);
+                Banner((target is NpcWitness?"[E]   Talk    /    ":"[E]   Inspect    /    ") + target.Prompt);
         }
 
         GUIStyle bannerStyle;

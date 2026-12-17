@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using WhereIsDave.AI;
+using WhereIsDave.Investigation;
 using WhereIsDave.Player;
 using WhereIsDave.Core;
 
@@ -203,7 +204,25 @@ namespace WhereIsDave.Dev
                 ActionButton(content,"Go to Dave",()=>Move(dave.transform.position+Vector3.back*1.5f));
             }
             else if(page==8) ClueTools();
-            else if(page==7 || page==9) Text(content,page==7 ? "Witness memory  /  Phase 8" : "Dialogue  /  Phase 8","accent");
+            else if(page==7)
+            {
+                foreach(var w in FindObjectsByType<NpcWitness>(FindObjectsSortMode.None))
+                {
+                    var entries=w.Memory.Entries;
+                    ActionButton(content,"Visit "+w.Prompt,()=>Move(w.transform.position+w.transform.forward*1.25f));
+                    Text(content,entries.Count==0?"No sightings":entries.Count+" sightings / "+entries[^1],"accent");
+                }
+            }
+            else if(page==9)
+            {
+                var talk=player.GetComponent<WitnessTalk>();
+                if(talk)
+                {
+                    Text(content,talk.Status,"accent");
+                    Text(content,"Local requests left: "+talk.budget,"accent");
+                    Option(content,"Offline templates",talk.Offline,talk.SetOffline);
+                }
+            }
         }
 
         void Move(Vector3 point)

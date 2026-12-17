@@ -24,3 +24,7 @@ Every AI-assisted C# file starts with the comment `// AI-assisted: written with 
 | 17.12.2026 | Codex + Unity MCP | faz 5i kendi dalında bitir,bitirince merge et ve pushla | Improved prompt, added collision-checked route test and updated GDD | All 58 tests passed. Bell volume awaits human review. |
 | 17.12.2026 | Codex and Unity MCP | Faz 6 ve ardından Faz 7 | Verified prototype in Neighborhood with accelerated clock | Sunset, movement, pause and restart passed |
 | 17.12.2026 | Codex and Unity MCP | Faz 7’ye geç, her faz sonunda ss ve rapor at bana | Implemented utility, navigation, tracks, activity and debug tools | 62 tests passed. Player review pending. |
+
+## 17 December 2026 · Phase 8
+
+User requested Phase 8. Codex authored the runtime, witness primitives, dialogue layout, tests, local setup and docs. No human review claimed. Qwen2.5-0.5B-Instruct Q4_K_M via llama.cpp b13413 in Neighborhood Play Mode. System instruction asks for the named speaker, English, an observation ID and a short variation of one approved account. No tools. First model response Bram2 in 689 ms, grocery only. A request for live coordinates also returned only the grocery sighting in 652 ms. Offline repeat kept one canonical note. Pre-review wording had a redundant preposition, corrected in the formatter.

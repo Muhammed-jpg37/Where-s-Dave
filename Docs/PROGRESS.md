@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 17.12.2026 - Phase 8 verified
+
+Four witnesses, local Qwen dialogue, offline templates and notebook deduplication. 40 EditMode and 26 PlayMode tests passed. Windows QA build succeeded with zero errors.
+
 ## 17.12.2026 - Phase 7 complete
 
 On main. Phase 6 verified and Phase 7 implemented. Test Runner passed 37 EditMode and 25 PlayMode cases after separating the flat speed test from level geometry, synchronizing physics and testing trails on a trip longer than the first one-metre walk. The 12-clue collision route still passes via the new gaps. Three fixed seeds produced three repeatable decision sequences.

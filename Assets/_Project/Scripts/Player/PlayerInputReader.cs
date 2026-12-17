@@ -21,10 +21,11 @@ namespace WhereIsDave.Player
         InputActionMap _map;
         InputAction _move, _look, _run, _jump, _interact, _notebook, _bowl, _pause;
 
-        public Vector2 Move => _move != null ? Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f) : Vector2.zero;
-        public bool RunHeld => _run != null && _run.IsPressed();
-        public bool JumpPressed => _jump != null && _jump.WasPressedThisFrame();
-        public Vector2 Look => _look != null ? _look.ReadValue<Vector2>() : Vector2.zero;
+        public bool InDialogue {get;set;}
+        public Vector2 Move => !InDialogue && _move != null ? Vector2.ClampMagnitude(_move.ReadValue<Vector2>(), 1f) : Vector2.zero;
+        public bool RunHeld => !InDialogue && _run != null && _run.IsPressed();
+        public bool JumpPressed => !InDialogue && _jump != null && _jump.WasPressedThisFrame();
+        public Vector2 Look => !InDialogue && _look != null ? _look.ReadValue<Vector2>() : Vector2.zero;
         public bool LookIsPointerDelta => _look?.activeControl?.device is Pointer;
 
         void OnEnable()
