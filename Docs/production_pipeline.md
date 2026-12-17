@@ -65,7 +65,7 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | 10b | Park-centered neighborhood scene within a 140 × 140 m boundary + Dave shortcuts and director | 2 | VERIFIED | 17.12.2026 | Separate playable prototype with compact central layout. All 20 directed stop routes pass. See PHASE10B_TEST.md. |
 | 11 | Fallbacks + Kaelen hints + day restart with kept notebook | 2 | VERIFIED | 17.12.2026 | See PHASE11_TEST.md. |
 | 12 | Menus, pause, settings, game over / win screens | 2 | VERIFIED | 17.12.2026 | 75 automated tests passed. Standalone fullscreen check pending. |
-| 13 | 🏁 Content gate (sound + music placeholders, first playtest) | 2 | ⬜ NOT STARTED | | |
+| 13 | Content gate, placeholder audio and first playtest | 2 | VERIFIED | 17.12.2026 | 76 automated tests and an accelerated 480-second park day. Human sound review pending. |
 | 14 | Art integration (licensed low-poly packs, Dave/NPC models, animations) | 3 | ⬜ NOT STARTED | | |
 | 15 | Light & effects (day cycle colors, z-particles, clue sparkle) | 3 | ⬜ NOT STARTED | | |
 | 16 | Balance from playtests (SO values only) + bug fixing (+ evasion C if time) | 3 | ⬜ NOT STARTED | | Target first-try win rate ≈ 60–70 %. **Evasion C (optional, high priority, decided 09.12):** learning Dave from the player's successful tactics only (report 3.6). |

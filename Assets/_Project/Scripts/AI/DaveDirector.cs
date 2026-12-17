@@ -18,8 +18,6 @@ namespace WhereIsDave.AI
         NavMeshLink[] shortcuts;
         DaveDirectorSettings settings;
         Renderer[] visuals;
-        AudioSource audioCue;
-        AudioClip chime;
         bool concealed;
         int escapes;
         float nextEscape,nextHelp,alone;
@@ -35,19 +33,6 @@ namespace WhereIsDave.AI
             visuals=GetComponentsInChildren<Renderer>();
             settings=Resources.Load<DaveDirectorSettings>("SO_DaveDirector");
             if(!settings)settings=ScriptableObject.CreateInstance<DaveDirectorSettings>();
-            audioCue=gameObject.AddComponent<AudioSource>();
-            audioCue.spatialBlend=1;
-            audioCue.minDistance=2;
-            audioCue.maxDistance=15;
-            const int rate=22050;
-            var samples=new float[rate/5];
-            for(int i=0;i<samples.Length;i++)
-            {
-                float t=(float)i/rate;
-                samples[i]=.15f*Mathf.Sin(2*Mathf.PI*(740*t+900*t*t))*Mathf.Exp(-t*25);
-            }
-            chime=AudioClip.Create("Passage bell",samples.Length,1,rate,false);
-            chime.SetData(samples,0);
             cat.ArrivedAtStop+=ClearEscapes;
         }
 
@@ -56,7 +41,6 @@ namespace WhereIsDave.AI
         void OnDestroy()
         {
             if(cat)cat.ArrivedAtStop-=ClearEscapes;
-            if(chime)Destroy(chime);
         }
 
         void LateUpdate()
@@ -72,7 +56,7 @@ namespace WhereIsDave.AI
                 concealed=inPassage;
                 foreach(var visual in visuals)visual.enabled=!concealed;
                 if(trail)trail.Drop(transform.position);
-                audioCue.PlayOneShot(chime);
+                ParkAudio.Current?.PlayAtDave(AudioCue.Collar);
                 if(!concealed)Traversals++;
             }
             float dt=Time.deltaTime;
@@ -99,7 +83,7 @@ namespace WhereIsDave.AI
                 nextHelp=Time.time+settings.helpInterval;
                 alone=0;
                 if(trail)trail.Drop(transform.position);
-                audioCue.PlayOneShot(chime);
+                ParkAudio.Current?.PlayAtDave(AudioCue.Collar);
                 if(actor.TryGetComponent<KaelenHints>(out var hints) && actor.Elapsed>=240)hints.OfferHint();
             }
         }

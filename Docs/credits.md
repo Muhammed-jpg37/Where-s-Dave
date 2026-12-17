@@ -21,3 +21,7 @@ Optional external runtime downloaded separately by the player. [Qwen2.5 0.5B Ins
 ## Phase 12 menu art
 
 ParkArtwork.png is the park layout illustration generated in ChatGPT ImageGen from the user's approved neighborhood concept. It is cropped in the title menu.
+
+## Phase 13 audio
+
+All 16 temporary game audio files were synthesized for Where's Dave by Codex using Tools/Generate-PlaceholderAudio.py. They use original programmed plucks, tones and seeded noise. No samples, recorded voices, external sound libraries or existing songs were used.

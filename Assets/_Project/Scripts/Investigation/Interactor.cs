@@ -44,7 +44,6 @@ namespace WhereIsDave.Investigation
         bool journal;
         int page;
         Vector2 scroll;
-        AudioClip chime;
         LineRenderer ring;
         Material ink;
         float noticeUntil;
@@ -107,7 +106,6 @@ namespace WhereIsDave.Investigation
         void OnDestroy()
         {
             if(input) { input.InteractPressed-=Interact; input.NotebookPressed-=ToggleBook; input.BowlPressed-=PlaceBowl; }
-            if(chime) Destroy(chime);
             if(ink) Destroy(ink);
         }
 
@@ -121,6 +119,7 @@ namespace WhereIsDave.Investigation
         {
             if(journal==value) return;
             journal=value;
+            if(value)ParkAudio.Current?.Play(AudioCue.Paper,.7f);
             input.InNotebook=value;
             page=0;
             scroll=Vector2.zero;
@@ -185,25 +184,9 @@ namespace WhereIsDave.Investigation
             if(item is NpcWitness) { noticeUntil=0; return true; }
             notice="+  "+item.Prompt+"     /     TAB";
             noticeUntil=Time.unscaledTime+2;
-            if(item is ClueObject clue && clue.Definition.bell) RingBell();
+            ParkAudio.Current?.Play(AudioCue.Clue,.6f);
+            if(item is ClueObject clue && clue.Definition.bell)ParkAudio.Current?.Play(AudioCue.Collar,.56f);
             return true;
-        }
-
-        void RingBell()
-        {
-            if(!chime)
-            {
-                const int hz=24000;
-                var data=new float[hz];
-                for(int i=0;i<hz;i++)
-                {
-                    float t=(float)i/hz;
-                    data[i]=.22f*Mathf.Exp(-6*t)*(Mathf.Sin(5529*t)+.4f*Mathf.Sin(11092*t));
-                }
-                chime=AudioClip.Create("Bell",hz,1,hz,false);
-                chime.SetData(data,0);
-            }
-            AudioSource.PlayClipAtPoint(chime,transform.position);
         }
 
         void RenderRange()

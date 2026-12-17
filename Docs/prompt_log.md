@@ -48,3 +48,7 @@ Codex implemented day-scoped notebook carry-over, Kaelen's midday hint, fixed-ro
 ## 17 December 2026 · Phase 12
 
 Codex implemented the title, pause, settings and outcome menus, preference storage and tests. The title uses the previously generated park illustration. Menu and outcome layouts were visually checked in Unity. Human review pending.
+
+## 17 December 2026 · Phase 13
+
+Codex generated the placeholder score and sound effects, routed events to their scene audio sources and wrote an accelerated full-day playtest. The meow and ambient sounds are synthesized placeholders. Human volume and sound-quality review pending.

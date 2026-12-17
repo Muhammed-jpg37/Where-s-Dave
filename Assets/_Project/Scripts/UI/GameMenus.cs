@@ -214,7 +214,9 @@ namespace WhereIsDave.UI
             style.hover.textColor=ink;
             style.active.textColor=ink;
             style.focused.textColor=ink;
-            return GUI.Button(rect,label,style);
+            bool clicked=GUI.Button(rect,label,style);
+            if(clicked)ParkAudio.Current?.Play(AudioCue.Click,.55f);
+            return clicked;
         }
     }
 }

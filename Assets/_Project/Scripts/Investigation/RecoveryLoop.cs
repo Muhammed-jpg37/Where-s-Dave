@@ -44,7 +44,12 @@ namespace WhereIsDave.Investigation
             bool right=cat.State==DaveState.Activity && cat.CurrentStop==stop;
             book.AddGuess(stop.Definition.displayName,elapsed,right);
             Say(right?"Dave is here. Approach slowly and place the bowl with F.":"Dave isn't at that stop.");
-            if(!right)game.RegisterWrongGuess();
+            if(!right)
+            {
+                if(game.WrongGuesses+1<game.MaxWrongGuesses)
+                    ParkAudio.Current?.Play(AudioCue.Wrong,.7f);
+                game.RegisterWrongGuess();
+            }
             return true;
         }
 
@@ -56,6 +61,7 @@ namespace WhereIsDave.Investigation
                 && !floor.transform.IsChildOf(transform))position.y=floor.point.y;
             bowl=GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             bowl.name="Food bowl";
+            ParkAudio.Current?.Play(AudioCue.Bowl,.7f);
             bowl.transform.position=position+Vector3.up*.08f;
             bowl.transform.localScale=new Vector3(.48f,.07f,.48f);
             bowl.GetComponent<Collider>().enabled=false;
