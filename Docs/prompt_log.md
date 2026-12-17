@@ -28,3 +28,7 @@ Every AI-assisted C# file starts with the comment `// AI-assisted: written with 
 ## 17 December 2026 · Phase 8
 
 User requested Phase 8. Codex authored the runtime, witness primitives, dialogue layout, tests, local setup and docs. No human review claimed. Qwen2.5-0.5B-Instruct Q4_K_M via llama.cpp b13413 in Neighborhood Play Mode. System instruction asks for the named speaker, English, an observation ID and a short variation of one approved account. No tools. First model response Bram2 in 689 ms, grocery only. A request for live coordinates also returned only the grocery sighting in 652 ms. Offline repeat kept one canonical note. Pre-review wording had a redundant preposition, corrected in the formatter.
+
+## 17 December 2026 · Phase 9
+
+User requested Phase 9. Codex authored the gameplay HUD, field notes tabs and map, dialogue presentation and UI handoff. Unity MCP verified live HUD, map and Qwen dialogue. Human UI review pending.

@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Linq;
 using WhereIsDave.Player;
 using WhereIsDave.Core;
+using WhereIsDave.UI;
 using UnityEngine;
 
 namespace WhereIsDave.Investigation
@@ -148,27 +149,30 @@ namespace WhereIsDave.Investigation
         void OnGUI()
         {
             if(!npc) return;
-            float w=Mathf.Min(700,Screen.width-24);
-            var area=new Rect((Screen.width-w)/2,Screen.height-222,w,206);
+            float w=Mathf.Min(720,Screen.width-24);
+            const float height=214;
+            var area=new Rect((Screen.width-w)/2,Screen.height-height-64,w,height);
             GUI.BeginGroup(area);
-            var old=GUI.color;
-            void Fill(Rect r,Color c){ GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old; }
-            Fill(new(0,0,w,206),new(.99f,.95f,.83f));
-            Fill(new(0,0,w,44),new(.09f,.26f,.24f));
-            var label=new GUIStyle(GUI.skin.label){fontSize=19,fontStyle=FontStyle.Bold,wordWrap=true};
-            label.normal.textColor=Color.white;
-            GUI.Label(new(18,7,w-112,32),npc.Prompt,label);
-            if(GUI.Button(new(w-90,7,76,30),"Close")){Close();GUI.EndGroup();return;}
-            label.normal.textColor=new(.18f,.13f,.11f);
-            GUI.Label(new(18,52,w-36,65),Answer,label);
-            question=GUI.TextField(new(18,123,w-245,34),question,120);
-            GUI.enabled=pending==null;
-            if(GUI.Button(new(w-218,123,70,34),"Ask")) Ask(false);
-            GUI.enabled=pending==null && actor.Book.Clues.Count>0;
-            if(GUI.Button(new(w-142,123,124,34),"Show clue")) Ask(true);
+            FieldUI.Fill(new(0,0,w,height),FieldUI.Paper);
+            FieldUI.Fill(new(0,0,w,49),FieldUI.Green);
+            GUI.Label(new(18,7,w-112,36),npc.Prompt,FieldUI.Label(23,Color.white,true));
+            if(GUI.Button(new(w-90,9,74,30),"Close")){Close();GUI.EndGroup();return;}
+            GUI.Label(new(18,61,w-36,64),Answer,FieldUI.Label(20,FieldUI.Ink,true));
+            GUI.SetNextControlName("WitnessQuestion");
+            question=GUI.TextField(new(18,130,w-218,34),question,120);
+            bool canAsk=pending==null;
+            var current=Event.current;
+            bool submit=current.type==EventType.KeyDown && current.keyCode==KeyCode.Return
+                && GUI.GetNameOfFocusedControl()=="WitnessQuestion";
+            if(submit) current.Use();
+            GUI.enabled=canAsk;
+            if(GUI.Button(new(w-193,130,68,34),"Ask") || (canAsk && submit)) Ask(false);
+            GUI.enabled=canAsk && actor.Book.Clues.Count>0;
+            if(GUI.Button(new(w-117,130,101,34),"Show clue")) Ask(true);
             GUI.enabled=true;
-            label.fontSize=13;
-            GUI.Label(new(18,168,w-36,28),Status+"      /      TAB after closing for field notes",label);
+            string detail=pending!=null?"Waiting for reply…":actor.Book.Clues.Count==0?"Collect a clue to show a witness.":"Your observations are in Field notes.";
+            if(Debug.isDebugBuild && pending==null) detail=Status+"    /    "+detail;
+            GUI.Label(new(18,174,w-36,34),detail,FieldUI.Label(13,FieldUI.Ink));
             GUI.EndGroup();
         }
     }

@@ -5,6 +5,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using WhereIsDave.Player;
 using WhereIsDave.Core;
+using WhereIsDave.UI;
+using WhereIsDave.AI;
+using UnityEngine.InputSystem;
 
 namespace WhereIsDave.Investigation
 {
@@ -37,7 +40,8 @@ namespace WhereIsDave.Investigation
         GameManager game;
         IInteractable target;
         Collider[] hits=new Collider[32];
-        bool journal, testimony;
+        bool journal;
+        int page;
         Vector2 scroll;
         AudioClip chime;
         LineRenderer ring;
@@ -90,7 +94,22 @@ namespace WhereIsDave.Investigation
 
         void ToggleBook()
         {
-            if(CanUse){ journal=!journal; testimony=Book.Statements.Count>0; }
+            if(!CanUse) return;
+            SetJournal(!journal);
+        }
+
+        void SetJournal(bool value)
+        {
+            if(journal==value) return;
+            journal=value;
+            input.InNotebook=value;
+            page=0;
+            scroll=Vector2.zero;
+            if(value || CanUse)
+            {
+                Cursor.lockState=value?CursorLockMode.None:CursorLockMode.Locked;
+                Cursor.visible=value;
+            }
         }
 
         IInteractable Nearest()
@@ -122,10 +141,10 @@ namespace WhereIsDave.Investigation
 
         void Update()
         {
-            if(journal && UnityEngine.InputSystem.Keyboard.current?.qKey.wasPressedThisFrame==true) testimony=!testimony;
+            if(journal && Keyboard.current?.qKey.wasPressedThisFrame==true) SelectPage((page+1)%3);
             var next=Nearest();
             if(next!=target) { target=next; TargetChanged?.Invoke(next); }
-            if(!player.enabled) journal=false;
+            if(journal && !CanUse) SetJournal(false);
             if(ShowRadius) RenderRange();
             else if(ring) ring.enabled=false;
         }
@@ -190,55 +209,110 @@ namespace WhereIsDave.Investigation
 
         void OnGUI()
         {
-            if(!CanUse || Items==null) return;
-            float w=Screen.width,h=Screen.height;
-            if(journal)
-            {
-                float width=Mathf.Min(730,w-20);
-                float height=Mathf.Min(570,h-124);
-                var area=new Rect((w-width)/2,Mathf.Max(110,(h-height)/2),width,height);
-                var old=GUI.color;
-                GUI.color=new Color(1,.95f,.82f,.98f);
-                GUI.DrawTexture(area,Texture2D.whiteTexture);
-                GUI.color=old;
-                var style=new GUIStyle(GUI.skin.label){fontSize=16, fontStyle=FontStyle.Bold};
-                style.normal.textColor=new Color(.22f,.14f,.11f);
-                GUI.Label(new Rect(area.x+20,area.y+14,width-40,30),$"FIELD NOTES     /     {Book.Clues.Count} of {Items.Length}       ·       Q pages   /   TAB close",style);
-                if(testimony)
-                {
-                    GUI.Label(new Rect(area.x+20,area.y+46,width-40,28),"WITNESSES    /    Q for clues",style);
-                    scroll=GUI.BeginScrollView(new Rect(area.x+20,area.y+80,width-40,height-90),scroll,
-                        new Rect(0,0,width-65,Book.Statements.Count*82));
-                    style.wordWrap=true;
-                    for(int j=0;j<Book.Statements.Count;j++)
-                    {
-                        var s=Book.Statements[Book.Statements.Count-1-j];
-                        GUI.Label(new Rect(0,j*82,width-70,78),s.witness+"    /    "+s.text,style);
-                    }
-                    GUI.EndScrollView();
-                    return;
-                }
-                if(Book.Clues.Count==0) GUI.Label(new Rect(area.x+20,area.y+60,width-40,30),"Inspect a clue with E to add your first note.",style);
-                if(Book.LastTrack is { } track)
-                    GUI.Label(new Rect(area.x+18,area.yMax-30,width-36,26),
-                        $"Trail  {(int)track.time/60:00}:{(int)track.time%60:00}    {track.text}    ({track.point.x:0}, {track.point.z:0})",style);
-                float row=(height-82)/Mathf.Max(1,Items.Length);
-                style.fontSize=Mathf.Clamp((int)(row*.38f),10,15);
-                for(int i=0;i<Book.Clues.Count;i++)
-                {
-                    var e=Book.Clues[i];
-                    float y=area.y+48+i*row;
-                    style.fontStyle=FontStyle.Bold;
-                    GUI.Label(new Rect(area.x+20,y,width-40,row),$"{(int)e.seconds/60:00}:{(int)e.seconds%60:00}    {e.clue.title}    /    {e.place}",style);
-                    style.fontStyle=FontStyle.Normal;
-                    if(row>29) GUI.Label(new Rect(area.x+75,y+row*.46f,width-90,row*.6f),e.clue.observation,style);
-                }
-                return;
-            }
+            if(Items==null || !player.enabled || (game && game.State!=GameState.Playing)) return;
+            if(journal){ DrawNotebook(Screen.width,Screen.height); return; }
+            if(game && game.Clock) FieldUI.Hud(game,Book.Clues.Count,Items.Length);
+            if(!CanUse) return;
             if (Time.unscaledTime < noticeUntil)
                 Banner(notice);
             else if (target != null)
                 Banner((target is NpcWitness?"[E]   Talk    /    ":"[E]   Inspect    /    ") + target.Prompt);
+        }
+
+        void SelectPage(int index)
+        {
+            if(page==index) return;
+            page=index;
+            scroll=Vector2.zero;
+        }
+
+        void DrawNotebook(float screenWidth,float screenHeight)
+        {
+            float width=Mathf.Min(800,screenWidth-24);
+            float height=Mathf.Min(600,screenHeight-32);
+            var bounds=new Rect((screenWidth-width)/2,(screenHeight-height)/2,width,height);
+            FieldUI.Fill(new(0,0,screenWidth,screenHeight),new Color(.10f,.09f,.08f,.46f));
+            GUI.BeginGroup(bounds);
+            FieldUI.Fill(new(0,0,width,height),FieldUI.Paper);
+            FieldUI.Fill(new(0,0,width,68),FieldUI.Green);
+            GUI.Label(new(22,15,width-142,36),"Field notes",FieldUI.Label(27,Color.white,true));
+            if(GUI.Button(new(width-108,17,86,31),"Close  [Tab]")) SetJournal(false);
+            string[] tabs={"Clues","Witnesses","Map"};
+            float tabWidth=(width-48)/tabs.Length;
+            for(int j=0;j<tabs.Length;j++)
+            {
+                var area=new Rect(22+j*tabWidth,80,tabWidth-6,33);
+                if(j==page) FieldUI.Fill(area,FieldUI.Gold);
+                if(GUI.Button(area,tabs[j])) SelectPage(j);
+            }
+            var view=new Rect(22,131,width-44,height-152);
+            if(page==2) DrawMap(view);
+            else DrawEntries(view);
+            GUI.EndGroup();
+        }
+
+        void DrawEntries(Rect view)
+        {
+            var title=FieldUI.Label(17,FieldUI.Ink,true);
+            var body=FieldUI.Label(15,FieldUI.Ink);
+            bool clues=page==0;
+            int count=clues?Book.Clues.Count:Book.Statements.Count;
+            bool track=clues && Book.LastTrack.HasValue;
+            float entryHeight=76;
+            float width=view.width-20;
+            scroll=GUI.BeginScrollView(view,scroll,new Rect(0,0,width,Mathf.Max(view.height-1,(count+(track?1:0))*entryHeight)));
+            if(count==0 && !track)
+                GUI.Label(new(4,6,width-8,60),clues?"Inspect clues with E to fill these pages.":"Talk to a neighbor to record a sighting.",body);
+            for(int i=0;i<count;i++)
+            {
+                string heading,detail;
+                if(clues)
+                {
+                    var entry=Book.Clues[i];
+                    heading=entry.clue.title+"   /   "+entry.place;
+                    detail=entry.clue.observation;
+                }
+                else
+                {
+                    var entry=Book.Statements[count-1-i];
+                    heading=entry.witness;
+                    detail=entry.text;
+                }
+                float y=i*entryHeight;
+                FieldUI.Fill(new(0,y,width,1),new Color(.78f,.70f,.58f));
+                GUI.Label(new(4,y+5,width-8,28),heading,title);
+                GUI.Label(new(4,y+31,width-8,43),detail,body);
+            }
+            if(track && Book.LastTrack is { } recent)
+                GUI.Label(new(4,count*entryHeight+6,width-8,64),"Latest trail   "+FieldUI.TimeLabel(recent.time)+"\n"+recent.text,body);
+            GUI.EndScrollView();
+        }
+
+        void DrawMap(Rect view)
+        {
+            var markers=StopMarker.Active.Where(marker=>marker && marker.Definition).OrderBy(marker=>marker.Definition.mapNumber).ToArray();
+            if(markers.Length==0)
+            {
+                GUI.Label(view,"No mapped stops in this scene.",FieldUI.Label(16,FieldUI.Ink));
+                return;
+            }
+            float mapWidth=view.width*.57f;
+            var map=new Rect(view.x,view.y,mapWidth,view.height);
+            FieldUI.Fill(map,new Color(.86f,.89f,.78f));
+            var style=FieldUI.Label(16,FieldUI.Ink,true);
+            GUI.Label(new(map.x+12,map.y+8,88,26),"N ^",style);
+            float minX=markers.Min(m=>m.Position.x),maxX=markers.Max(m=>m.Position.x);
+            float minZ=markers.Min(m=>m.Position.z),maxZ=markers.Max(m=>m.Position.z);
+            for(int i=0;i<markers.Length;i++)
+            {
+                var marker=markers[i];
+                float x=map.x+20+(map.width-62)*Mathf.InverseLerp(minX,maxX,marker.Position.x);
+                float y=map.y+40+(map.height-77)*(1-Mathf.InverseLerp(minZ,maxZ,marker.Position.z));
+                FieldUI.Fill(new(x,y,26,26),FieldUI.Green);
+                GUI.Label(new(x+5,y,22,22),marker.Definition.mapNumber.ToString(),FieldUI.Label(15,Color.white,true));
+                GUI.Label(new(map.xMax+12,view.y+i*37,view.width-mapWidth-12,37),
+                    marker.Definition.mapNumber+"   "+marker.Definition.displayName,style);
+            }
         }
 
         GUIStyle bannerStyle;
@@ -255,9 +329,9 @@ namespace WhereIsDave.Investigation
             float width=Mathf.Min(Screen.width-16, bannerStyle.CalcSize(new GUIContent(text)).x+52);
             var area=new Rect((Screen.width-width)/2,Screen.height-116,width,46);
             var old=GUI.color;
-            GUI.color=new Color(.13f,.095f,.075f,.94f);
+            GUI.color=FieldUI.Green;
             GUI.DrawTexture(area,Texture2D.whiteTexture);
-            GUI.color=new Color(1f,.72f,.23f);
+            GUI.color=FieldUI.Gold;
             GUI.DrawTexture(new Rect(area.x,area.y,5,area.height),Texture2D.whiteTexture);
             GUI.color=old;
             GUI.Label(area,text,bannerStyle);

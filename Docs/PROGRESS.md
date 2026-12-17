@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 17.12.2026 - Phase 9
+
+Added the HUD, scrollable notebook, fixed-stop map and dialogue layout. Live UI captures verify the HUD, map and Bram reply. See UI_HANDOFF.md for review.
+
 ## 17.12.2026 - Phase 8 verified
 
 Four witnesses, local Qwen dialogue, offline templates and notebook deduplication. 40 EditMode and 26 PlayMode tests passed. Windows QA build succeeded with zero errors.
