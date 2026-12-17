@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 17.12.2026 - Phase 12 verified
+
+The title menu starts a fresh park search and shows the approved illustration. Pause, settings and the separate end screens are connected to the day flow. Volume, look sensitivity and fullscreen preference are saved. 41 EditMode and 34 PlayMode tests passed. See PHASE12_TEST.md for the standalone fullscreen check. Next is Phase 13 sound and playtesting.
+
 ## 17.12.2026 - Phase 11 verified
 
 A daily restart preserves gathered clues, day-labeled statements and known witnesses in the same level. Daily guesses and the last fresh trail reset. Kaelen gives a midday lead when no evidence is collected that day. Dave tries a fixed stop order when a path fails and sleeps briefly before retrying if stuck. Park stop decals no longer block sightings. See PHASE11_TEST.md. Next is Phase 12 menus and settings.

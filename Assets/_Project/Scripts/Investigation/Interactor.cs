@@ -238,7 +238,6 @@ namespace WhereIsDave.Investigation
         void OnGUI()
         {
             if(Items==null || !player.enabled) return;
-            if(recovery && game.IsRunOver){DrawOutcome();return;}
             if(game && game.State!=GameState.Playing)return;
             if(journal){ DrawNotebook(Screen.width,Screen.height); return; }
             if(game && game.Clock) FieldUI.Hud(game,Book.Clues.Count,Items.Length);
@@ -249,20 +248,6 @@ namespace WhereIsDave.Investigation
             else if (target != null)
                 Banner((target is NpcWitness?"[E]   Talk    /    ":"[E]   Inspect    /    ") + target.Prompt);
             else if(recovery && recovery.CanFeedNearby)Banner("[F]   Place food bowl");
-        }
-
-        void DrawOutcome()
-        {
-            float width=Mathf.Min(480,Screen.width-28);
-            var box=new Rect((Screen.width-width)/2,(Screen.height-176)/2,width,176);
-            FieldUI.Fill(box,FieldUI.Paper);
-            FieldUI.Fill(new(box.x,box.y,width,49),FieldUI.Green);
-            string title=game.State==GameState.Won?"Dave is home!":"The search is over";
-            GUI.Label(new(box.x+16,box.y+8,width-32,38),title,FieldUI.Label(23,Color.white,true));
-            var detail=game.State==GameState.Won?"You brought Dave back to Kaelen.":
-                game.WrongGuesses>=game.MaxWrongGuesses?"You used all your guesses.":"The sun has set.";
-            GUI.Label(new(box.x+16,box.y+63,width-32,38),detail,FieldUI.Label(17,FieldUI.Ink));
-            if(GUI.Button(new(box.x+16,box.y+114,145,36),"Try another day"))game.RestartDay();
         }
 
         void SelectPage(int index)

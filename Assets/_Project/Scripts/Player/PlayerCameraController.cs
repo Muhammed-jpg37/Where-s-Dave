@@ -2,6 +2,7 @@
 using Unity.Cinemachine;
 using UnityEngine;
 using WhereIsDave.Core;
+using WhereIsDave.UI;
 
 namespace WhereIsDave.Player
 {
@@ -68,6 +69,7 @@ namespace WhereIsDave.Player
             Vector2 deltaDeg = input.LookIsPointerDelta
                 ? look * settings.mouseSensitivity
                 : look * (settings.gamepadLookSpeed * Time.deltaTime);
+            deltaDeg*=GamePreferences.LookScale;
             if (!settings.invertY) deltaDeg.y = -deltaDeg.y;
 
             _orbital.HorizontalAxis.Value = _orbital.HorizontalAxis.ClampValue(_orbital.HorizontalAxis.Value + deltaDeg.x);

@@ -17,3 +17,7 @@ CC0 packs keep their license file in `Docs/third_party/`.
 ## Witness dialogue · 17 December 2026
 
 Optional external runtime downloaded separately by the player. [Qwen2.5 0.5B Instruct GGUF Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) by Qwen, Apache 2.0. [llama.cpp b13413](https://github.com/ggml-org/llama.cpp/releases/tag/b13413) by ggml contributors, MIT. No weights or server binaries in the repository. Witness figures are Unity primitives assembled by Codex.
+
+## Phase 12 menu art
+
+ParkArtwork.png is the park layout illustration generated in ChatGPT ImageGen from the user's approved neighborhood concept. It is cropped in the title menu.

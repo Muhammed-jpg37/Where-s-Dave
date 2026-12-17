@@ -44,3 +44,7 @@ Codex used the approved park illustration as a blockout reference, wired the sce
 ## 17 December 2026 · Phase 11
 
 Codex implemented day-scoped notebook carry-over, Kaelen's midday hint, fixed-route fallback and timed recovery sleep. Codex reproduced and removed park decal occlusion and added regression coverage. Human playtest pending.
+
+## 17 December 2026 · Phase 12
+
+Codex implemented the title, pause, settings and outcome menus, preference storage and tests. The title uses the previously generated park illustration. Menu and outcome layouts were visually checked in Unity. Human review pending.

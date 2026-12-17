@@ -26,6 +26,13 @@ namespace WhereIsDave.UI
             style.normal.textColor=color;
             return style;
         }
+        public static GUIStyle ToggleStyle()
+        {
+            var style=new GUIStyle(GUI.skin.toggle){fontSize=18,fontStyle=FontStyle.Bold};
+            foreach(var state in new[]{style.normal,style.hover,style.active,style.focused,
+                style.onNormal,style.onHover,style.onActive,style.onFocused})state.textColor=Ink;
+            return style;
+        }
         public static string TimeLabel(float time)
         {
             int seconds=Mathf.Max(0,Mathf.CeilToInt(time));
