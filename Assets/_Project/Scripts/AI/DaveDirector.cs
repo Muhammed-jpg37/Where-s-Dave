@@ -20,6 +20,9 @@ namespace WhereIsDave.AI
         Renderer[] visuals;
         bool concealed;
         int escapes;
+        StopMarker campStop;
+        float campTime;
+        public DaveAdaptation Adaptation { get; private set; }
         float nextEscape,nextHelp,alone;
         public float Closeness {get;private set;}
         public int Traversals {get;private set;}
@@ -33,10 +36,31 @@ namespace WhereIsDave.AI
             visuals=GetComponentsInChildren<Renderer>();
             settings=Resources.Load<DaveDirectorSettings>("SO_DaveDirector");
             if(!settings)settings=ScriptableObject.CreateInstance<DaveDirectorSettings>();
+            Adaptation = new DaveAdaptation(settings);
+            cat.Utility.Adaptation = Adaptation;
             cat.ArrivedAtStop+=ClearEscapes;
         }
 
         void ClearEscapes(StopMarker stop)=>escapes=0;
+
+        public void RecordSuccessfulGuess(StopMarker stop)
+        {
+            if (campStop == stop && campTime >= settings.campDwellSeconds)
+                Adaptation.RecordCamp(stop, Time.time);
+        }
+
+        void ObserveCamp(float dt)
+        {
+            StopMarker nearest = null;
+            float range = settings.campRadius * settings.campRadius;
+            foreach (var stop in StopMarker.Active)
+            {
+                float distance = (stop.Position - actor.transform.position).sqrMagnitude;
+                if (distance <= range) { nearest = stop; range = distance; }
+            }
+            if (nearest != campStop) { campStop = nearest; campTime = 0f; }
+            if (campStop) campTime += dt;
+        }
 
         void OnDestroy()
         {
@@ -61,6 +85,8 @@ namespace WhereIsDave.AI
             }
             float dt=Time.deltaTime;
             if(dt<=0 || cat.State is DaveState.Follow or DaveState.GoToBowl)return;
+            if (settings.enableLearning) ObserveCamp(dt);
+            if (cat.Utility.Adaptation != Adaptation) cat.Utility.Adaptation = Adaptation;
             float distance=Vector3.Distance(actor.transform.position,transform.position);
             bool sees=distance<=settings.sightRange && loop.Senses.Clear(actor.transform.position+Vector3.up,transform.position+Vector3.up*.4f);
             var mark=actor.Book.LastTrack;
@@ -71,10 +97,10 @@ namespace WhereIsDave.AI
             bool late=game.Clock.Remaining<=settings.lastMinute;
             cat.Utility.GreenhouseBonus=late?.35f:0;
             if(game.Clock.Remaining>settings.lastMinute && Closeness>=1 && Time.time>=nextEscape
-                && escapes<settings.maxEscapesPerStop && TryEscape())
+                && escapes<settings.maxEscapesPerStop + Adaptation.BonusEscapes && TryEscape())
             {
                 escapes++;
-                nextEscape=Time.time+Random.Range(settings.cooldown.x,settings.cooldown.y);
+                nextEscape=Time.time+Random.Range(settings.cooldown.x,settings.cooldown.y)*Adaptation.EscapeCooldownMultiplier;
                 Closeness=0;
             }
             if(alone>=settings.helpAfter

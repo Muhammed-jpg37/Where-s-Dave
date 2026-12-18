@@ -61,3 +61,10 @@ At the grocery stop the collision-disabled marker still rendered 0.27 m above th
 All twelve clue particle systems reported playing but zero particles and frozen simulation time because their default Automatic culling treated the initially empty renderer as invisible. AlwaysSimulate was selected for these small capped systems. At three seconds all twelve produced three particles each. The star and Z images are original procedural textures.
 
 Greenhouse emission initially used a property block whose color read back as zero. The park now shares one runtime material instance across its seven visual panes, and the instance is destroyed on scene unload. At 93.9% of the day the final emission read (0.234, 0.157, 0.080) and the light intensity was 3.289.
+
+## 18.12.2026 · Kaelen hint overlaps developer HUD
+
+At narrow widths the centered hint's original y=64 in development intersected Dave's debug box (y=10–102) and the HUD (y=104–170). The hint starts at y=180 in development and y=92 in release, below the HUD with a 10 px gap. Centered width remains capped at 620 px.
+The hint card is additionally hidden while the notebook, dialogue or F1 panel owns the player's controls. The final live AI screenshot confirms the panel is unobstructed.
+
+The player still had a blue prototype capsule after the art pass. During the Phase 16 visual check, it was replaced with the same Quaternius family of animated models while preserving the 1.8 m CharacterController and 3.5/6 m/s settings. Virtual W and Shift+W input verified animation blend values 0.5833 and 1.0.

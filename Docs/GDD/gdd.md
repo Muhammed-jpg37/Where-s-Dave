@@ -1,6 +1,6 @@
 # Where's Dave? – Game Design Document (living version)
 
-**Version 1.4 (living) · last update 17.12.2026** · Team: Metin Giriniz
+**Version 1.5 (living) · last update 18.12.2026** · Team: Metin Giriniz
 Master copy of the midterm: [`MetinGiriniz_Midterm_GDD_v1.0.pdf`](MetinGiriniz_Midterm_GDD_v1.0.pdf) (3 November 2026, submitted 07.11.2026).
 This file is the **living GDD**: every time the team decides to leave or extend the midterm design, the change is written here in the same task, with a line in the change log below. Places that differ from v1.0 are marked **[v1.1]** or later version tags.
 
@@ -9,6 +9,7 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 ## Change log (vs. midterm GDD v1.0)
 | Date | Section | Change | Why / decided by |
 | :-- | :-- | :-- | :-- |
+| 18.12.2026 | 5.1b, 8 | [v1.5] Implement Layer C on Park, and refine day lighting plus clue and sleep effects. Two fresh-track inspections while running increase escape budget by one, and two arrived bowls raise hunger threshold to 0.6. A correct guess after dwelling within 3 m of a stop for 10 seconds deprioritizes that stop for 60 seconds. New days reset adaptation. | Implement the user-approved optional high-priority layer without punishing failed tactics. |
 | 17.12.2026 | 5, 7 | [v1.4] Implement needs, cover, activity signals and dynamic tracks. | Make Dave traceable without exposing the whole route. |
 | 17.12.2026 | 4, 7 | [v1.3] Twelve static clues and a temporary notebook. Fixed inspection prompt. | Keep the prompt readable when the player covers an item. |
 | 16.12.2026 | Technical setup | [v1.2] Add DevGym and F1 controls. | User requested independent testing alongside existing overlays. |
@@ -176,7 +177,7 @@ Inspired by the Alien: Isolation xenomorph AI (a director that knows everything 
 | **A (Must)** | Hide spots | Designer-placed spots (bush, under a bench / car, behind pots); Dave picks the one far from the player, out of sight and reachable first; peeks before leaving | Hide 15 s (GDD) | 10 |
 | **B (with 10b)** | DaveDirector | Knows both positions, only gives Dave jobs. **Closeness gauge** rises when the player is near, sees Dave or follows fresh tracks; at its peak early in the day Dave slips into a cat shortcut. If the gauge stays low, Dave stays longer, meows, shows himself, drops a track (and Kaelen's minute-4 hint). Day curve: energetic morning → tired Dave in the last 60 s (smaller senses, greenhouse rest score up for the finale) | Cooldown 25–40 s, max 2 escapes per stop visit (`SO_DaveDirector`) | 10b |
 | **B (with 10b)** | Cat shortcuts | Dave's "vents": gaps under fences, wall tops, under balconies, garden-to-garden passages; only the Dave agent can use them. Inside he is hidden, but bell / rustle sounds come from his real position and paw prints mark entries and exits; neighbors often see him at the exits | `NavMeshLink` + `CatPath` area; the 140 × 140 m map is designed around this network | 10b |
-| **C (Optional, high priority)** | Learning Dave | Adapts only to the player's **successful** tactics, never to failures: more shortcuts vs. players who chase, avoids a camped stop for 60 s, bowl hunger 0.5 → 0.6 vs. bowl spam; slow, quiet approach keeps working | Within one run only | 16 |
+| **C (Implemented, v1.5)** | Learning Dave | Fresh track inspected while running counts as a pursuit success; two successes add one shortcut escape per stop and multiply its cooldown by 0.8. A correct guess after dwelling within 3 m for 10 s avoids that stop for 60 s when another stop is available. Two bowls that Dave reaches raise the hunger threshold from 0.5 to 0.6. Failed actions and a new day do not increase difficulty. | Run-local; settings in SO_DaveDirector | 16 |
 
 ### 5.2 Neighbors: witness memory
 **Technique:** Each neighbor has a 10 m radius, 120 degree field of view. When Dave enters it, the neighbor records an entry: in-game time, stop name, what Dave was doing. When asked, a templated sentence is built from that entry: "I saw Dave at [place] at [time], [activity]."

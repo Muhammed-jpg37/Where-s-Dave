@@ -1,6 +1,12 @@
 # WHERE'S DAVE? · Session Handoff (backoff.md)
 
-## 18.12.2026 - Phase 15 complete, Phase 16 next
+## 18.12.2026 - Phase 16 complete, Phase 17 next
+
+- All 84 final automated tests passed and live console had zero errors. Evasion C is implemented and documented in GDD v1.5. The player visual now uses a Quaternius animated character. Kaelen hint no longer overlaps HUD or open panels. Twelve seeded route samples complete; human win-rate target remains pending.
+- Build Windows release from MainMenu and ParkNeighborhoodPrototype, test real input and fullscreen transition, then package executable, living GDD, prompt log, credits and optional local LLM setup. Do not commit generated build binaries or unrelated ProjectSettings changes.
+- User authorized per-phase commit and push without waiting.
+
+## 18.12.2026 - Phase 15 complete, Phase 16 next (archived)
 
 - Phase 15 verified all 76 tests, day lighting, greenhouse glow, twelve clue sparkle systems and Dave sleep Z particles. See PHASE15_TEST.md. Play Mode stopped. Existing local ProjectSettings changes are outside these commits.
 - Next: Phase 16 balance and bug fixes, including approved optional evasion layer C if feasible; narrow development HUD hint overlap remains. Then Phase 17 Windows build and submission package.

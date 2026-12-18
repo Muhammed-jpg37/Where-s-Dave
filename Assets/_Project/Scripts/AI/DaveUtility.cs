@@ -13,6 +13,7 @@ namespace WhereIsDave.AI
         public NeedWeights Needs { get; private set; }
         public float GreenhouseBonus {get;set;}
         public bool UsedFallback { get; private set; }
+        public DaveAdaptation Adaptation { get; set; }
 
         public DaveUtility(DaveSettings config, System.Random random)
         {
@@ -43,6 +44,8 @@ namespace WhereIsDave.AI
             candidates.Clear();
             foreach(var stop in context.Stops)
                 if(stop && stop.Definition && stop!=context.CurrentStop) candidates.Add(stop);
+            if (Adaptation != null && candidates.Count > 1)
+                candidates.RemoveAll(stop => Adaptation.Avoids(stop, Time.time));
             // Map numbers make seeded decisions independent of component registration order.
             candidates.Sort((a,b)=>a.Definition.mapNumber.CompareTo(b.Definition.mapNumber));
             float best=float.NegativeInfinity;

@@ -21,3 +21,12 @@ MonoBehaviour:
   helpAfter: 50
   helpInterval: 45
   lastMinute: 60
+  enableLearning: 1
+  chaseSuccessThreshold: 2
+  chaseBonusEscapes: 1
+  chaseCooldownMultiplier: 0.8
+  bowlSuccessThreshold: 2
+  learnedBowlHunger: 0.6
+  campRadius: 3
+  campDwellSeconds: 10
+  campAvoidSeconds: 60

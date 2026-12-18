@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 18.12.2026 - Phase 16 verified
+
+Added optional learning Dave using only successful pursuits, bowls and camp guesses; new run reset, capped extra escapes and fallback-safe temporary avoidance. Fixed Kaelen hint layout and replaced the player capsule with an animated licensed character. Twelve seeded NavMesh route samples averaged eight visits and 229.7 seconds at stops. All 84 tests passed; human win-rate target remains unmeasured. See PHASE16_TEST.md. Next is Phase 17 Windows build.
+
 ## 18.12.2026 - Phase 15 verified
 
 The existing clock now drives a neutral midday peak and warm sunset with matching ambient gradient. Added greenhouse glow, capped clue sparkles and Dave's Z particles in sleep states. All 76 automated tests passed. Live captures and measurements are in PHASE15_TEST.md. Next is Phase 16 balance and fixes.

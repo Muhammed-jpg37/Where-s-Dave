@@ -75,7 +75,7 @@ AI yardımıyla yazılan her script'in en üstünde bir yorum satırı olur.
 | `SO_DaveSettings` (Faz 7 ihtiyaçları) | 4 ihtiyaç; başlangıç 0.2–0.6, artış 0.002–0.004/sn, aktivitede düşüş 0.02/sn, mesafe katsayısı 0.02, gürültü 0–0.1, düşük skor eşiği 0.2, karar 2 sn, aktivite 20–40 sn, saklanma 4 m / 15 sn, takılma 60 sn, aç eşiği 0.5 |
 | `SO_Stop` ×5 | Ad, konum referansı, ihtiyaç ağırlıkları, aktivite türü, bilen komşu. **Yapıldı (Faz 2):** sınıf `WhereIsDave.AI.StopDefinition`, asset'ler `ScriptableObjects/Stops/SO_Stop_1..5`, konum sahnedeki `StopMarker`'da; koordinatlar `Docs/level-design.md`. |
 | `SO_DaveSenses` | **[09.12 karar, Faz 10]** Görüş konileri 12 m/100°, 5 m/220°, 1.5 m/360°; işitme koşma 10 m, yürüme 3 m, zıplayıp inme 5 m; farkındalık sönmesi ≈0.2/sn; eşikler 0.3 / 0.6 / 1.0 (GDD 5.1b). |
-| `SO_DaveDirector` | **[09.12 karar, Faz 10b]** Yakınlık göstergesi artış/azalış hızları, tavan eşiği, bekleme 25–40 sn, durak başına en çok 2 kaçış, gün eğrisi (son 60 sn yorgun Dave). |
+| `SO_DaveDirector` | **Faz 10b / 16:** proximity gauge, 25–40 s cooldown, two base escapes, final 60 s. Learning: two successful pursuits give one extra escape and 0.8 cooldown multiplier; two arrived bowls raise hunger to 0.6; correct guess after 10 s within 3 m avoids that stop for 60 s. Resets each day. |
 | `SO_FallbackRoute` | NavMesh başarısız olursa sabit durak sırası |
 | `SO_Clue` ×12 | Faz 5 tamamlandı. Kimlik, ad, konum, gözlem, koordinatlar, model ve zil bilgisi. Durak bağlantısı ve ikonlar sonraki arayüz aşamasında. |
 | `SO_Neighbor` ×4 | Ad, güvenilirlik, görüş 10 m / 120°, en çok 3 cevap, davranış türü, Dave'e verdiği isim |

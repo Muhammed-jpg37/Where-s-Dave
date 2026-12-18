@@ -34,6 +34,7 @@ namespace WhereIsDave.AI
         {
             if (!gameObject.activeSelf) return false;
             actor.Book.RecordTrack(Prompt,Point,actor.Elapsed);
+            if (!Old && actor.TryGetComponent<RecoveryLoop>(out var loop)) loop.RecordFreshTrack();
             gameObject.SetActive(false);
             return true;
         }

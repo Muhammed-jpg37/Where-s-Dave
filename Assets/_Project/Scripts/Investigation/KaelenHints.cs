@@ -2,6 +2,7 @@
 using UnityEngine;
 using WhereIsDave.Core;
 using WhereIsDave.UI;
+using WhereIsDave.Player;
 
 namespace WhereIsDave.Investigation
 {
@@ -9,6 +10,8 @@ namespace WhereIsDave.Investigation
     {
         GameManager game;
         Notebook book;
+        PlayerInputReader input;
+        PlayerController player;
         float showUntil,nextReminder;
         public string Text {get;private set;}
         public int Count {get;private set;}
@@ -17,6 +20,8 @@ namespace WhereIsDave.Investigation
         {
             game=manager;
             book=notebook;
+            input=GetComponent<PlayerInputReader>();
+            player=GetComponent<PlayerController>();
             game.MidDayWarning+=Midday;
         }
 
@@ -48,8 +53,9 @@ namespace WhereIsDave.Investigation
         void OnGUI()
         {
             if(!game || game.State!=GameState.Playing || Text==null || Time.time>=showUntil)return;
+            if ((input && (input.InDialogue || input.InNotebook)) || (player && !player.enabled)) return;
             float width=Mathf.Min(620,Screen.width-24);
-            var rect=new Rect((Screen.width-width)/2,Debug.isDebugBuild?64:16,width,68);
+            var rect=new Rect((Screen.width-width)/2,Debug.isDebugBuild?180:92,width,68);
             GUI.depth=1;
             FieldUI.Fill(rect,FieldUI.Paper);
             GUI.Label(new(rect.x+16,rect.y+8,width-32,25),"KAELEN",FieldUI.Label(14,FieldUI.Green,true));

@@ -14,6 +14,9 @@ namespace WhereIsDave.Investigation
         DaveSensesSettings settings;
         public DaveSenses Senses {get;private set;}
         GameObject bowl;
+        DaveDirector director;
+        PlayerController player;
+        bool bowlRewarded;
         float expires;
         public string Notice {get;private set;}
         float noticeUntil;
@@ -27,6 +30,8 @@ namespace WhereIsDave.Investigation
         public void Bind(DaveBrain dave,GameManager manager,PlayerController player)
         {
             cat=dave;
+            director=cat.GetComponent<DaveDirector>();
+            this.player=player;
             game=manager;
             settings=Resources.Load<DaveSensesSettings>("SO_DaveSenses");
             if(!settings)settings=ScriptableObject.CreateInstance<DaveSensesSettings>();
@@ -44,6 +49,7 @@ namespace WhereIsDave.Investigation
             bool right=cat.State==DaveState.Activity && cat.CurrentStop==stop;
             book.AddGuess(stop.Definition.displayName,elapsed,right);
             Say(right?"Dave is here. Approach slowly and place the bowl with F.":"Dave isn't at that stop.");
+            if(right && director) director.RecordSuccessfulGuess(stop);
             if(!right)
             {
                 if(game.WrongGuesses+1<game.MaxWrongGuesses)
@@ -71,7 +77,7 @@ namespace WhereIsDave.Investigation
             expires=Time.time+settings.bowlLifetime;
             if(cat.State==DaveState.Hide || cat.State==DaveState.Shortcut || Senses.Level==DaveAwareness.Spooked)Say("Dave is spooked. Give him space.");
             else if(Vector3.Distance(cat.transform.position,position)>settings.bowlRange)Say("Bowl placed. Dave is too far away.");
-            else if(cat.Utility.Needs.hunger<settings.bowlHunger)Say("Dave isn't hungry yet.");
+            else if(cat.Utility.Needs.hunger<(director && director.Adaptation != null ? director.Adaptation.BowlHunger(settings.bowlHunger) : settings.bowlHunger))Say("Dave isn't hungry yet.");
             else if(cat.StartGoToBowl(position))Say("Dave noticed the food. Wait for him to reach it.");
             else Say("Dave can't reach this bowl.");
             return true;
@@ -84,15 +90,26 @@ namespace WhereIsDave.Investigation
             Say("Dave is following. Walk him to Kaelen's door.");
             return true;
         }
+        public void RecordFreshTrack()
+        {
+            if (director && player && player.IsRunning) director.Adaptation?.RecordChase();
+        }
+
         void ClearBowl()
         {
             if(bowl)Destroy(bowl);
             bowl=null;
+            bowlRewarded=false;
         }
         void OnDestroy()=>ClearBowl();
         void LateUpdate()
         {
             if(!cat || game.State!=GameState.Playing)return;
+            if (bowl && cat.AtBowl && !bowlRewarded)
+            {
+                bowlRewarded=true;
+                if (director) director.Adaptation?.RecordBowl();
+            }
             if(bowl && Time.time>=expires)
             {
                 ClearBowl();

@@ -286,6 +286,13 @@ namespace WhereIsDave.Dev
                 report+=utility.Scores.Count==0 ? "Evaluating" : utility.UsedFallback ? "Low scores / random choice" : "Highest score";
                 foreach(var pair in utility.Scores)
                     report+=$"\n{(pair.Key==dave.TargetStop ? "> " : "   ")}{pair.Key.Definition.displayName}     {pair.Value:0.000}";
+                var learning = utility.Adaptation;
+                if (learning != null)
+                {
+                    var camp = learning.ActiveCamp(Time.time);
+                    report += $"\nLearning: {learning.SuccessfulChases} successful pursuits / {learning.SuccessfulBowls} successful bowls";
+                    report += $"\nExtra escapes: {learning.BonusEscapes}  /  Camp avoidance: {(camp ? camp.name : "None")}";
+                }
                 aiReadout.text=report;
             }
             info.text=page==2 || page==6 ? $"Dave   {Distance:0.0} m    /    {dave.State}    /    {dave.TargetStop?.name ?? "Idle"}" :

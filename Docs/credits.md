@@ -31,7 +31,7 @@ All 16 temporary game audio files were synthesized for Where's Dave by Codex usi
 | Asset | Creator | Source | License |
 | --- | --- | --- | --- |
 | Cat, animated | Quaternius | [Ultimate Animated Animal Pack Vol. 2](https://hydecogames.com/art/packs/quaternius-animated-animals-vol2/) | CC0 1.0 |
-| Casual_2, Suit, Casual, Formal characters | Quaternius | [Ultimate Modular Men](https://quaternius.com/packs/ultimatemodularcharacters.html) and [FreeModels distribution](https://github.com/agentkaerf/FreeModels) | CC0 1.0 |
+| Casual_2, Suit, Casual, Formal and Casual_Hoodie characters | Quaternius | [Ultimate Modular Men](https://quaternius.com/packs/ultimatemodularcharacters.html) and [FreeModels distribution](https://github.com/agentkaerf/FreeModels) | CC0 1.0 |
 | Seven house and shop exterior variants | Kenney | [City Kit Suburban](https://kenney-assets.itch.io/city-kit-suburban), [CC0 mirror](https://github.com/petroulacl/fps-buildings-env-kit) | CC0 1.0 |
 | glTFast 6.22.0 | Unity Technologies | Unity Package Manager | Apache 2.0 |
 
@@ -40,3 +40,5 @@ Source license files and the model distribution README are included alongside th
 ## Phase 15 effects
 
 The two particle textures (star sparkle and Z glyph) were generated procedurally by Codex for Where's Dave. URP particle and Lit shaders supply their rendering and greenhouse glow. No external particle assets were used.
+
+Phase 16 also uses the Casual_Hoodie model for the player, with the same CC0 character-pack attribution. Its idle, walk and run clips follow the original CharacterController speed settings.

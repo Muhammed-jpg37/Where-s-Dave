@@ -60,3 +60,8 @@ User asked for autonomous phase-by-phase progress, automated tests, screenshots,
 ## 18.12.2026 · Phase 15 (Codex)
 
 Implemented improved day color and midday peak, sky and ambient gradient driven by the existing clock, greenhouse warm point light and emission, procedural Z and star particles. Live Unity verification found that automatic culling prevented newly created off-screen particle systems from producing particles; switched the small effect systems to AlwaysSimulate. Greenhouse emission is driven by a scene-only runtime material instance. The normal full-day test and controlled screenshots are described in PHASE15_TEST.md.
+
+## 18.12.2026 · Phase 16 (Codex)
+
+Implemented the pre-approved optional Layer C for successful tactics, configured SO_DaveDirector, added focused learning tests and F1 AI readout, and moved the hint card beneath the HUD. Evaluated twelve seeded utility routes with park NavMesh path lengths and existing timings. The sample models route opportunity, not human first-attempt win rate. Details in PHASE16_TEST.md.
+A visual review also exposed the remaining prototype player capsule. Codex integrated the existing licensed model family and a speed-driven idle/walk/run controller. Real input bindings were exercised via a virtual Unity keyboard; both target speeds and normalized blends matched the original player settings.
