@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 18.12.2026 - Phase 17 Windows build delivered
+
+Old Phase17 build deleted at user request. Windows release built to D:\Builds\UnityBuilds, with 0 build errors and 6 warnings. Live title and park transition plus camera verified. Manual standalone keyboard and full playthrough remain pending. See PHASE17_TEST.md.
+
 ## 18.12.2026 - OTS camera follow-up verified
 
 Right shoulder camera with 54° vertical FOV, 3.2 m radius and 12° initial pitch. Live capture and all 84 regression tests passed. See CAMERA_OTS_TEST.md. Phase 17 build is awaiting explicit user approval.

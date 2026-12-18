@@ -1,6 +1,10 @@
 # WHERE'S DAVE? · Session Handoff (backoff.md)
 
-## 18.12.2026 - OTS camera follow-up, Phase 17 awaiting build approval
+## 18.12.2026 - Phase 17 Windows build delivered
+
+- User approved deleting the previous Phase17 build and building into D:\Builds\UnityBuilds. The prior build was removed; the Windows release build succeeded at D:\Builds\UnityBuilds\WhereIsDave.exe (0 errors, 6 warnings). Title, Play transition, OTS and advancing clock verified in standalone. Standalone keyboard controls remain pending manual verification. See PHASE17_TEST.md.
+
+## 18.12.2026 - OTS camera follow-up (archived)
 
 - User requested a closer third-person over-the-shoulder camera and explicitly requires approval before starting any new build. The Windows build in Builds/Phase17 completed before cancellation and predates the OTS camera changes. The next build requires explicit user authorization.
 - Camera settings and GDD v1.6 now describe a 3.2 m orbit, 54° vertical FOV, 0.65 m right shoulder offset and 12° starting pitch. Live Unity framing verified.
