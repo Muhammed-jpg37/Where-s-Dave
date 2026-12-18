@@ -1,6 +1,6 @@
 # Where's Dave? – Game Design Document (living version)
 
-**Version 1.5 (living) · last update 18.12.2026** · Team: Metin Giriniz
+**Version 1.6 (living) · last update 18.12.2026** · Team: Metin Giriniz
 Master copy of the midterm: [`MetinGiriniz_Midterm_GDD_v1.0.pdf`](MetinGiriniz_Midterm_GDD_v1.0.pdf) (3 November 2026, submitted 07.11.2026).
 This file is the **living GDD**: every time the team decides to leave or extend the midterm design, the change is written here in the same task, with a line in the change log below. Places that differ from v1.0 are marked **[v1.1]** or later version tags.
 
@@ -9,6 +9,7 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 ## Change log (vs. midterm GDD v1.0)
 | Date | Section | Change | Why / decided by |
 | :-- | :-- | :-- | :-- |
+| 18.12.2026 | 3 Controls | [v1.6] Right over-the-shoulder camera: 3.2 m radius, 54° vertical FOV, 0.65 m shoulder offset, 1.45 m target height and 12° initial pitch (-15° to 55°). | User requested OTS framing and revised FOV. |
 | 18.12.2026 | 5.1b, 8 | [v1.5] Implement Layer C on Park, and refine day lighting plus clue and sleep effects. Two fresh-track inspections while running increase escape budget by one, and two arrived bowls raise hunger threshold to 0.6. A correct guess after dwelling within 3 m of a stop for 10 seconds deprioritizes that stop for 60 seconds. New days reset adaptation. | Implement the user-approved optional high-priority layer without punishing failed tactics. |
 | 17.12.2026 | 5, 7 | [v1.4] Implement needs, cover, activity signals and dynamic tracks. | Make Dave traceable without exposing the whole route. |
 | 17.12.2026 | 4, 7 | [v1.3] Twelve static clues and a temporary notebook. Fixed inspection prompt. | Keep the prompt readable when the player covers an item. |
@@ -92,7 +93,7 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 | Move | W A S D | Walk speed 3.5 m/s, camera-relative |
 | Run | Shift (hold) | 6 m/s; **running is loud: Dave hears it from 10 m and gets spooked [v1.1]** (walking: 3 m) |
 | **Jump [v1.1]** | **Space** | **Apex 1.0 m; works 0.12 s after leaving an edge (coyote time) and if pressed 0.12 s before landing (buffer); no double jump** |
-| Look / camera | Mouse | Third-person Cinemachine camera, 4 m orbit, **start pitch 32°, range 5–70° [v1.1]** |
+| Look / camera | Mouse | Right over-the-shoulder Cinemachine camera, 3.2 m orbit, 54° vertical FOV, 0.65 m shoulder offset, **start pitch 12°, range -15–55° [v1.6]** |
 | Interact | E | Inspect a clue, talk to a neighbor |
 | Notebook | Tab | Time keeps running while it is open |
 | Place / call with food bowl | F | Only works when Dave is within 6 m |

@@ -65,3 +65,7 @@ Implemented improved day color and midday peak, sky and ambient gradient driven 
 
 Implemented the pre-approved optional Layer C for successful tactics, configured SO_DaveDirector, added focused learning tests and F1 AI readout, and moved the hint card beneath the HUD. Evaluated twelve seeded utility routes with park NavMesh path lengths and existing timings. The sample models route opportunity, not human first-attempt win rate. Details in PHASE16_TEST.md.
 A visual review also exposed the remaining prototype player capsule. Codex integrated the existing licensed model family and a speed-driven idle/walk/run controller. Real input bindings were exercised via a virtual Unity keyboard; both target speeds and normalized blends matched the original player settings.
+
+## 18.12.2026 - OTS camera follow-up (Codex)
+
+User requested an improved third-person over-the-shoulder camera and asked to stop before starting any further build. Implemented a camera-relative right shoulder offset, tighter FOV and composition using the existing orbit and collision components. The previous build completed before cancellation and predates the camera changes. All further build work awaits explicit user approval.

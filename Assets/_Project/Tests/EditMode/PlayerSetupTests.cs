@@ -21,7 +21,10 @@ namespace WhereIsDave.Tests
             Assert.AreEqual(3.5f, s.walkSpeed, 1e-4f);
             Assert.AreEqual(6f, s.runSpeed, 1e-4f);
             Assert.AreEqual(2f, s.interactionRange, 1e-4f);
-            Assert.AreEqual(4f, s.cameraDistance, 1e-4f);
+            Assert.AreEqual(3.2f, s.cameraDistance, 1e-4f);
+            Assert.AreEqual(54f, s.cameraFieldOfView, 1e-4f);
+            Assert.AreEqual(.65f, s.cameraShoulderOffset, 1e-4f);
+            Assert.Less(s.cameraScreenPosition.x, 0f);
             Assert.Less(s.minPitch, s.maxPitch);
         }
 

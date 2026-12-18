@@ -21,20 +21,22 @@ namespace WhereIsDave.Player
 
         CinemachineOrbitalFollow _orbital;
         CinemachineRotationComposer _composer;
+        CinemachineCamera _camera;
 
         void Awake()
         {
             _orbital = GetComponent<CinemachineOrbitalFollow>();
             _composer = GetComponent<CinemachineRotationComposer>();
+            _camera = GetComponent<CinemachineCamera>();
             if (settings == null) Debug.LogError("[PlayerCameraController] No PlayerSettings assigned; camera keeps Cinemachine defaults.", this);
             if (input == null) Debug.LogError("[PlayerCameraController] No PlayerInputReader assigned; camera cannot be turned.", this);
             ApplySettings();
             _orbital.VerticalAxis.Value = settings != null ? settings.startPitch : _orbital.VerticalAxis.Value;
 
             // Start behind the player: with WorldSpace binding the horizontal axis is a world yaw.
-            var vcam = GetComponent<CinemachineCamera>();
-            if (vcam != null && vcam.Follow != null)
-                _orbital.HorizontalAxis.Value = _orbital.HorizontalAxis.ClampValue(Mathf.DeltaAngle(0f, vcam.Follow.eulerAngles.y));
+            if (_camera != null && _camera.Follow != null)
+                _orbital.HorizontalAxis.Value = _orbital.HorizontalAxis.ClampValue(Mathf.DeltaAngle(0f, _camera.Follow.eulerAngles.y));
+            UpdateShoulderOffset();
         }
 
         void OnEnable()
@@ -54,16 +56,28 @@ namespace WhereIsDave.Player
         {
             if (settings == null || _orbital == null) return;
             _orbital.OrbitStyle = CinemachineOrbitalFollow.OrbitStyles.Sphere;
+            _orbital.TrackerSettings.BindingMode = Unity.Cinemachine.TargetTracking.BindingMode.WorldSpace;
             _orbital.Radius = settings.cameraDistance;
-            _orbital.TargetOffset = new Vector3(0f, settings.cameraTargetHeight, 0f);
+            UpdateShoulderOffset();
             _orbital.VerticalAxis.Range = new Vector2(settings.minPitch, settings.maxPitch);
-            if (_composer != null) _composer.TargetOffset = new Vector3(0f, settings.cameraTargetHeight, 0f);
+            if (_camera != null) _camera.Lens.FieldOfView = settings.cameraFieldOfView;
+            if (_composer != null)
+            {
+                _composer.TargetOffset = new Vector3(0f, settings.cameraTargetHeight, 0f);
+                var composition = _composer.Composition;
+                composition.ScreenPosition = settings.cameraScreenPosition;
+                _composer.Composition = composition;
+            }
         }
 
         void Update()
         {
             if (settings == null || input == null) return;
-            if (lockCursor && Cursor.lockState != CursorLockMode.Locked) return; // not looking while the cursor is free
+            if (lockCursor && Cursor.lockState != CursorLockMode.Locked)
+            {
+                UpdateShoulderOffset();
+                return;
+            }
 
             Vector2 look = input.Look;
             Vector2 deltaDeg = input.LookIsPointerDelta
@@ -74,6 +88,20 @@ namespace WhereIsDave.Player
 
             _orbital.HorizontalAxis.Value = _orbital.HorizontalAxis.ClampValue(_orbital.HorizontalAxis.Value + deltaDeg.x);
             _orbital.VerticalAxis.Value = Mathf.Clamp(_orbital.VerticalAxis.Value + deltaDeg.y, settings.minPitch, settings.maxPitch);
+            UpdateShoulderOffset();
+        }
+
+        void UpdateShoulderOffset()
+        {
+            if (settings == null || _orbital == null) return;
+            Vector3 offset = Vector3.up * settings.cameraTargetHeight;
+            if (_camera != null && _camera.Follow != null)
+            {
+                // The shoulder stays camera-right as the character turns underneath the orbit.
+                Vector3 right = Quaternion.Euler(0f, _orbital.HorizontalAxis.Value, 0f) * Vector3.right;
+                offset += right * settings.cameraShoulderOffset;
+            }
+            _orbital.TargetOffset = offset;
         }
 
         void ToggleCursor()

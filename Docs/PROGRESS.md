@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 18.12.2026 - OTS camera follow-up verified
+
+Right shoulder camera with 54° vertical FOV, 3.2 m radius and 12° initial pitch. Live capture and all 84 regression tests passed. See CAMERA_OTS_TEST.md. Phase 17 build is awaiting explicit user approval.
+
 ## 18.12.2026 - Phase 16 verified
 
 Added optional learning Dave using only successful pursuits, bowls and camp guesses; new run reset, capped extra escapes and fallback-safe temporary avoidance. Fixed Kaelen hint layout and replaced the player capsule with an animated licensed character. Twelve seeded NavMesh route samples averaged eight visits and 229.7 seconds at stops. All 84 tests passed; human win-rate target remains unmeasured. See PHASE16_TEST.md. Next is Phase 17 Windows build.

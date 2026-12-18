@@ -22,11 +22,14 @@ MonoBehaviour:
   gravity: -20
   groundedStickSpeed: -2
   interactionRange: 2
-  cameraDistance: 4
-  cameraTargetHeight: 1.4
+  cameraDistance: 3.2
+  cameraTargetHeight: 1.45
+  cameraShoulderOffset: 0.65
+  cameraFieldOfView: 54
+  cameraScreenPosition: {x: -0.2, y: 0.08}
   mouseSensitivity: 0.12
   gamepadLookSpeed: 150
-  minPitch: 5
-  maxPitch: 70
-  startPitch: 32
+  minPitch: -15
+  maxPitch: 55
+  startPitch: 12
   invertY: 0

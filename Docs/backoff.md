@@ -1,6 +1,11 @@
 # WHERE'S DAVE? · Session Handoff (backoff.md)
 
-## 18.12.2026 - Phase 16 complete, Phase 17 next
+## 18.12.2026 - OTS camera follow-up, Phase 17 awaiting build approval
+
+- User requested a closer third-person over-the-shoulder camera and explicitly requires approval before starting any new build. The Windows build in Builds/Phase17 completed before cancellation and predates the OTS camera changes. The next build requires explicit user authorization.
+- Camera settings and GDD v1.6 now describe a 3.2 m orbit, 54° vertical FOV, 0.65 m right shoulder offset and 12° starting pitch. Live Unity framing verified.
+
+## 18.12.2026 - Phase 16 complete (archived)
 
 - All 84 final automated tests passed and live console had zero errors. Evasion C is implemented and documented in GDD v1.5. The player visual now uses a Quaternius animated character. Kaelen hint no longer overlaps HUD or open panels. Twelve seeded route samples complete; human win-rate target remains pending.
 - Build Windows release from MainMenu and ParkNeighborhoodPrototype, test real input and fullscreen transition, then package executable, living GDD, prompt log, credits and optional local LLM setup. Do not commit generated build binaries or unrelated ProjectSettings changes.

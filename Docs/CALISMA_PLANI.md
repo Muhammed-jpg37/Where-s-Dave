@@ -70,7 +70,7 @@ AI yardımıyla yazılan her script'in en üstünde bir yorum satırı olur.
 | SO | İçerik |
 |---|---|
 | `SO_GameSettings` | Gün süresi 480, uyarı 60 sn, ipucu uyarısı 240 sn, yanlış tahmin hakkı 3. **Yapıldı (Faz 4):** sınıf `WhereIsDave.Core.GameSettings`; + güneş yüksekliği 50→6°, yön doğu→batı, renk tonu %60, güneş 1.1→0.75, gökyüzü ışığı 1.0→0.55. |
-| `SO_PlayerSettings` | Yürüme 3.5, koşu 6 m/s, etkileşim 2 m, kamera mesafesi 4 m (+ ivme 25 m/s², dönüş 720 °/s, yerçekimi -20, kamera hedef yüksekliği 1.4 m, fare 0.12 °/px, gamepad 150 °/s, pitch 5..70, start 32° — user feedback 08.12.2026). Sınıf: `WhereIsDave.Player.PlayerSettings` (editör kodunda `UnityEditor.PlayerSettings` ile çakışır → `using` alias). |
+| `SO_PlayerSettings` | Yürüme 3.5, koşu 6 m/s, etkileşim 2 m, OTS kamera mesafesi 3.2 m, FOV 54°, sağ omuz 0.65 m (+ ivme 25 m/s², dönüş 720 °/s, yerçekimi -20, kamera hedef yüksekliği 1.45 m, fare 0.12 °/px, gamepad 150 °/s, pitch -15..55, start 12° — user feedback 18.12.2026). Sınıf: `WhereIsDave.Player.PlayerSettings` (editör kodunda `UnityEditor.PlayerSettings` ile çakışır → `using` alias). |
 | `SO_DaveSettings` | **Yapıldı (Faz 3):** karar 2 sn, aktivite 20–40 sn, yürüme 2 m/s, kaçış 5 m/s, varış 0.75 m, saklanma 4 m / 15 sn, mama 6 m / açlık > 0.5, takılma 60 sn, seed (0 = her koşu yeni rota). Sınıf `WhereIsDave.AI.DaveSettings`. **Faz 7’de uygulandı (09.12 karar):** NavMesh alan maliyetleri Street 6 / Sidewalk 3 / Cover 1 / CatPath 0.8. |
 | `SO_DaveSettings` (Faz 7 ihtiyaçları) | 4 ihtiyaç; başlangıç 0.2–0.6, artış 0.002–0.004/sn, aktivitede düşüş 0.02/sn, mesafe katsayısı 0.02, gürültü 0–0.1, düşük skor eşiği 0.2, karar 2 sn, aktivite 20–40 sn, saklanma 4 m / 15 sn, takılma 60 sn, aç eşiği 0.5 |
 | `SO_Stop` ×5 | Ad, konum referansı, ihtiyaç ağırlıkları, aktivite türü, bilen komşu. **Yapıldı (Faz 2):** sınıf `WhereIsDave.AI.StopDefinition`, asset'ler `ScriptableObjects/Stops/SO_Stop_1..5`, konum sahnedeki `StopMarker`'da; koordinatlar `Docs/level-design.md`. |
@@ -91,7 +91,7 @@ Hafta 10'dan itibaren `main` her hafta oynanabilir kalır.
 ### Hafta 9 — İskelet (Muhammed: kod, Özgür: greybox)
 - [ ] Klasör yapısı, `Neighborhood` ve `MainMenu` sahneleri, `.gitignore`, ilk push, `feature/isim-konu` dal kuralı
 - [ ] Input System aksiyon haritası: Move, Run, Look, Interact(E), Notebook(Tab), Bowl(F), Pause(Esc)
-- [ ] `PlayerController` (CharacterController, 3.5 / 6 m/s) + Cinemachine 3. şahıs kamera (4 m)
+- [ ] `PlayerController` (CharacterController, 3.5 / 6 m/s) + Cinemachine sağ omuz kamerası (3.2 m)
 - [ ] Greybox mahalle 80×80 m: sokak, bakkal, Kaelen, Wren, Isolde (balkon), Aleric (sera), park; 5 durak + S noktası GDD krokisine göre
 - [ ] NavMeshSurface bake, kapsül "Dave" duraklar arasında yürüyor
 - [ ] Prompt log ve asset lisans tablosu dosyaları (`Docs/`)

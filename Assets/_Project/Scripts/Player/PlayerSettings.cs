@@ -38,18 +38,24 @@ namespace WhereIsDave.Player
 
         [Header("Camera")]
         [Tooltip("Orbit radius of the third-person camera (m).")]
-        [Min(0.5f)] public float cameraDistance = 4f;
+        [Min(0.5f)] public float cameraDistance = 3.2f;
         [Tooltip("Height of the camera's look/orbit point above the player's feet (m).")]
-        public float cameraTargetHeight = 1.4f;
+        public float cameraTargetHeight = 1.45f;
+        [Tooltip("Right shoulder displacement in camera-relative metres.")]
+        public float cameraShoulderOffset = .65f;
+        [Tooltip("Vertical field of view in degrees.")]
+        [Range(30f, 90f)] public float cameraFieldOfView = 54f;
+        [Tooltip("Player framing relative to the screen centre (-0.5 to 0.5).")]
+        public Vector2 cameraScreenPosition = new(-.20f, .08f);
         [Tooltip("Mouse look: degrees per pixel of mouse movement.")]
         [Min(0f)] public float mouseSensitivity = 0.12f;
         [Tooltip("Gamepad look: degrees per second at full stick.")]
         [Min(0f)] public float gamepadLookSpeed = 150f;
         [Tooltip("Lowest / highest camera pitch in degrees.")]
-        public float minPitch = 5f;
-        public float maxPitch = 70f;
+        public float minPitch = -15f;
+        public float maxPitch = 55f;
         [Tooltip("Starting camera pitch in degrees.")]
-        public float startPitch = 32f;
+        public float startPitch = 12f;
         public bool invertY = false;
     }
 }
