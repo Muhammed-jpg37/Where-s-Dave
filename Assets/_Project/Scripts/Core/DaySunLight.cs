@@ -12,6 +12,7 @@ namespace WhereIsDave.Core
         [SerializeField] GameSettings settings;
         [SerializeField] DayClock clock;
         [SerializeField] Light sun;
+        float lastAmbientProgress = -1f;
 
         public struct SunState { public Quaternion rotation; public Color color; public float intensity; public float ambientIntensity; }
 
@@ -24,12 +25,14 @@ namespace WhereIsDave.Core
         public static SunState Evaluate(GameSettings s, float t)
         {
             t = Mathf.Clamp01(t);
-            Color gdd = Color.Lerp(s.morningColor, s.eveningColor, t);
+            float first = Mathf.Clamp01(t * 2f);
+            float second = Mathf.Clamp01(t * 2f - 1f);
+            Color gdd = Color.Lerp(Color.Lerp(s.morningColor, Color.white, first), s.eveningColor, second);
             return new SunState
             {
-                rotation = Quaternion.Euler(Mathf.Lerp(s.sunElevationStart, s.sunElevationEnd, t), Mathf.Lerp(s.sunYawStart, s.sunYawEnd, t), 0f),
+                rotation = Quaternion.Euler(Mathf.Lerp(Mathf.Lerp(s.sunElevationStart, s.sunElevationMidday, first), s.sunElevationEnd, second), Mathf.Lerp(s.sunYawStart, s.sunYawEnd, t), 0f),
                 color = Color.Lerp(Color.white, gdd, s.sunColorTint),
-                intensity = Mathf.Lerp(s.sunIntensityStart, s.sunIntensityEnd, t),
+                intensity = Mathf.Lerp(Mathf.Lerp(s.sunIntensityStart, s.sunIntensityMidday, first), s.sunIntensityEnd, second),
                 ambientIntensity = Mathf.Lerp(s.ambientIntensityStart, s.ambientIntensityEnd, t),
             };
         }
@@ -38,6 +41,11 @@ namespace WhereIsDave.Core
         {
             if (settings == null || clock == null || sun == null)
                 Debug.LogError("[DaySunLight] Settings, DayClock or Light missing; the sun will not move.", this);
+            else
+            {
+                RenderSettings.sun = sun;
+                RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
+            }
         }
 
         void LateUpdate()
@@ -47,7 +55,15 @@ namespace WhereIsDave.Core
             sun.transform.rotation = state.rotation;
             sun.color = state.color;
             sun.intensity = state.intensity;
-            RenderSettings.ambientIntensity = state.ambientIntensity;
+            float t = clock.Normalized;
+            if (lastAmbientProgress < 0f || Mathf.Abs(t - lastAmbientProgress) >= settings.ambientProgressStep || (lastAmbientProgress < 1f && t >= 1f))
+            {
+                lastAmbientProgress = t;
+                RenderSettings.ambientIntensity = state.ambientIntensity;
+                RenderSettings.ambientSkyColor = Color.Lerp(settings.ambientSkyMorning, settings.ambientSkyEvening, t);
+                RenderSettings.ambientEquatorColor = Color.Lerp(settings.ambientEquatorMorning, settings.ambientEquatorEvening, t);
+                RenderSettings.ambientGroundColor = Color.Lerp(settings.ambientGroundMorning, settings.ambientGroundEvening, t);
+            }
         }
     }
 }

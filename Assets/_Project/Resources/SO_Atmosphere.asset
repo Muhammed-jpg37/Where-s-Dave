@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2917491236e2f924abbdb5db1f25beba, type: 3}
+  m_Name: SO_Atmosphere
+  m_EditorClassIdentifier: WhereIsDave.Runtime::WhereIsDave.Core.AtmosphereSettings
+  clue:
+    material: {fileID: 2100000, guid: 19ccdba5938035b4b8a7a76b1a3541de, type: 2}
+    color: {r: 1, g: 0.82, b: 0.37, a: 1}
+    offset: {x: 0, y: 0.18, z: 0}
+    rate: 3
+    lifetime: 0.9
+    speed: 0.18
+    size: 0.12
+    maxParticles: 12
+  sleep:
+    material: {fileID: 2100000, guid: 017d1f1151e61844a84d63c3aefc511e, type: 2}
+    color: {r: 0.9, g: 0.96, b: 1, a: 1}
+    offset: {x: 0, y: 0.46, z: 0.12}
+    rate: 1.4
+    lifetime: 1.8
+    speed: 0.32
+    size: 0.16
+    maxParticles: 12
+  greenhouseColor: {r: 1, g: 0.67, b: 0.34, a: 1}
+  greenhouseMorningIntensity: 0.15
+  greenhouseEveningIntensity: 3.5
+  greenhouseRange: 8
+  greenhouseEveningEmission: 0.25
+  greenhouseGlowStart: 0.6

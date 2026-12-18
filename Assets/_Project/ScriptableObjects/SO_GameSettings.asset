@@ -17,6 +17,7 @@ MonoBehaviour:
   finalWarningSecondsLeft: 60
   maxWrongGuesses: 3
   sunElevationStart: 50
+  sunElevationMidday: 65
   sunElevationEnd: 6
   sunYawStart: 290
   sunYawEnd: 470
@@ -24,6 +25,14 @@ MonoBehaviour:
   eveningColor: {r: 0.965, g: 0.647, b: 0.42, a: 1}
   sunColorTint: 0.6
   sunIntensityStart: 1.1
+  sunIntensityMidday: 1.25
   sunIntensityEnd: 0.75
   ambientIntensityStart: 1
   ambientIntensityEnd: 0.55
+  ambientSkyMorning: {r: 0.52, g: 0.65, b: 0.8, a: 1}
+  ambientSkyEvening: {r: 0.42, g: 0.31, b: 0.26, a: 1}
+  ambientEquatorMorning: {r: 0.38, g: 0.44, b: 0.45, a: 1}
+  ambientEquatorEvening: {r: 0.32, g: 0.22, b: 0.19, a: 1}
+  ambientGroundMorning: {r: 0.22, g: 0.25, b: 0.2, a: 1}
+  ambientGroundEvening: {r: 0.18, g: 0.12, b: 0.1, a: 1}
+  ambientProgressStep: 0.005

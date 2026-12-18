@@ -56,3 +56,7 @@ Codex generated the placeholder score and sound effects, routed events to their 
 ## 18.12.2026 · Phase 14 (Codex)
 
 User asked for autonomous phase-by-phase progress, automated tests, screenshots, direct main commits and pushes without waiting for approval. Selected CC0 Quaternius cat and character models, and Kenney suburban exteriors after the first Quaternius building download returned a quota error. Imported assets through Unity MCP, connected Idle and Walk to actual NavMesh velocity, and added the four witness prefabs. Kept the house physics colliders and NavMesh in place. Live screenshots exposed raised stop decals and an oversized collar; adjusted visual transforms only. Automated regression and live DevGym/park checks are recorded in PHASE14_TEST.md.
+
+## 18.12.2026 · Phase 15 (Codex)
+
+Implemented improved day color and midday peak, sky and ambient gradient driven by the existing clock, greenhouse warm point light and emission, procedural Z and star particles. Live Unity verification found that automatic culling prevented newly created off-screen particle systems from producing particles; switched the small effect systems to AlwaysSimulate. Greenhouse emission is driven by a scene-only runtime material instance. The normal full-day test and controlled screenshots are described in PHASE15_TEST.md.

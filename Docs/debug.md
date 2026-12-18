@@ -55,3 +55,9 @@ The prototype stop decals were solid cylinder colliders. Bram's line of sight hi
 ## 18.12.2026 · Stop decal occluded Dave (Phase 14)
 
 At the grocery stop the collision-disabled marker still rendered 0.27 m above the NavMesh, obscuring the real-size cat in a close-up. The marker position itself remained at y=0 and all route and interaction coordinates were valid. The park decal was flattened and lowered to y=0.02 with its text at y=0.045; screenshots showed the cat above the surface. This is a visual-only change. The original cat collar was also reduced to a diameter of 0.115 m to fit its neck.
+
+## 18.12.2026 · Newly created particles stalled outside the camera
+
+All twelve clue particle systems reported playing but zero particles and frozen simulation time because their default Automatic culling treated the initially empty renderer as invisible. AlwaysSimulate was selected for these small capped systems. At three seconds all twelve produced three particles each. The star and Z images are original procedural textures.
+
+Greenhouse emission initially used a property block whose color read back as zero. The park now shares one runtime material instance across its seven visual panes, and the instance is destroyed on scene unload. At 93.9% of the day the final emission read (0.234, 0.157, 0.080) and the light intensity was 3.289.

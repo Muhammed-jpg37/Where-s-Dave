@@ -1,6 +1,12 @@
 # WHERE'S DAVE? · Session Handoff (backoff.md)
 
-## 18.12.2026 - Phase 14 complete, Phase 15 next
+## 18.12.2026 - Phase 15 complete, Phase 16 next
+
+- Phase 15 verified all 76 tests, day lighting, greenhouse glow, twelve clue sparkle systems and Dave sleep Z particles. See PHASE15_TEST.md. Play Mode stopped. Existing local ProjectSettings changes are outside these commits.
+- Next: Phase 16 balance and bug fixes, including approved optional evasion layer C if feasible; narrow development HUD hint overlap remains. Then Phase 17 Windows build and submission package.
+- Per user instruction, commit and push completed phases to main without waiting, with screenshots and reports.
+
+## 18.12.2026 - Phase 14 complete, Phase 15 next (archived)
 
 - Active scene ParkNeighborhoodPrototype. The 2 animated Dave clips, 4 witness models, and 7 building exteriors passed all 76 tests. See PHASE14_TEST.md. Two external CC0 asset creators and glTFast were recorded in credits.md. Keep the original colliders and marker locations; the low-poly models are visual only.
 - User authorized direct commits and pushes after each verified phase, then continue without waiting for approval while they are at school. Capture and report each phase.

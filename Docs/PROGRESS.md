@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 18.12.2026 - Phase 15 verified
+
+The existing clock now drives a neutral midday peak and warm sunset with matching ambient gradient. Added greenhouse glow, capped clue sparkles and Dave's Z particles in sleep states. All 76 automated tests passed. Live captures and measurements are in PHASE15_TEST.md. Next is Phase 16 balance and fixes.
+
 ## 18.12.2026 - Phase 14 verified
 
 Dave and all four witnesses now use licensed low-poly animated models. Seven park buildings have new visual exteriors while retaining existing gameplay colliders and navigation. Fixed raised stop decals and fitted Dave's collar. Final 41 EditMode and 35 PlayMode tests passed; live DevGym Walk at 2 m/s and Park Idle were verified. See PHASE14_TEST.md. Next is Phase 15 lighting and effects.

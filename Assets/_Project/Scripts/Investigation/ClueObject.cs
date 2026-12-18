@@ -1,5 +1,6 @@
 // AI-assisted: Codex. See Docs/prompt_log.md.
 using UnityEngine;
+using WhereIsDave.Core;
 
 namespace WhereIsDave.Investigation
 {
@@ -37,6 +38,8 @@ namespace WhereIsDave.Investigation
             var col=gameObject.AddComponent<SphereCollider>();
             col.isTrigger=true;
             col.radius=.14f;
+            var atmosphere = Resources.Load<AtmosphereSettings>("SO_Atmosphere");
+            if (atmosphere) AtmosphereParticles.Create(transform, "Clue sparkle", atmosphere.clue, true);
         }
         public bool Inspect(Interactor player)
         {

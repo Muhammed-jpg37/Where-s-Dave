@@ -67,7 +67,7 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | 12 | Menus, pause, settings, game over / win screens | 2 | VERIFIED | 17.12.2026 | 75 automated tests passed. Standalone fullscreen check pending. |
 | 13 | Content gate, placeholder audio and first playtest | 2 | VERIFIED | 17.12.2026 | 76 automated tests and an accelerated 480-second park day. Human sound review pending. |
 | 14 | Art integration (licensed low-poly packs, Dave/NPC models, animations) | 3 | VERIFIED | 18.12.2026 | 76 tests passed; 2 Dave clips, 4 witnesses, 7 building exteriors. |
-| 15 | Light & effects (day cycle colors, z-particles, clue sparkle) | 3 | ⬜ NOT STARTED | | |
+| 15 | Light & effects (day cycle colors, z-particles, clue sparkle) | 3 | VERIFIED | 18.12.2026 | 76 tests; morning/noon/sunset and all effects verified. |
 | 16 | Balance from playtests (SO values only) + bug fixing (+ evasion C if time) | 3 | ⬜ NOT STARTED | | Target first-try win rate ≈ 60–70 %. **Evasion C (optional, high priority, decided 09.12):** learning Dave from the player's successful tactics only (report 3.6). |
 | 17 | 🏁 Final build (Windows), submission package | 3 | ⬜ NOT STARTED | | |
 

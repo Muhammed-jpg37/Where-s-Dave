@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 483478479204981416}
   - component: {fileID: 7731646333910566126}
   - component: {fileID: 4613040209243032097}
+  - component: {fileID: 8828001400006236079}
   m_Layer: 0
   m_Name: PF_Dave
   m_TagString: Untagged
@@ -189,6 +190,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: WhereIsDave.Runtime::WhereIsDave.AI.DaveVisualAnimation
   animator: {fileID: 3019229806635885388}
+--- !u!114 &8828001400006236079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9039248032205499431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 562947d66436fa448b8066af3dc8fb2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhereIsDave.Runtime::WhereIsDave.AI.DaveSleepEffect
 --- !u!1001 &8686564255707504349
 PrefabInstance:
   m_ObjectHideFlags: 0

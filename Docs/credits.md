@@ -36,3 +36,7 @@ All 16 temporary game audio files were synthesized for Where's Dave by Codex usi
 | glTFast 6.22.0 | Unity Technologies | Unity Package Manager | Apache 2.0 |
 
 Source license files and the model distribution README are included alongside the imported assets. Dave's grey fur was remapped to the existing orange material and his original red collar was resized for the model. The house assets use Kenney's color atlas.
+
+## Phase 15 effects
+
+The two particle textures (star sparkle and Z glyph) were generated procedurally by Codex for Where's Dave. URP particle and Lit shaders supply their rendering and greenhouse glow. No external particle assets were used.
