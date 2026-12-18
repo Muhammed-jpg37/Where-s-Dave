@@ -52,3 +52,7 @@ Codex implemented the title, pause, settings and outcome menus, preference stora
 ## 17 December 2026 · Phase 13
 
 Codex generated the placeholder score and sound effects, routed events to their scene audio sources and wrote an accelerated full-day playtest. The meow and ambient sounds are synthesized placeholders. Human volume and sound-quality review pending.
+
+## 18.12.2026 · Phase 14 (Codex)
+
+User asked for autonomous phase-by-phase progress, automated tests, screenshots, direct main commits and pushes without waiting for approval. Selected CC0 Quaternius cat and character models, and Kenney suburban exteriors after the first Quaternius building download returned a quota error. Imported assets through Unity MCP, connected Idle and Walk to actual NavMesh velocity, and added the four witness prefabs. Kept the house physics colliders and NavMesh in place. Live screenshots exposed raised stop decals and an oversized collar; adjusted visual transforms only. Automated regression and live DevGym/park checks are recorded in PHASE14_TEST.md.

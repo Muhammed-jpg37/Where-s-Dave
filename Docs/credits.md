@@ -11,7 +11,7 @@ Every external asset, sound, music track, font and code package used in the game
 | uGUI 2.6 (incl. TextMeshPro) | Unity package | Unity Package Manager | Unity Companion License | HUD, notebook, menus | 08.12.2026 (template) |
 | MCP for Unity 10.3.0 | Editor tool (not in builds) | https://github.com/CoplayDev/unity-mcp | MIT | AI-assisted editor automation | 08.12.2026 |
 
-Art, audio and fonts: none yet (Phase 13 placeholders, Phase 14 licensed low-poly packs).
+External art sources are recorded below. Phase 13 audio remains original temporary synthesized audio.
 CC0 packs keep their license file in `Docs/third_party/`.
 
 ## Witness dialogue · 17 December 2026
@@ -25,3 +25,14 @@ ParkArtwork.png is the park layout illustration generated in ChatGPT ImageGen fr
 ## Phase 13 audio
 
 All 16 temporary game audio files were synthesized for Where's Dave by Codex using Tools/Generate-PlaceholderAudio.py. They use original programmed plucks, tones and seeded noise. No samples, recorded voices, external sound libraries or existing songs were used.
+
+## Phase 14 art · 18 December 2026
+
+| Asset | Creator | Source | License |
+| --- | --- | --- | --- |
+| Cat, animated | Quaternius | [Ultimate Animated Animal Pack Vol. 2](https://hydecogames.com/art/packs/quaternius-animated-animals-vol2/) | CC0 1.0 |
+| Casual_2, Suit, Casual, Formal characters | Quaternius | [Ultimate Modular Men](https://quaternius.com/packs/ultimatemodularcharacters.html) and [FreeModels distribution](https://github.com/agentkaerf/FreeModels) | CC0 1.0 |
+| Seven house and shop exterior variants | Kenney | [City Kit Suburban](https://kenney-assets.itch.io/city-kit-suburban), [CC0 mirror](https://github.com/petroulacl/fps-buildings-env-kit) | CC0 1.0 |
+| glTFast 6.22.0 | Unity Technologies | Unity Package Manager | Apache 2.0 |
+
+Source license files and the model distribution README are included alongside the imported assets. Dave's grey fur was remapped to the existing orange material and his original red collar was resized for the model. The house assets use Kenney's color atlas.

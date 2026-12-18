@@ -4,6 +4,10 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 18.12.2026 - Phase 14 verified
+
+Dave and all four witnesses now use licensed low-poly animated models. Seven park buildings have new visual exteriors while retaining existing gameplay colliders and navigation. Fixed raised stop decals and fitted Dave's collar. Final 41 EditMode and 35 PlayMode tests passed; live DevGym Walk at 2 m/s and Park Idle were verified. See PHASE14_TEST.md. Next is Phase 15 lighting and effects.
+
 ## 17.12.2026 - Phase 13 verified
 
 Added 16 original temporary WAVs, spatial Dave cues, park ambience and three music loops. A full accelerated park day ran from the main menu through sunset and into day two. 41 EditMode and 35 PlayMode tests passed. Review volumes and player pacing at normal speed. Next is Phase 14 art integration.

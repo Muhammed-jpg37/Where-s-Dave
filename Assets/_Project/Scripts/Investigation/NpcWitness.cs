@@ -114,6 +114,12 @@ namespace WhereIsDave.Investigation
                 trigger.radius=.32f;
                 trigger.isTrigger=true;
                 if(who==Neighbor.Wren) root.transform.localScale=Vector3.one*.78f;
+                var model = Resources.Load<GameObject>("DaveWitnesses/" + who);
+                if (model)
+                {
+                    Instantiate(model, root.transform, false);
+                    return;
+                }
                 void Part(string label,Vector3 point,Vector3 size,string hex,PrimitiveType shape=PrimitiveType.Cube)
                 {
                     var part=GameObject.CreatePrimitive(shape);

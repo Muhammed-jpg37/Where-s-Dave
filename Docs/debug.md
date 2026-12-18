@@ -51,3 +51,7 @@ A trail near Bram could consume E. Prefer fixed clues, then witnesses, then trai
 ## 17 December 2026 · Park witness occlusion
 
 The prototype stop decals were solid cylinder colliders. Bram's line of sight hit the grocery decal instead of Dave. The scene builder now disables decal colliders before baking. The park PlayMode check verifies Bram sees the grocery startup sighting.
+
+## 18.12.2026 · Stop decal occluded Dave (Phase 14)
+
+At the grocery stop the collision-disabled marker still rendered 0.27 m above the NavMesh, obscuring the real-size cat in a close-up. The marker position itself remained at y=0 and all route and interaction coordinates were valid. The park decal was flattened and lowered to y=0.02 with its text at y=0.045; screenshots showed the cat above the surface. This is a visual-only change. The original cat collar was also reduced to a diameter of 0.115 m to fit its neck.

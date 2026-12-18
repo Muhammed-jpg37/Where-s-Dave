@@ -1,6 +1,36 @@
 # WHERE'S DAVE? · Session Handoff (backoff.md)
 
-## 17.12.2026 - Phase 7 complete
+## 18.12.2026 - Phase 14 complete, Phase 15 next
+
+- Active scene ParkNeighborhoodPrototype. The 2 animated Dave clips, 4 witness models, and 7 building exteriors passed all 76 tests. See PHASE14_TEST.md. Two external CC0 asset creators and glTFast were recorded in credits.md. Keep the original colliders and marker locations; the low-poly models are visual only.
+- User authorized direct commits and pushes after each verified phase, then continue without waiting for approval while they are at school. Capture and report each phase.
+- Next: Phase 15 day-cycle lighting, greenhouse glow, sleep Z particles and clue sparkle. Preserve the existing 480-second clock. Then Phase 16 balance and Phase 17 Windows build.
+
+## 17.12.2026 - Phase 13 complete, Phase 14 next (archived)
+
+### Where to resume
+
+- Gameplay, menus and temporary audio are on GitHub main at `84acfeb`. Check git status and the active scene before editing. EditorSettings.asset and ProjectSettings.asset already showed local changes at handoff. Keep unrelated settings out of the next commit.
+- Start at `Assets/_Project/Scenes/MainMenu.unity`, then Play opens `Assets/_Project/Scenes/ParkNeighborhoodPrototype.unity`. The park scene is the current playable layout. Neighborhood remains available for regression tests and DevGym for isolated checks.
+- The approved park layout has six houses, the market, the greenhouse and a large central park. It has five stops, twelve clues, four witnesses and Kaelen's west-side door. Preserve the gameplay markers, NavMesh routes, cat passages and clue collision when swapping art. If a rebake is needed, use Tools / Where's Dave / Build Park Prototype Gameplay.
+- Gameplay audio lives in `Assets/_Project/Resources/Audio` and is wired through `Assets/_Project/Scripts/Core/ParkAudio.cs`. The repeatable generator is `Tools/Generate-PlaceholderAudio.py`. The witness model is optional. `Tools/Start-DaveModel.ps1` starts the local service if installed, and offline dialogue still works without it.
+
+### Verification and open checks
+
+- Phase 13 passed 41 EditMode and 35 PlayMode tests. The accelerated park day started from MainMenu, walked to the photo, collected it, used the notebook and bowl, reached sunset after the full 480 in-game seconds, and restarted with the photo retained. Morning, evening and final-minute music were observed. A second live run supplied the sunset capture. The existing delivery test also passed.
+- The user tried 32 checks before Phase 13 and reported no problems in the ones tried. The exact rows were not identified. Do not mark the remaining player checks as passed.
+- Normal-speed sound balance, realism and pacing still need a human listen and playthrough. Phase 13 sources are synthesized placeholders. Kaelen's hint can overlap the debug HUD in a narrow Game view. The standalone fullscreen transition from Phase 12 also remains to be checked.
+- Play Mode was stopped after verification. If Unity asks to reload a scene changed on disk, inspect whether there are unsaved editor edits before accepting. For a Unity Rendering Debugger overlay, focus Game and toggle it with left Ctrl + Backspace.
+
+### Phase 14 starting point
+
+Start with a shortlist of licensed low-poly assets for Dave, the neighbors and the park buildings. Favor a single coherent art family and record the source, license and attribution in `Docs/credits.md`. The user deferred model research until the art phase. Integrate Dave first and check scale, locomotion, visibility and interactions in the park and DevGym before replacing the rest. Leave Phase 15 lighting and particles, Phase 16 balance and fixes, and Phase 17 Windows submission build to their own phases.
+
+Use Unity MCP for editor work. Ask before using desktop controls if MCP is unavailable. The user's workflow is direct main commits and pushes at completed phase boundaries, with screenshots and a test report.
+
+[Phase 13 test report](PHASE13_TEST.md) · [Progress](PROGRESS.md) · [Production pipeline](production_pipeline.md) · [Credits](credits.md)
+
+## Archived Phase 7 checkpoint
 
 On main. Phase 6 verified and Phase 7 implemented. Test Runner passed 37 EditMode and 25 PlayMode cases after separating the flat speed test from level geometry, synchronizing physics and testing trails on a trip longer than the first one-metre walk. The 12-clue collision route still passes via the new gaps. Three fixed seeds produced three repeatable decision sequences.
 
