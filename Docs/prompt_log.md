@@ -89,3 +89,7 @@ User prompt (short): "%35 hedefini tutturmanı istiyorum; Paket C'yi de yap, atl
 ## 21.12.2026 · Package D, delivery (Claude, Opus 5.5)
 
 User prompt (short): "Paket D'ye başla". Claude wrote the release build menu, the self test that plays the finished exe with a virtual keyboard, the README of the delivery folder, and made and tested the Windows build. A playthrough by a person is pending.
+
+## 21.12.2026 · Final report (Claude, Opus 5.5)
+
+User prompt: the course's list of report sections, "Yap abi". Claude measured the dialogue (`DialogueMeasurement`, 122 questions to the large model, 41 to the small one) and wrote the report from the repository (`Docs/Delivery/report/build_report.py`). The outside playtest and two team rows were left open, because no record of them exists. Team review pending.

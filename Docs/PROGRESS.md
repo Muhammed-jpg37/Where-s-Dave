@@ -4,6 +4,12 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 21.12.2026 · Final report (draft)
+
+**Done:** `Docs/Delivery/MetinGiriniz_Final_Report_DRAFT.pdf`, 7 of at most 10 pages, built by `Docs/Delivery/report/build_report.py`; dialogue measurement as an explicit PlayMode test (`DialogueMeasurement`, files in `Logs/Dialogue`).
+**Found:** the output filter does not know the word "chatbot"; the 4B model answers Turkish questions about the cat partly in Turkish. Not changed, the release is already built.
+**Open:** outside playtest with 3 people, contributions of Muhammed and Hüseyin Cem, requirement A7 (its text is not in the repository).
+
 ## 21.12.2026 · Package D (delivery)
 
 **Done:** `Tools > Where's Dave > Build Windows Release` (`ReleaseBuilder`, menu + park only, also for File > Build); release 1.0.0, company name, resizable window; self test `AutoPlay`; delivery folder `Builds/WheresDave` with the game, GDD as HTML, prompt log, credits, licences and README; pipeline table and backoff updated.
