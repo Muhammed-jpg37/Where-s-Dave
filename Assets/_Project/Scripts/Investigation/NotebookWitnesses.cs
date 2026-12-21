@@ -1,4 +1,4 @@
-// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+// AI-assisted: written with Claude (Opus 5.5): the witnesses page with contradictions side by side. See Docs/prompt_log.md.
 using System.Linq;
 using UnityEngine;
 using WhereIsDave.Core;

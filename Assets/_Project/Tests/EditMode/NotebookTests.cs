@@ -1,4 +1,4 @@
-﻿// AI-assisted: Codex. See Docs/prompt_log.md.
+﻿// AI-assisted: written with Codex: tests for the notebook data. See Docs/prompt_log.md.
 using NUnit.Framework;
 using UnityEngine;
 using WhereIsDave.Investigation;

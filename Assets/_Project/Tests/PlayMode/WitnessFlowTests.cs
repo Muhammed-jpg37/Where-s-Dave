@@ -1,4 +1,4 @@
-// AI-assisted: Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: test for a talk with, without and against the model; later changed with Claude (Opus 5.5). See Docs/prompt_log.md.
 using System.Collections;
 using System.Threading.Tasks;
 using UnityEngine;

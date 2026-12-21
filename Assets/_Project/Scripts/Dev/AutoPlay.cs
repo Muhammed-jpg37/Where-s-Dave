@@ -1,4 +1,4 @@
-// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+// AI-assisted: written with Claude (Opus 5.5): self test that plays a finished build with a virtual keyboard. See Docs/prompt_log.md.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -55,6 +55,8 @@ namespace WhereIsDave.Dev
                 Note("ERROR " + text + " " + trace);
             };
             keys = InputSystem.AddDevice<Keyboard>("AutoPlay keyboard");
+            // Whoever uses this computer meanwhile types and clicks into other windows; the game must not hear it.
+            foreach (var device in InputSystem.devices.Where(d => d is Keyboard or Pointer or Gamepad && d != keys).ToArray()) InputSystem.DisableDevice(device);
             keys.MakeCurrent();
             AudioListener.volume = 0;
             Note($"{Application.productName} {Application.version}, {Screen.width}x{Screen.height}, {SystemInfo.graphicsDeviceName}");
@@ -166,6 +168,12 @@ namespace WhereIsDave.Dev
             yield return Answer(talk);
             Check(talk.Status.StartsWith("Model"), "a free question gets a model answer");
             yield return Picture("5_talk");
+            talk.Ask(false, "Shut up, you useless fool.");
+            yield return Answer(talk);
+            Check(talk.LastTone == Tone.Rude && talk.Moods[Neighbor.Kaelen].UpsetFor(actor.Elapsed) > 0, "rude words upset the neighbor");
+            talk.Ask(false, "I am sorry, please forgive me.");
+            yield return Answer(talk);
+            Check(talk.Moods[Neighbor.Kaelen].UpsetFor(actor.Elapsed) <= 0, "an apology helps");
             talk.Close();
 
             Time.timeScale = GameSpeed;

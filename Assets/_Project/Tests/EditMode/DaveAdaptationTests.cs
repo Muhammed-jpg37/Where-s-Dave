@@ -1,4 +1,4 @@
-// AI-assisted: written with Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: tests for what Dave learns; later changed with Claude (Opus 5.5). See Docs/prompt_log.md.
 using NUnit.Framework;
 using UnityEngine;
 using WhereIsDave.AI;

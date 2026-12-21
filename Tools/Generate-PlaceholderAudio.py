@@ -1,4 +1,4 @@
-# AI-assisted: Codex. See Docs/prompt_log.md.
+# AI-assisted: written with Codex: script that synthesizes the short sound effects; later changed with Claude (Opus 5.5). See Docs/prompt_log.md.
 """Build the original temporary effects and three music loops using the Python standard library."""
 from array import array
 from math import exp, pi, sin

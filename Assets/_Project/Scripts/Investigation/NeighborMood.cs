@@ -1,4 +1,4 @@
-// AI-assisted: written with Claude (Opus 5.5): the mood rules. See Docs/prompt_log.md.
+// AI-assisted: written with Claude (Opus 5.5): the mood rules: trust, silence, forgiveness. See Docs/prompt_log.md.
 using UnityEngine;
 
 namespace WhereIsDave.Investigation

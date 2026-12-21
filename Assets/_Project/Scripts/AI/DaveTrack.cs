@@ -1,4 +1,4 @@
-// AI-assisted: Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: one paw print that can be inspected. See Docs/prompt_log.md.
 using UnityEngine;
 using WhereIsDave.Investigation;
 

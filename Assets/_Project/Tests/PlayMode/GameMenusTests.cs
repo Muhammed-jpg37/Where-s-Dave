@@ -1,4 +1,4 @@
-// AI-assisted: Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: test for the menu, pause and return flow. See Docs/prompt_log.md.
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;

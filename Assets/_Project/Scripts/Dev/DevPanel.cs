@@ -1,4 +1,4 @@
-// AI-assisted: Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: the developer panel on F1. See Docs/prompt_log.md.
 
 using System;
 using Cursor = UnityEngine.Cursor;

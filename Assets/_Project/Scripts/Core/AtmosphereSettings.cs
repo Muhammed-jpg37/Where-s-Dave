@@ -1,4 +1,4 @@
-// AI-assisted: written with Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: settings asset of light colors and effects. See Docs/prompt_log.md.
 using System;
 using UnityEngine;
 

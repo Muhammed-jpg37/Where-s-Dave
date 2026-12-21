@@ -1,4 +1,4 @@
-// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+// AI-assisted: written with Claude (Opus 5.5): scene and input names as constants. See Docs/prompt_log.md.
 namespace WhereIsDave.Core
 {
     /// <summary>

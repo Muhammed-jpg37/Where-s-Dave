@@ -1,4 +1,4 @@
-// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+// AI-assisted: written with Claude (Opus 5.5): editor script that builds the player and the camera. See Docs/prompt_log.md.
 using Unity.Cinemachine;
 using UnityEditor;
 using UnityEditor.SceneManagement;

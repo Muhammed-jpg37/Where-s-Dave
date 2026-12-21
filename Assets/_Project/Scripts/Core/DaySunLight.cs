@@ -1,4 +1,4 @@
-// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+// AI-assisted: written with Claude (Opus 5.5): moves and colors the sun during the day; later changed with Codex. See Docs/prompt_log.md.
 using UnityEngine;
 
 namespace WhereIsDave.Core

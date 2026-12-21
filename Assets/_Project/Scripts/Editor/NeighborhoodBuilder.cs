@@ -1,4 +1,4 @@
-// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+// AI-assisted: written with Claude (Opus 5.5): editor script that builds the first map; later changed with Codex. See Docs/prompt_log.md.
 using Unity.AI.Navigation;
 using UnityEditor;
 using UnityEditor.SceneManagement;

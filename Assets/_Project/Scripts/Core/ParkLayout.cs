@@ -1,4 +1,4 @@
-// AI-assisted: Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: positions of houses, clues and neighbors in the park; later changed with Claude (Opus 5.5). See Docs/prompt_log.md.
 using UnityEngine;
 
 namespace WhereIsDave.Core

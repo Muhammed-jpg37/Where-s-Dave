@@ -1,4 +1,4 @@
-// AI-assisted: Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: editor script for the NavMesh areas of Dave's routes. See Docs/prompt_log.md.
 using Unity.AI.Navigation;
 using UnityEditor;
 using UnityEngine;

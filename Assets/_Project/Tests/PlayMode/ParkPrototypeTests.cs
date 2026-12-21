@@ -1,4 +1,4 @@
-// AI-assisted: Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: tests for the park map; later changed with Claude (Opus 5.5). See Docs/prompt_log.md.
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;

@@ -4,6 +4,13 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 21.12.2026 · Delivery documents
+
+**Done:** root `README.md`, prompt log as one table (46 rows) and as a spreadsheet, a specific AI line at the top of all 119 scripts, final report (8 of at most 10 pages) with the mood system, its measurements, the cuts and the new commit counts. `AutoPlay` ignores the real keyboard and mouse and also checks the mood. Files for the upload: `Builds/Submission` (not in git).
+**Verified:** every report page looked at; EditMode 68/68 with the new script headers.
+**Not verified:** PlayMode after the header change (only comments and `AutoPlay` changed), the new `AutoPlay` in a build. Builds and tests were stopped at the user's request.
+**Open:** final build test and zip, gameplay video, trailer, sharing the prompt log online, access to the repository for the instructor, original Codex prompts of phases 8 to 16, source of the bank model.
+
 ## 21.12.2026 · Windows build 1.1.0
 
 **Done:** version 1.1.0, release build in `Builds/WheresDave/Game` (0 errors, 6 warnings, 3.6 GB with the model; approved by Muhammed). Delivery `README.txt` has the new version and date.

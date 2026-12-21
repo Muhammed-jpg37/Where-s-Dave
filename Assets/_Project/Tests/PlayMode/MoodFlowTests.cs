@@ -1,4 +1,4 @@
-// AI-assisted: written with Claude (Opus 5.5): tests for the effects of the mood in a real talk. See Docs/prompt_log.md.
+// AI-assisted: written with Claude (Opus 5.5): test for the effects of the mood in a real talk. See Docs/prompt_log.md.
 using System.Collections;
 using System.Linq;
 using System.Threading.Tasks;

@@ -1,4 +1,4 @@
-// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+// AI-assisted: written with Claude (Opus 5.5): keeps the language model off during tests. See Docs/prompt_log.md.
 using NUnit.Framework;
 using WhereIsDave.Investigation;
 

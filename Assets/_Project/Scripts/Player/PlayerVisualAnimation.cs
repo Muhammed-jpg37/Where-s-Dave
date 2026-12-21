@@ -1,4 +1,4 @@
-// AI-assisted: written with Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: idle, walk and run animation of the player. See Docs/prompt_log.md.
 using UnityEngine;
 
 namespace WhereIsDave.Player

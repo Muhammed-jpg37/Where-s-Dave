@@ -1,4 +1,4 @@
-// AI-assisted: written with Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: clue sparkle and other small particle effects. See Docs/prompt_log.md.
 using UnityEngine;
 
 namespace WhereIsDave.Core

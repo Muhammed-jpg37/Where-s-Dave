@@ -1,4 +1,4 @@
-﻿// AI-assisted: Codex. See Docs/prompt_log.md.
+﻿// AI-assisted: written with Codex: free camera and measuring tools for development. See Docs/prompt_log.md.
 using System;
 using Unity.Cinemachine;
 using UnityEngine;

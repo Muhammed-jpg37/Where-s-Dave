@@ -18,7 +18,7 @@ CC0 packs keep their license file in `Docs/third_party/`.
 
 Optional external runtime downloaded separately by the player. [Qwen2.5 0.5B Instruct GGUF Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) by Qwen, Apache 2.0. [llama.cpp b13413](https://github.com/ggml-org/llama.cpp/releases/tag/b13413) by ggml contributors, MIT. No weights or server binaries in the repository. Witness figures are Unity primitives assembled by Codex.
 
-**Replaced 21.12.2026:** [Qwen3-4B GGUF Q4_K_M](https://huggingface.co/Qwen/Qwen3-4B-GGUF) by Qwen, Apache 2.0, with the Vulkan build of the same llama.cpp release (MIT). Still downloaded separately, never in the repository.
+**Replaced 21.12.2026:** [Qwen3-4B GGUF Q4_K_M](https://huggingface.co/Qwen/Qwen3-4B-GGUF) by Qwen, Apache 2.0, with the Vulkan build of the same llama.cpp release (MIT). At first downloaded separately; since the same day part of the repository through Git LFS (see "Dialogue package").
 
 ## Phase 12 menu art
 

@@ -1,4 +1,4 @@
-// AI-assisted: written with Codex and Claude (Opus 5.5). See Docs/prompt_log.md.
+// AI-assisted: written with Codex: idle and walk animation, sleeping and eating poses; later changed with Claude (Opus 5.5). See Docs/prompt_log.md.
 using UnityEngine;
 using UnityEngine.AI;
 

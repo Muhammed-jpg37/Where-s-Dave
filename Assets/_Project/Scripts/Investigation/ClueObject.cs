@@ -1,4 +1,4 @@
-// AI-assisted: Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: a clue in the world. See Docs/prompt_log.md.
 using UnityEngine;
 using WhereIsDave.Core;
 

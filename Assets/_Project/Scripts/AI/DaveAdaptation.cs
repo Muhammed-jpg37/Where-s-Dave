@@ -1,4 +1,4 @@
-// AI-assisted: written with Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: what Dave learns from the player's successes. See Docs/prompt_log.md.
 using UnityEngine;
 
 namespace WhereIsDave.AI

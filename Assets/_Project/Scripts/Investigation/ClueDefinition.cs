@@ -1,4 +1,4 @@
-﻿// AI-assisted: Codex. See Docs/prompt_log.md.
+﻿// AI-assisted: written with Codex: data of one clue. See Docs/prompt_log.md.
 using UnityEngine;
 
 namespace WhereIsDave.Investigation

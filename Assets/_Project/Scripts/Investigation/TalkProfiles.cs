@@ -1,4 +1,4 @@
-// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+// AI-assisted: written with Claude (Opus 5.5): data type for personas and written lines. See Docs/prompt_log.md.
 using System;
 using UnityEngine;
 

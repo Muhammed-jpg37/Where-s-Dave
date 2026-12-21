@@ -1,4 +1,4 @@
-// AI-assisted: Codex. See Docs/prompt_log.md.
+// AI-assisted: written with Codex: Dave's sight and hearing with an awareness value; later changed with Claude (Opus 5.5). See Docs/prompt_log.md.
 using UnityEngine;
 using UnityEngine.AI;
 using WhereIsDave.Player;
