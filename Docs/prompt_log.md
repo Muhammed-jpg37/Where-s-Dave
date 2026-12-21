@@ -69,3 +69,7 @@ A visual review also exposed the remaining prototype player capsule. Codex integ
 ## 18.12.2026 - OTS camera follow-up (Codex)
 
 User requested an improved third-person over-the-shoulder camera and asked to stop before starting any further build. Implemented a camera-relative right shoulder offset, tighter FOV and composition using the existing orbit and collision components. The previous build completed before cancellation and predates the camera changes. All further build work awaits explicit user approval.
+
+## 21.12.2026 · Review, Kaelen, free conversation (Claude, Opus 5.5)
+
+User prompt (short): "oyunu baştan aşağıya incele, bir sürü kez simüle et, tüm eksikleri bul ve çözüm üret; Kaelen'in kendi modeli yok sanırım, kontrol edip düzelt; NPC'ler her şeye yanıt vermiyor, gerekirse model indirip kur; kapsamlı rapor yaz, onayımdan sonra uygula". Claude wrote the simulation bot, the report, KaelenBuilder, WorldLabel and its shader, LocalDialogue, SpeechGuard, TalkProfiles (all character texts) and the tests, and rewrote WitnessTalk.Ask. Qwen3-4B was tested live with trick questions; places it invented led to the filter rules. Human review pending.

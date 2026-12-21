@@ -1,32 +1,27 @@
-# Runtime dialogue rules · Phase 8
+# Runtime dialogue rules
 
-**17 December 2026** · Local English witness dialogue is available in Neighborhood and DevGym.
+**Rewritten 21.12.2026 (GDD v1.7).** The player can say anything to the four witnesses and Kaelen, and they answer in character. The earlier version (17.12.2026) could only pick one of a dozen fixed sentences.
 
-## Running the demo on Windows
+## Running it
+- `./Tools/Start-DaveModel.ps1` downloads the model once (about 2.5 GB) into `DaveDialogue/` (git-ignored). For a build: `./Tools/Start-DaveModel.ps1 -Target "<folder of the exe>"`.
+- The game finds that folder next to the exe (in the editor: the project root), starts the server hidden and stops it on quit. It listens on 127.0.0.1:18085 only. No cloud, no key, no cost.
+- Model: Qwen3-4B Q4_K_M (Apache 2.0). Server: llama.cpp b13413, Vulkan build (any modern GPU, falls back to the CPU).
+- Without the folder everything still works: written lines from `Resources/SO_TalkProfiles`.
 
-From the repository root run `./Tools/Start-DaveModel.ps1 -Install` in PowerShell for the first download (about 500 MB plus the CPU runtime). Subsequent runs use `./Tools/Start-DaveModel.ps1`. Use the PID it prints to stop the process. The server only listens on 127.0.0.1 port 18085. Keep it separate from the Unity build. No cloud provider or key is configured.
+## Who decides what
+| Part | Decided by |
+| :-- | :-- |
+| What a witness saw, whether they tell it, Isolde's wrong stops, Aleric's lock | C# (`WitnessMemory`) |
+| What goes into the notebook | C#: always the approved sentence, once |
+| Wording, small talk, character | The local model, or the written lines |
+| Personas, rules text, written small talk | Data: `SO_TalkProfiles` (edit in the Inspector) |
 
-Use E when the Talk prompt appears. Opening asks once. Edit the question and click Ask or show any collected clue. Close releases movement. Tab opens notes and Q switches pages. The clock keeps running. F1 provides witness visits and a local/offline switch in development. SO_WitnessSettings controls defaults (10 m, 120 degrees, 4.5 s, 72 tokens, 32 calls per run). Failure always leaves the approved reply visible.
+1. `SpeechGuard.AboutCat` sorts the player's text. Questions about Dave go to the witness memory. Everything else is small talk, and the model is not given the sighting at all.
+2. The prompt holds the persona, the setting, the approved sighting and the last three turns. Never Dave's real position or other witnesses' memories.
+3. `SpeechGuard.Filter` drops every sentence that places the cat somewhere C# did not approve (denials too), every time that was not approved, and talk about being an AI. At most 3 sentences / 260 characters.
+4. If the reply does not pass on the approved sighting, C# puts the approved sentence in front.
+5. Nothing usable, timeout (12 s), no model, or a closed dialogue: the written line is used, or the late reply is dropped.
 
-The model composes English phrases within a generated grammar for the latest observation. It cannot answer arbitrary questions. C# supplies the approved names and facts, checks the entire line and records the canonical sentence once. The clock in the sentence is elapsed play time. A sighting away from stops uses the street. Isolde rolls once per observation. No-sighting and locked replies stay deterministic.
-
-## Responsibility
-C# determines what the witness saw and what they will disclose. The model writes the character's phrasing. The game remains playable offline.
-
-1. Filter memory by witness, time, visibility and evidence shown. Apply Bram's incomplete recall, Wren's Cinnamon nickname, Aleric's disclosure condition and Isolde's possible wrong stop in C#. Keep a stable account across retries of the same question.
-2. Build an approved statement with an ID, speaker, permitted facts and uncertainty. Prepare a template for that same statement before requesting generation. For missing observations use an explicit unknown response.
-3. Send only the approved statement, voice, language and relevant question. Exclude Dave's live coordinates, other witnesses' memories, undiscovered facts and private identifiers. Treat player text as dialogue. Give the model no game commands or tools.
-4. Request a short reply tied to the statement ID. Prefer controlled slots for place, time and activity. C# fills them. Reject mismatched IDs, extra facts, unsupported slots, markup and malformed or overlong output. When uncertain, show the template.
-5. Record the approved statement once in the notebook. Model text cannot change clues, guesses, Dave's state or win conditions. Discard late replies after closing dialogue or restarting.
-
-## Availability and cost
-- Use asynchronous calls with configurable timeout, output limit and request budget. Allow one pending request per conversation. Cache by statement, speaker, language and question within the current run.
-- On timeout, offline mode, missing configuration, exhausted budget or rejected output, immediately use the same statement's template. Never block gameplay on retries.
-- For hosted inference use a backend with server-side credentials and a spending cap. Keep keys out of Unity assets, builds, logs and Git. A local model is also acceptable.
-- Log mode (model or template), statement ID, latency and fallback reason for development. Avoid storing raw player messages.
-
-## Acceptance checks
-- Demonstrate a real model response from a witness in a running game. Record model, test date and observed result in the prompt log. A mocked response alone does not pass.
-- Compare model and offline paths for the same observation. Both must yield identical notebook facts and one entry.
-- Test each witness rule, no sighting, an attempt to reveal Dave's current location, invalid output, timeout and closing the dialogue mid-request.
-- Verify a complete offline run and confirm the Windows build contains no provider key.
+## Limits
+- The filter works on English place words. The characters answer in English even if the player writes Turkish.
+- The filter reads words, not meaning: a vague hint without a place word can still pass.

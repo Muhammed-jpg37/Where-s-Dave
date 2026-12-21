@@ -1,0 +1,14 @@
+// AI-assisted: written with Claude (Opus 5.5), reviewed by the team. See Docs/prompt_log.md.
+using NUnit.Framework;
+using WhereIsDave.Investigation;
+
+namespace WhereIsDave.Tests
+{
+    /// <summary>Automated runs never start the local language model; tests plug in their own replies.</summary>
+    [SetUpFixture]
+    public sealed class NoLocalModelInTests
+    {
+        [OneTimeSetUp] public void Off() => LocalDialogue.Enabled = false;
+        [OneTimeTearDown] public void On() => LocalDialogue.Enabled = true;
+    }
+}

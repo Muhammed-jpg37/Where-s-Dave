@@ -12239,6 +12239,7 @@ GameObject:
   - component: {fileID: 1126478250}
   - component: {fileID: 1126478252}
   - component: {fileID: 1126478251}
+  - component: {fileID: 1126478253}
   m_Layer: 0
   m_Name: Kaelen sign
   m_TagString: Untagged
@@ -12332,6 +12333,19 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1126478253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1126478249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0849c1702291c8d4b8b63dceec6ec6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WhereIsDave.Runtime::WhereIsDave.Core.WorldLabel
+  shader: {fileID: 4800000, guid: 4596e134d1e87aa4f8be8998ef26f5ee, type: 3}
 --- !u!1 &1128559159
 GameObject:
   m_ObjectHideFlags: 0

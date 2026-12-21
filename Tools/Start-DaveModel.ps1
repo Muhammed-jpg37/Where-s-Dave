@@ -1,22 +1,21 @@
-# AI-assisted: Codex. See Docs/prompt_log.md.
-param([switch]$Install, [string]$ModelDir="$env:LOCALAPPDATA\WhereIsDave\Dialogue")
-$ErrorActionPreference='Stop'
-function Get-VerifiedFile($url,$path,$sha) {
+# AI-assisted: written with Codex and Claude (Opus 5.5). See Docs/prompt_log.md.
+# Downloads the optional local dialogue model (about 2.5 GB) into DaveDialogue. The game starts it by itself.
+#   In the project:  ./Tools/Start-DaveModel.ps1
+#   For a build:     ./Tools/Start-DaveModel.ps1 -Target "D:\Builds\UnityBuilds"
+param([string]$Target = (Split-Path $PSScriptRoot -Parent))
+$ErrorActionPreference = 'Stop'
+$folder = Join-Path $Target 'DaveDialogue'
+New-Item -ItemType Directory -Path $folder -Force | Out-Null
+function Get-VerifiedFile($url, $path, $sha) {
     if (!(Test-Path -LiteralPath $path)) {
-        if (!$Install) { throw 'Run with -Install once to download the model and server.' }
-        curl.exe -fL --retry 2 $url -o "$path.partial"
-        if ($LASTEXITCODE -or (Get-FileHash "$path.partial").Hash -ne $sha) { throw "Download failed validation: $path" }
+        Write-Output "Downloading $(Split-Path $path -Leaf) ..."
+        curl.exe -fL --retry 3 $url -o "$path.partial"
+        if ($LASTEXITCODE) { throw "Download failed: $url" }
+        if ((Get-FileHash -LiteralPath "$path.partial").Hash -ne $sha) { throw "Hash mismatch, file not used: $path.partial" }
         Move-Item -LiteralPath "$path.partial" -Destination $path
     }
-    if ((Get-FileHash -LiteralPath $path).Hash -ne $sha) { throw "Hash mismatch: $path" }
 }
-New-Item -ItemType Directory -Path $ModelDir -Force | Out-Null
-Get-VerifiedFile 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf' "$ModelDir\qwen.gguf" '74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db'
-Get-VerifiedFile 'https://github.com/ggml-org/llama.cpp/releases/download/b13413/llama-b13413-bin-win-cpu-x64.zip' "$ModelDir\llama.zip" '45d96dc05c6401bf543b2434da79616cd6bd4bfc51f573853abae9520df5641c'
-$exe="$ModelDir\llama\llama-server.exe"
-if (!(Test-Path $exe)) { Expand-Archive "$ModelDir\llama.zip" "$ModelDir\llama" }
-if (Get-NetTCPConnection -LocalPort 18085 -State Listen -ErrorAction SilentlyContinue) {
-    throw 'Port 18085 is already in use. Check whether Dave dialogue is already running.'
-}
-$server=Start-Process -FilePath $exe -ArgumentList '-m qwen.gguf --host 127.0.0.1 --port 18085 -c 2048 -t 4 -np 1' -WorkingDirectory $ModelDir -WindowStyle Hidden -PassThru
-Write-Output "Dave dialogue PID $($server.Id). To stop use Stop-Process -Id $($server.Id)"
+Get-VerifiedFile 'https://github.com/ggml-org/llama.cpp/releases/download/b13413/llama-b13413-bin-win-vulkan-x64.zip' "$folder\llama.zip" '0589eba026e63050fb002850e841696dae23fc83a18f3f1f5596470d373217fd'
+Get-VerifiedFile 'https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf' "$folder\qwen3-4b-q4_k_m.gguf" '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5'
+if (!(Test-Path "$folder\llama\llama-server.exe")) { Expand-Archive "$folder\llama.zip" "$folder\llama" }
+Write-Output "Ready: $folder. Start the game; free conversation switches on after about 15 seconds."

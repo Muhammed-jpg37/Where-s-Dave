@@ -4,6 +4,14 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 21.12.2026 · Full review, Kaelen, free conversation
+
+**Done:** 46 bot-played park days (`BalanceSimulation`, run by name) and 44,000 modelled days. Report with every finding and a fix for each: `Docs/research/oyun_inceleme_raporu.md` (Turkish). Kaelen has a model beside her door and can be talked to; her sign no longer shows through walls. Free conversation with every neighbor (`LocalDialogue`, `SpeechGuard`, `TalkProfiles`), local model Qwen3-4B started by the game.
+**Verified:** all EditMode and PlayMode tests; 100+ live questions to the model; the server starts and stops with the game (editor).
+**Not verified:** a standalone build with the model, real keyboard play, computers without a GPU.
+**Key numbers:** bot wins 17 of 30 days at bowl hunger 0.5; Dave is seen within 12 s and visible 78-89 % of the day.
+**Next:** the user picks packages A to D from the report. Nothing from the report's sections 4 to 6 is implemented yet.
+
 ## 18.12.2026 - Phase 17 Windows build delivered
 
 Old Phase17 build deleted at user request. Windows release built to D:\Builds\UnityBuilds, with 0 build errors and 6 warnings. Live title and park transition plus camera verified. Manual standalone keyboard and full playthrough remain pending. See PHASE17_TEST.md.

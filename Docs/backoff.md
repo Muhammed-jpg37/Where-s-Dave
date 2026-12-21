@@ -1,5 +1,7 @@
 # WHERE'S DAVE? · Session Handoff (backoff.md)
 
+> **LATEST (21.12.2026):** read `Docs/research/oyun_inceleme_raporu.md` first. It lists every known problem with its fix, in packages A to D; the user must approve before they are built. Done already: Kaelen's model, free conversation (`Docs/LLM_RULES.md`). The build of 18.12 predates both. Commit to `main`, never push (the user pushes), no new build without approval.
+
 ## 18.12.2026 - Phase 17 Windows build delivered
 
 - User approved deleting the previous Phase17 build and building into D:\Builds\UnityBuilds. The prior build was removed; the Windows release build succeeded at D:\Builds\UnityBuilds\WhereIsDave.exe (0 errors, 6 warnings). Title, Play transition, OTS and advancing clock verified in standalone. Standalone keyboard controls remain pending manual verification. See PHASE17_TEST.md.

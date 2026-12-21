@@ -8,6 +8,8 @@ namespace WhereIsDave.Core
         public const string SceneName="ParkNeighborhoodPrototype";
         public static readonly Vector3 Start=new(-50,0,-15);
         public static readonly Vector3 Home=new(-51,0,1);
+        /// <summary>Where Kaelen waits, beside her door.</summary>
+        public static readonly Vector3 Kaelen=new(-52.4f,0,-1.6f);
         public static readonly Vector3[] Clues={
             new(-51,.18f,1), new(4,.18f,-8), new(-25,.18f,-29), new(-36,.18f,-35),
             new(26,.18f,-29), new(34,.18f,-36), new(-39,.18f,19), new(-34,.18f,21),

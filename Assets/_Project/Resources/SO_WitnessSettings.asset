@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: WhereIsDave.Runtime::WhereIsDave.Investigation.WitnessSettings
   radius: 10
   fieldOfView: 120
-  timeoutMs: 4500
-  budget: 32
-  outputTokens: 72
+  timeoutMs: 12000
+  budget: 200
+  outputTokens: 90
   offline: 0

@@ -25,7 +25,8 @@ namespace WhereIsDave.Tests
             var actor=Object.FindAnyObjectByType<Interactor>();
             Assert.AreEqual(12,actor.Items.Length);
             var witnesses=Object.FindObjectsByType<NpcWitness>(FindObjectsSortMode.None);
-            Assert.AreEqual(4,witnesses.Length);
+            Assert.AreEqual(5,witnesses.Length,"Four witnesses and Kaelen at her door.");
+            Assert.IsNotNull(GameObject.Find("Kaelen").GetComponentInChildren<Animator>(),"Kaelen needs her own model.");
             Assert.Greater(witnesses.Single(w=>w.Memory.Who==Neighbor.Bram).Memory.Entries.Count,0,
                 "The grocery stop decal must not block Bram's view at the start of the day.");
             Assert.AreEqual(5,StopMarker.Active.Count);

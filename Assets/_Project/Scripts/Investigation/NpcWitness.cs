@@ -7,7 +7,7 @@ using WhereIsDave.Core;
 
 namespace WhereIsDave.Investigation
 {
-    public enum Neighbor { Bram, Wren, Aleric, Isolde }
+    public enum Neighbor { Bram, Wren, Aleric, Isolde, Kaelen }
 
     public sealed class WitnessMemory
     {
@@ -18,7 +18,7 @@ namespace WhereIsDave.Investigation
         public WitnessMemory(Neighbor who)
         {
             Who=who;
-            Name=new[]{"Grocer Bram","Wren","Sir Aleric","Isolde"}[(int)who];
+            Name=new[]{"Grocer Bram","Wren","Sir Aleric","Isolde","Kaelen"}[(int)who];
         }
         public void Record(string place,int seconds,string action,string other,float roll)
         {
@@ -28,6 +28,8 @@ namespace WhereIsDave.Investigation
         public (string id,string place,string text) Ask(bool evidence)
         {
             asks++;
+            if(Who==Neighbor.Kaelen)
+                return ("kaelen",null,"I haven't seen him since this morning, dear. Please bring him home before sunset.");
             if(Who==Neighbor.Aleric && (asks==1 || !evidence))
                 return ("locked",null,"Bring me a clue. Then we can talk.");
             if(Entries.Count==0) return ("empty",null,"I haven't seen him today. Try another neighbor.");
@@ -106,7 +108,7 @@ namespace WhereIsDave.Investigation
                 var npc=root.AddComponent<NpcWitness>();
                 npc.settings=config;
                 npc.actor=player;
-                npc.cat=cat;
+                npc.cat=who==Neighbor.Kaelen?null:cat; // Kaelen waits at home and is no witness
                 npc.Memory=new WitnessMemory(who);
                 var trigger=root.AddComponent<CapsuleCollider>();
                 trigger.center=Vector3.up*.8f;
@@ -154,6 +156,7 @@ namespace WhereIsDave.Investigation
                 Spawn(Neighbor.Wren,34,-37,-90,"CE5833");
                 Spawn(Neighbor.Aleric,43,24,-45,"355280");
                 Spawn(Neighbor.Isolde,-39,18,65,"984572");
+                Spawn(Neighbor.Kaelen,ParkLayout.Kaelen.x,ParkLayout.Kaelen.z,170,"C95F7B");
             }
             else if(gym)
             {

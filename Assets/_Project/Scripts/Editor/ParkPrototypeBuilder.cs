@@ -74,6 +74,7 @@ namespace WhereIsDave.EditorTools
             label.anchor=TextAnchor.MiddleCenter;
             label.fontSize=48;
             label.characterSize=.23f;
+            label.gameObject.AddComponent<WorldLabel>().Configure(Shader.Find("WhereIsDave/World Text"));
 
             foreach(var center in ParkLayout.ShortcutCenters)
             {

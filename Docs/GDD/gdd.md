@@ -1,6 +1,6 @@
 # Where's Dave? – Game Design Document (living version)
 
-**Version 1.6 (living) · last update 18.12.2026** · Team: Metin Giriniz
+**Version 1.7 (living) · last update 21.12.2026** · Team: Metin Giriniz
 Master copy of the midterm: [`MetinGiriniz_Midterm_GDD_v1.0.pdf`](MetinGiriniz_Midterm_GDD_v1.0.pdf) (3 November 2026, submitted 07.11.2026).
 This file is the **living GDD**: every time the team decides to leave or extend the midterm design, the change is written here in the same task, with a line in the change log below. Places that differ from v1.0 are marked **[v1.1]** or later version tags.
 
@@ -9,6 +9,8 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 ## Change log (vs. midterm GDD v1.0)
 | Date | Section | Change | Why / decided by |
 | :-- | :-- | :-- | :-- |
+| 21.12.2026 | 5.2, 10 | [v1.7] **Free conversation:** the player can say anything to every neighbor. A larger local model (Qwen3-4B) answers in character and the game starts it by itself. C# still decides every sighting; invented sightings are removed. Without the model, written small talk per character. | User request (İlhan): neighbors did not answer free questions |
+| 21.12.2026 | 6, 7 | [v1.7] **Kaelen is in the level:** she has her own model beside her door and can be talked to. She is no witness. | User found that only her name sign existed |
 | 18.12.2026 | 3 Controls | [v1.6] Right over-the-shoulder camera: 3.2 m radius, 54° vertical FOV, 0.65 m shoulder offset, 1.45 m target height and 12° initial pitch (-15° to 55°). | User requested OTS framing and revised FOV. |
 | 18.12.2026 | 5.1b, 8 | [v1.5] Implement Layer C on Park, and refine day lighting plus clue and sleep effects. Two fresh-track inspections while running increase escape budget by one, and two arrived bowls raise hunger threshold to 0.6. A correct guess after dwelling within 3 m of a stop for 10 seconds deprioritizes that stop for 60 seconds. New days reset adaptation. | Implement the user-approved optional high-priority layer without punishing failed tactics. |
 | 17.12.2026 | 5, 7 | [v1.4] Implement needs, cover, activity signals and dynamic tracks. | Make Dave traceable without exposing the whole route. |
@@ -117,7 +119,7 @@ Values are starting estimates for the first prototype and will be tuned in playt
 | Handing Dave over | With Dave at the bowl, the player gets within 2 m and presses E; Dave follows them to Kaelen's house | Follow distance 1.5 m | If the player moves too fast, Dave stays behind and must be called again |
 
 ## 5. In-game AI design
-[v1.2] Dave's Utility AI and witness memory run locally in C#. Phase 8 adds runtime LLM phrasing of approved statements. See [dialogue rules](../LLM_RULES.md).
+[v1.7] Dave's Utility AI and witness memory run locally in C#. A local LLM words the answers and handles small talk. See [dialogue rules](../LLM_RULES.md).
 
 ### 5.1 Dave: Utility AI + state machine
 **Technique:** Four need values (hunger, sleep, curiosity, sociability; each from 0 to 1) rise over time. At every decision, Dave scores 5 stops and walks to the highest-scoring one using the NavMesh. The behavior itself is a small state machine.
@@ -181,6 +183,8 @@ Inspired by the Alien: Isolation xenomorph AI (a director that knows everything 
 | **C (Implemented, v1.5)** | Learning Dave | Fresh track inspected while running counts as a pursuit success; two successes add one shortcut escape per stop and multiply its cooldown by 0.8. A correct guess after dwelling within 3 m for 10 s avoids that stop for 60 s when another stop is available. Two bowls that Dave reaches raise the hunger threshold from 0.5 to 0.6. Failed actions and a new day do not increase difficulty. | Run-local; settings in SO_DaveDirector | 16 |
 
 ### 5.2 Neighbors: witness memory
+**[v1.7] Free conversation:** questions about the cat are answered from the memory below, anything else is small talk in character. Rules and safety: [LLM_RULES](../LLM_RULES.md).
+
 **Technique:** Each neighbor has a 10 m radius, 120 degree field of view. When Dave enters it, the neighbor records an entry: in-game time, stop name, what Dave was doing. When asked, a templated sentence is built from that entry: "I saw Dave at [place] at [time], [activity]."
 
 | Neighbor | Reliability | Behavior |

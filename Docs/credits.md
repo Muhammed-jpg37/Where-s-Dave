@@ -18,6 +18,8 @@ CC0 packs keep their license file in `Docs/third_party/`.
 
 Optional external runtime downloaded separately by the player. [Qwen2.5 0.5B Instruct GGUF Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) by Qwen, Apache 2.0. [llama.cpp b13413](https://github.com/ggml-org/llama.cpp/releases/tag/b13413) by ggml contributors, MIT. No weights or server binaries in the repository. Witness figures are Unity primitives assembled by Codex.
 
+**Replaced 21.12.2026:** [Qwen3-4B GGUF Q4_K_M](https://huggingface.co/Qwen/Qwen3-4B-GGUF) by Qwen, Apache 2.0, with the Vulkan build of the same llama.cpp release (MIT). Still downloaded separately, never in the repository.
+
 ## Phase 12 menu art
 
 ParkArtwork.png is the park layout illustration generated in ChatGPT ImageGen from the user's approved neighborhood concept. It is cropped in the title menu.
@@ -42,3 +44,7 @@ Source license files and the model distribution README are included alongside th
 The two particle textures (star sparkle and Z glyph) were generated procedurally by Codex for Where's Dave. URP particle and Lit shaders supply their rendering and greenhouse glow. No external particle assets were used.
 
 Phase 16 also uses the Casual_Hoodie model for the player, with the same CC0 character-pack attribution. Its idle, walk and run clips follow the original CharacterController speed settings.
+
+## Kaelen · 21 December 2026
+
+Kaelen uses the "Formal" character from Quaternius [Ultimate Modular Women](https://quaternius.com/packs/ultimatemodularwomen.html), CC0 1.0, via the [FreeModels distribution](https://github.com/agentkaerf/FreeModels). Dress and hair were recolored; bun, glasses and apron are Unity primitives added by `KaelenBuilder`.

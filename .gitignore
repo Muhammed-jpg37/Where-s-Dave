@@ -84,3 +84,6 @@ secrets.json
 
 # Unity Accelerator / misc
 .vsconfig
+
+# Local dialogue model and server (downloaded by Tools/Start-DaveModel.ps1, never committed)
+/DaveDialogue/
