@@ -73,3 +73,7 @@ User requested an improved third-person over-the-shoulder camera and asked to st
 ## 21.12.2026 · Review, Kaelen, free conversation (Claude, Opus 5.5)
 
 User prompt (short): "oyunu baştan aşağıya incele, bir sürü kez simüle et, tüm eksikleri bul ve çözüm üret; Kaelen'in kendi modeli yok sanırım, kontrol edip düzelt; NPC'ler her şeye yanıt vermiyor, gerekirse model indirip kur; kapsamlı rapor yaz, onayımdan sonra uygula". Claude wrote the simulation bot, the report, KaelenBuilder, WorldLabel and its shader, LocalDialogue, SpeechGuard, TalkProfiles (all character texts) and the tests, and rewrote WitnessTalk.Ask. Qwen3-4B was tested live with trick questions; places it invented led to the filter rules. Human review pending.
+
+## 21.12.2026 · Package A and the shipped model (Claude, Opus 5.5)
+
+User prompt (short): "tüm önerilerinin çözümünü sırayla uygula; modeli depoya da ekle ve oyuna göm, her pc'de çalışsın; her paketten sonra rapor ver ve onay al". Claude wrote the bowl rules, hunger tuning (checked with the simulation bot), ParkHedges, DialogueBuildStep, model selection in LocalDialogue and the tests. Human review pending.

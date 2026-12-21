@@ -41,10 +41,9 @@ namespace WhereIsDave.Tests
             Assert.AreEqual(2f, s.decideDuration, 1e-4f);
             Assert.AreEqual(20f, s.activityDurationMin, 1e-4f);
             Assert.AreEqual(40f, s.activityDurationMax, 1e-4f);
-            Assert.AreEqual(4f, s.hideTriggerDistance, 1e-4f);
+            Assert.Greater(s.fleeSpeed, 3.5f, "Dave must outrun a walking player.");
+            Assert.Less(s.followSpeed, 3.5f);
             Assert.AreEqual(15f, s.hideDuration, 1e-4f);
-            Assert.AreEqual(0.5f, s.bowlHungerThreshold, 1e-4f);
-            Assert.AreEqual(6f, s.bowlRange, 1e-4f);
             Assert.AreEqual(60f, s.stuckTimeout, 1e-4f);
             Assert.AreEqual(0, s.randomSeed, "the shipped asset must give a new route every run");
         }

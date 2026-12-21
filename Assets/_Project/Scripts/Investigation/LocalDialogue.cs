@@ -13,10 +13,10 @@ using Debug = UnityEngine.Debug;
 namespace WhereIsDave.Investigation
 {
     /// <summary>
-    /// The optional local language model: a llama.cpp server on this computer only (127.0.0.1).
-    /// If the folder "DaveDialogue" (next to the game, or in the project root in the editor) holds the
-    /// server and a .gguf model, the game starts it by itself and stops it on quit.
-    /// Without it the game keeps using written lines.
+    /// The local language model: a llama.cpp server on this computer only (127.0.0.1).
+    /// The folder "DaveDialogue" (project root in the editor, next to the game in a build, copied there by
+    /// DialogueBuildStep) holds the server and two models. The game starts it by itself and stops it on quit.
+    /// If nothing works, the game keeps using written lines.
     /// </summary>
     public static class LocalDialogue
     {
@@ -35,6 +35,11 @@ namespace WhereIsDave.Investigation
         static readonly HttpClient Client = new(new HttpClientHandler { UseProxy = false, AllowAutoRedirect = false }) { MaxResponseContentBufferSize = 65536 };
         static Process server;
         static bool starting;
+        static int session; // grows when the game stops, so an old Prepare() gives up
+
+        const string Large = "qwen3-4b-00001-of-00002.gguf", Small = "qwen3-1.7b.gguf";
+        const int LargeModelMemory = 7000; // MB of system memory
+        const float SlowAnswer = 7f;       // seconds; slower computers get the small model
 
         /// <summary>False in automated tests, so they never start the server.</summary>
         public static bool Enabled { get; set; } = true;
@@ -50,22 +55,54 @@ namespace WhereIsDave.Investigation
             Application.quitting += Stop;
         }
 
-        /// <summary>Finds or starts the server and warms it up. Safe to call more than once.</summary>
+        /// <summary>
+        /// Finds or starts the server and warms it up. Safe to call more than once.
+        /// Tries the large model first; a computer that is too slow for it gets the small one.
+        /// </summary>
         public static async void Prepare()
         {
             if (!Enabled || Ready || starting) return;
             starting = true;
+            int run = ++session;
             try
             {
-                if (!await Healthy() && !Launch()) return;
-                for (int i = 0; i < 120 && !await Healthy(); i++) await Task.Delay(1000);
-                using var limit = new CancellationTokenSource(60000);
-                await Generate("Hello", 1, limit.Token); // the first request compiles GPU programs
-                Ready = Enabled;
-                Debug.Log("[Dialogue] Local model ready.");
+                if (await Healthy()) { Ready = Enabled && await AnswerTime() >= 0 && run == session; return; }
+                bool enoughMemory = SystemInfo.systemMemorySize >= LargeModelMemory;
+                foreach (var (model, options) in new[] { (Large, ""), (Small, ""), (Small, "--device none") })
+                {
+                    if (model == Large && !enoughMemory) continue;
+                    if (!Launch(model, options)) continue;
+                    for (int i = 0; i < 90 && run == session && !server.HasExited && !await Healthy(); i++) await Task.Delay(1000);
+                    if (run != session) return;
+                    float seconds = server.HasExited ? -1 : await AnswerTime();
+                    if (run != session) return;
+                    bool last = options.Length > 0;
+                    if (seconds >= 0 && (seconds <= SlowAnswer || last))
+                    {
+                        Ready = Enabled;
+                        Debug.Log($"[Dialogue] {model} ready, {seconds:0.0} s per answer.");
+                        return;
+                    }
+                    Kill();
+                }
+                Debug.Log("[Dialogue] No local model, using written lines.");
             }
             catch (Exception problem) { Debug.Log("[Dialogue] No local model, using written lines. " + problem.Message); }
-            finally { starting = false; }
+            finally { if (run == session) starting = false; }
+        }
+
+        /// <summary>Seconds for a typical answer, or -1. The first request only warms up (it compiles GPU programs).</summary>
+        static async Task<float> AnswerTime()
+        {
+            try
+            {
+                using var limit = new CancellationTokenSource(60000);
+                await Generate("Hello", 1, limit.Token);
+                var clock = Stopwatch.StartNew();
+                await Generate(string.Concat(Enumerable.Repeat("The neighbors talk about fish, gardens and the weather. ", 25)), 30, limit.Token);
+                return (float)clock.Elapsed.TotalSeconds;
+            }
+            catch (Exception) { return -1; }
         }
 
         static async Task<bool> Healthy()
@@ -79,21 +116,29 @@ namespace WhereIsDave.Investigation
             catch (Exception) { return false; }
         }
 
-        static bool Launch()
+        static bool Launch(string model, string options)
         {
-            string exe = Path.Combine(Folder, "llama", "llama-server.exe");
-            string model = Directory.Exists(Folder) ? Directory.GetFiles(Folder, "*.gguf").FirstOrDefault() : null;
-            if (model == null || !File.Exists(exe)) return false;
+            string exe = Path.Combine(Folder, "llama", "llama-server.exe"), file = Path.Combine(Folder, model);
+            // A clone without Git LFS holds tiny text pointers instead of the real files.
+            if (!Real(exe) || !Real(file)) return false;
             server = Process.Start(new ProcessStartInfo(exe,
-                $"-m \"{model}\" --host 127.0.0.1 --port 18085 -c 4096 -np 1 -ngl 99 --no-webui")
+                $"-m \"{file}\" --host 127.0.0.1 --port 18085 -c 4096 -np 1 --no-webui {options}")
                 { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Folder });
             return server != null;
         }
 
+        static bool Real(string file) => File.Exists(file) && new FileInfo(file).Length > 10000;
+
         static void Stop()
         {
+            session++;
             Ready = false;
-            try { if (server != null && !server.HasExited) server.Kill(); }
+            Kill();
+        }
+
+        static void Kill()
+        {
+            try { if (server != null && !server.HasExited) { server.Kill(); server.WaitForExit(3000); } }
             catch (Exception) { /* already gone */ }
             server = null;
         }

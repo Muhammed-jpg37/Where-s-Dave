@@ -95,7 +95,7 @@ namespace WhereIsDave.Investigation
                 if(cat)
                 {
                     recovery=gameObject.AddComponent<RecoveryLoop>();
-                    recovery.Bind(cat,game,player);
+                    recovery.Bind(cat,game,player,Book);
                     input.BowlPressed+=PlaceBowl;
                 }
             }
@@ -182,7 +182,8 @@ namespace WhereIsDave.Investigation
             var item=Nearest();
             if(item==null || !item.Inspect(this)) return false;
             if(item is NpcWitness) { noticeUntil=0; return true; }
-            notice="+  "+item.Prompt+"     /     TAB";
+            bool earned=item is ClueObject && recovery && recovery.BowlsPerFind>0;
+            notice="+  "+item.Prompt+(earned?"     /     +"+recovery.BowlsPerFind+" bowl":"")+"     /     TAB";
             noticeUntil=Time.unscaledTime+2;
             ParkAudio.Current?.Play(AudioCue.Clue,.6f);
             if(item is ClueObject clue && clue.Definition.bell)ParkAudio.Current?.Play(AudioCue.Collar,.56f);
@@ -223,7 +224,7 @@ namespace WhereIsDave.Investigation
             if(Items==null || !player.enabled) return;
             if(game && game.State!=GameState.Playing)return;
             if(journal){ DrawNotebook(Screen.width,Screen.height); return; }
-            if(game && game.Clock) FieldUI.Hud(game,Book.Clues.Count,Items.Length);
+            if(game && game.Clock) FieldUI.Hud(game,Book.Clues.Count,Items.Length,recovery?recovery.BowlsLeft:-1);
             if(!CanUse) return;
             if(recovery && !string.IsNullOrEmpty(recovery.Prompt)){Banner(recovery.Prompt);return;}
             if (Time.unscaledTime < noticeUntil)

@@ -327,9 +327,26 @@ namespace WhereIsDave.AI
             StartHide();
             if (!TryRoute(position)) return;
             _travelingToHide=true;
-            _hideTravelLeft=8f;
-            _agent.speed=settings.walkSpeed*1.7f;
+            _hideTravelLeft=settings.hideRunLimit;
+            _agent.speed=settings.fleeSpeed;
             _agent.isStopped=false;
+        }
+
+        /// <summary>Starts the day at this stop instead of where the scene placed him.</summary>
+        public bool BeginAt(StopMarker stop)
+        {
+            var filter=new NavMeshQueryFilter { agentTypeID=_agent.agentTypeID,areaMask=NavMesh.AllAreas };
+            if (!stop || !NavMesh.SamplePosition(stop.Position,out var hit,2f,filter) || !_agent.Warp(hit.position)) return false;
+            CurrentStop=stop;
+            _movementAnchor=transform.position;
+            EnterState(DaveState.Activity);
+            return true;
+        }
+
+        /// <summary>Keeps Dave at his stop for longer (reward for a correct guess).</summary>
+        public void StayLonger(float seconds)
+        {
+            if (State==DaveState.Activity) _stateTimeLeft+=seconds;
         }
 
         bool TryRoute(Vector3 point)
@@ -356,7 +373,7 @@ namespace WhereIsDave.AI
             _leader=leader;
             _agent.ResetPath();
             _agent.isStopped=true;
-            _agent.speed=settings.walkSpeed;
+            _agent.speed=settings.followSpeed;
             EnterState(DaveState.Follow);
             return true;
         }
@@ -368,7 +385,7 @@ namespace WhereIsDave.AI
             _headingToExit=false;
             EnterState(DaveState.Shortcut);
             _stateTimeLeft=14;
-            _agent.speed=settings.walkSpeed*1.5f;
+            _agent.speed=settings.fleeSpeed;
             _agent.isStopped=false;
             return true;
         }
@@ -389,8 +406,8 @@ namespace WhereIsDave.AI
         {
             if (!_leader || !_agent.isOnNavMesh) { CancelRecovery(); return; }
             float gap=Vector3.Distance(_leader.position,transform.position);
-            if (gap>7.5f) { CancelRecovery(); return; }
-            if (gap<=1.5f) { _agent.isStopped=true; return; }
+            if (gap>settings.followLostDistance) { CancelRecovery(); return; }
+            if (gap<=settings.followGap) { _agent.isStopped=true; return; }
             if ((_agent.destination-_leader.position).sqrMagnitude>.25f || !_agent.hasPath)
                 if (!TryRoute(_leader.position)) { _agent.isStopped=true; return; }
             _agent.isStopped=false;

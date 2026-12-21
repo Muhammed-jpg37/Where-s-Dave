@@ -2,6 +2,8 @@
 
 **21.12.2026 · Teslim: 22.12.2026** · Hazırlayan: Claude (Opus 5.5), İlhan'ın isteğiyle
 
+> **Durum:** Paket A uygulandı (21.12.2026). Aşağıdaki sayılar düzeltmeden önceki ölçümlerdir.
+
 ## 1. Özet
 
 Oyun teknik olarak sağlam: çökme ve konsol hatası görmedim. Asıl sorun **oynanış dengesi**. Şu an oyun "Dave'i ara" değil, "Dave'i hemen gör, sonra acıkmasını bekle" oyunu.

@@ -39,6 +39,23 @@ namespace WhereIsDave.AI
             Adaptation = new DaveAdaptation(settings);
             cat.Utility.Adaptation = Adaptation;
             cat.ArrivedAtStop+=ClearEscapes;
+            ChooseStart();
+        }
+
+        static int lastStart;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStart()=>lastStart=0;
+
+        /// <summary>A new opening every day: a random stop, far from the player and not yesterday's.</summary>
+        void ChooseStart()
+        {
+            if(!actor)return;
+            var far=StopMarker.Active.Where(s=>s && s.Definition
+                && Vector3.Distance(s.Position,actor.transform.position)>=settings.startMinDistance).OrderBy(s=>s.Definition.mapNumber).ToList();
+            if(far.Count>1)far.RemoveAll(s=>s.Definition.mapNumber==lastStart);
+            if(far.Count==0)return;
+            var stop=far[Random.Range(0,far.Count)];
+            if(cat.BeginAt(stop))lastStart=stop.Definition.mapNumber;
         }
 
         void ClearEscapes(StopMarker stop)=>escapes=0;

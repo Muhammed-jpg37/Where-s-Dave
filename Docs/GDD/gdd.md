@@ -1,6 +1,6 @@
 # Where's Dave? – Game Design Document (living version)
 
-**Version 1.7 (living) · last update 21.12.2026** · Team: Metin Giriniz
+**Version 1.8 (living) · last update 21.12.2026** · Team: Metin Giriniz
 Master copy of the midterm: [`MetinGiriniz_Midterm_GDD_v1.0.pdf`](MetinGiriniz_Midterm_GDD_v1.0.pdf) (3 November 2026, submitted 07.11.2026).
 This file is the **living GDD**: every time the team decides to leave or extend the midterm design, the change is written here in the same task, with a line in the change log below. Places that differ from v1.0 are marked **[v1.1]** or later version tags.
 
@@ -9,6 +9,12 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 ## Change log (vs. midterm GDD v1.0)
 | Date | Section | Change | Why / decided by |
 | :-- | :-- | :-- | :-- |
+| 21.12.2026 | 3, 4, 5.1 | [v1.8] **Food bowls are limited:** 3 a day, +1 for every new clue or witness statement. A bowl stays 45 s and works the whole time. A sign over Dave says whether he is hungry. A correct guess keeps him at the stop 20 s longer | The bot won 10 of 17 days without any evidence; user approved package A of the review |
+| 21.12.2026 | 5.1 | [v1.8] **Hunger:** starts at 0-0.1 (Kaelen fed him in the morning), grows 0.003-0.005 per s, Dave takes a bowl above 0.3 (was 0.5), eating relief 0.01 per s (was 0.02), learned threshold 0.4 (was 0.6) | 27 % of modelled days could not be won |
+| 21.12.2026 | 5.1 | [v1.8] Dave starts each day at a random stop at least 45 m from the player, never yesterday's. He flees at 5 m/s and follows at 3.3 m/s | He always started behind the grocery and could not outrun a walking player |
+| 21.12.2026 | 7 | [v1.8] **Head-high hedges** (2.1 m) line the lane and the gardens, with an opening at every path | Dave was visible 78-89 % of the day |
+| 21.12.2026 | 4, 6 | [v1.8] Kaelen speaks on screen at minute 4 and in the last 60 s. Sir Aleric no longer holds a pistol | Warning was only in the debug overlay; the game has no violence |
+| 21.12.2026 | 10 | [v1.8] The dialogue models (4B, and 1.7B for slow computers) are in the repository (Git LFS) and copied into every build | User decision: free conversation must work on every PC |
 | 21.12.2026 | 5.2, 10 | [v1.7] **Free conversation:** the player can say anything to every neighbor. A larger local model (Qwen3-4B) answers in character and the game starts it by itself. C# still decides every sighting; invented sightings are removed. Without the model, written small talk per character. | User request (İlhan): neighbors did not answer free questions |
 | 21.12.2026 | 6, 7 | [v1.7] **Kaelen is in the level:** she has her own model beside her door and can be talked to. She is no witness. | User found that only her name sign existed |
 | 18.12.2026 | 3 Controls | [v1.6] Right over-the-shoulder camera: 3.2 m radius, 54° vertical FOV, 0.65 m shoulder offset, 1.45 m target height and 12° initial pitch (-15° to 55°). | User requested OTS framing and revised FOV. |
@@ -98,7 +104,7 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 | Look / camera | Mouse | Right over-the-shoulder Cinemachine camera, 3.2 m orbit, 54° vertical FOV, 0.65 m shoulder offset, **start pitch 12°, range -15–55° [v1.6]** |
 | Interact | E | Inspect a clue, talk to a neighbor |
 | Notebook | Tab | Time keeps running while it is open |
-| Place / call with food bowl | F | Only works when Dave is within 6 m |
+| Place / call with food bowl | F | Only works when Dave is within 6 m; 3 bowls a day, +1 per new clue or statement **[v1.8]** |
 | Pause | Esc | Time stops; **Esc again resumes, the mouse cursor is free while paused [v1.1]** (pause menu: Phase 12) |
 
 Gamepad (bonus **[v1.1]**): left stick move, right stick look, left stick press run, South jump, North interact, West bowl, Select notebook, Start pause.
@@ -115,7 +121,7 @@ Values are starting estimates for the first prototype and will be tuned in playt
 | Asking neighbors | The player asks "Have you seen Dave?" or shows a clue; if the clue is relevant, the neighbor gives new information | 4 neighbors, at most 3 answers each | If a neighbor never saw Dave, they say so and point to a nearby neighbor |
 | Notebook | Links clues and statements to Dave's possible stops on the map; picking a stop records the player's guess | 5 stops | Two conflicting statements are shown on the same line; the game does not say which one is true |
 | Accusation / guess | The player goes to a stop and says "he is here"; if Dave is not there, it counts as wrong | At most 3 wrong guesses | The 3rd wrong guess ends the run and Kaelen is sad |
-| Food bowl and calling | F puts a bowl on the ground; if Dave is within 6 m and hungry, he comes to the bowl | Range 6 m, bowl lasts 20 s | A full Dave does not come; **a spooked Dave does not come either [v1.1]**; if the player approaches while running, he hides |
+| Food bowl and calling | F puts a bowl on the ground; if Dave is within 6 m and hungry, he comes to the bowl | Range 6 m, bowl lasts 45 s, 3 a day +1 per find **[v1.8]** | A full Dave does not come; **a spooked Dave does not come either [v1.1]**; if the player approaches while running, he hides |
 | Handing Dave over | With Dave at the bowl, the player gets within 2 m and presses E; Dave follows them to Kaelen's house | Follow distance 1.5 m | If the player moves too fast, Dave stays behind and must be called again |
 
 ## 5. In-game AI design
@@ -135,7 +141,7 @@ Values are starting estimates for the first prototype and will be tuned in playt
 2. **Walk:** Goes to the stop via the NavMesh and leaves tracks on the way (fur, paw prints). **[v1.1]** He takes the *cheapest* cover route, not the shortest one (section 5.1b).
 3. **Activity:** Eats, sleeps or plays at the stop for 20 to 40 s; clue objects appear meanwhile.
 4. **Hide:** ~~If the player runs within 4 m~~ **[v1.1]** When his awareness reaches "spooked" (5.1b), Dave runs to the best hide spot, stays 15 s, peeks, then decides again.
-5. **Go to bowl:** If the player presses F to place a bowl and Dave is hungry (hunger above 0.5), he comes to the bowl.
+5. **Go to bowl:** If the player presses F to place a bowl and Dave is hungry (hunger above 0.3 **[v1.8]**), he comes to the bowl.
 
 Decide starts every cycle; Hide and Go to bowl are triggered by the player's actions.
 
@@ -151,7 +157,7 @@ Decide starts every cycle; Hide and Go to bowl are triggered by the player's act
 
 **[v1.1]** Data: one `SO_Stop_*` asset per stop (`ScriptableObjects/Stops`), placed in the level by a `StopMarker`. Dave's NavMesh agent type "Dave": radius 0.25 m, height 0.5 m, step 0.3 m, slope 40°.
 
-**[v1.1] Movement values (`SO_DaveSettings`):** walk 2 m/s, flee 5 m/s (hide), arrival distance 0.75 m, turn 540 °/s, acceleration 10 m/s², decide 2 s, activity 20–40 s, hide 4 m / 15 s, bowl 6 m / hunger > 0.5, stuck 60 s, random seed 0 (= new route each run).
+**[v1.1] Movement values (`SO_DaveSettings`):** walk 2 m/s, flee 5 m/s (hide), arrival distance 0.75 m, turn 540 °/s, acceleration 10 m/s², decide 2 s, activity 20–40 s, hide 15 s, follow 3.3 m/s, bowl 6 m / hunger > 0.3 **[v1.8]**, stuck 60 s, random seed 0 (= new route each run).
 
 **[v1.1] Implementation:** `DaveBrain` runs the state machine; the stop choice is an `IStopSelector` (Phase 3: random placeholder, Phase 7: Utility AI scoring). A developer overlay shows state, target, time left and remaining path (debug builds only).
 

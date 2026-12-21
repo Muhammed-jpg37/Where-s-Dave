@@ -4,6 +4,13 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 21.12.2026 · Package A (gameplay) and the model in the repository
+
+**Done:** limited bowls, hunger tuning, random start, hedges (`ParkHedges`), flee / follow speeds, hunger sign, Kaelen's warnings, no pistol; `DaveDialogue` in Git LFS with automatic model choice and a build copy step (GDD v1.8).
+**Bot, 16 days in the real park:** 16 won (before 17 of 30), 60-195 s, one bowl each. Honest bot sees Dave first after 15-74 s (before 12 s at most) and has a free line to him 18-75 % of the time, 47 % on average (before 78 %).
+**Verified:** all EditMode and PlayMode tests; both models started by the game in the editor. **Not verified:** a build, a second computer, a human playthrough.
+**Next:** package B (look and story) after the user's approval, then D (delivery, build needs its own approval).
+
 ## 21.12.2026 · Full review, Kaelen, free conversation
 
 **Done:** 46 bot-played park days (`BalanceSimulation`, run by name) and 44,000 modelled days. Report with every finding and a fix for each: `Docs/research/oyun_inceleme_raporu.md` (Turkish). Kaelen has a model beside her door and can be talked to; her sign no longer shows through walls. Free conversation with every neighbor (`LocalDialogue`, `SpeechGuard`, `TalkProfiles`), local model Qwen3-4B started by the game.

@@ -16,7 +16,7 @@ namespace WhereIsDave.Core
             new(37,.18f,25), new(41,.18f,26), new(41,.18f,31), new(46,.18f,32)
         };
         public static readonly Vector3[] HideSpots={new(-21,0,-9),new(20,0,10),new(-23,0,-29),
-            new(35,0,-32),new(-42,0,21),new(45,0,24),new(13,0,7)};
+            new(37.2f,0,-34),new(-44.8f,0,22),new(45,0,24),new(13,0,7)};
         public static readonly Vector3[] ShortcutCenters={new(-19,0,-8),new(20,0,8),new(36,0,23)};
     }
 }

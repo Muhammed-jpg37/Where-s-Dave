@@ -75,6 +75,8 @@ namespace WhereIsDave.Tests
             StringAssert.Contains("photo",hint.Text);
             game.Clock.Advance(10);
             Assert.AreEqual(1,hint.Count);
+            game.Clock.Advance(game.Clock.Remaining-game.Settings.finalWarningSecondsLeft+1);
+            StringAssert.Contains("sun is almost down",hint.Text);
         }
 
         [UnityTest]

@@ -22,20 +22,21 @@ namespace WhereIsDave.AI
         [Min(0.1f)] public float walkSpeed = 2f;
         [Tooltip("Speed when running away to hide (m/s).")]
         [Min(0.1f)] public float fleeSpeed = 5f;
+        [Tooltip("Speed while following the player home (m/s). Just under the player's walk, so walking never loses him.")]
+        [Min(0.1f)] public float followSpeed = 3.3f;
+        [Tooltip("Dave stops this close behind the player, and gives up when the player gets this far ahead (m).")]
+        [Min(0.1f)] public float followGap = 1.5f;
+        [Min(1f)] public float followLostDistance = 7.5f;
         [Min(1f)] public float angularSpeed = 540f;
         [Min(0.1f)] public float acceleration = 10f;
         [Tooltip("Dave counts as arrived when this close to the stop (m).")]
         [Min(0.05f)] public float arrivalDistance = 0.75f;
 
         [Header("Player reactions (used from Phase 10)")]
-        [Tooltip("Dave hides if the player runs within this distance (GDD: 4 m).")]
-        [Min(0f)] public float hideTriggerDistance = 4f;
         [Tooltip("Dave stays hidden this long, then decides again (GDD: 15 s).")]
         [Min(0f)] public float hideDuration = 15f;
-        [Tooltip("Dave comes to the bowl only when hunger is above this (GDD: 0.5).")]
-        [Range(0f, 1f)] public float bowlHungerThreshold = 0.5f;
-        [Tooltip("The bowl works only if Dave is within this distance (GDD: 6 m).")]
-        [Min(0f)] public float bowlRange = 6f;
+        [Tooltip("Longest run to a hiding place before he hides where he is (s).")]
+        [Min(1f)] public float hideRunLimit = 8f;
 
         [Header("Fallbacks (used from Phase 11)")]
         [Tooltip("If Dave does not move for this long he is forced to sleep (GDD: 60 s).")]
@@ -46,8 +47,11 @@ namespace WhereIsDave.AI
         [Header("Utility and investigation")]
         public GameObject pawModel, furModel;
         public Vector2 initialNeeds = new Vector2(.2f,.6f);
+        [Tooltip("Kaelen fed him in the morning: hunger starts low and grows faster than the other needs.")]
+        public Vector2 initialHunger = new Vector2(0f,.1f);
+        public Vector2 hungerGrowthPerSecond = new Vector2(.003f,.005f);
         public Vector2 growthPerSecond = new Vector2(.002f,.004f);
-        [Min(0)] public float reliefPerSecond=.02f;
+        [Min(0)] public float reliefPerSecond=.01f;
         [Min(0)] public float distancePenalty=.02f;
         [Min(0)] public float noiseMax=.1f;
         public float minimumScore=.2f;

@@ -38,7 +38,7 @@ namespace WhereIsDave.UI
             int seconds=Mathf.Max(0,Mathf.CeilToInt(time));
             return $"{seconds/60:00}:{seconds%60:00}";
         }
-        public static void Hud(GameManager game,int clues,int total)
+        public static void Hud(GameManager game,int clues,int total,int bowls)
         {
             int width=Mathf.Min(214,Screen.width/3);
             float top=Debug.isDebugBuild?104:16;
@@ -56,6 +56,12 @@ namespace WhereIsDave.UI
                 Fill(new(x,y-4,4,4),color);
                 Fill(new(x+6,y-8,4,4),color);
                 Fill(new(x+13,y-4,4,4),color);
+            }
+            if(bowls>=0)
+            {
+                var plate=new Rect(16,top+74,width,37);
+                Fill(plate,Paper);
+                GUI.Label(new(plate.x+12,plate.y+6,width-24,26),"F   Food bowls   "+bowls,ink);
             }
             GUI.Label(new(right.x+12,top+7,width-24,26),"SUNSET   "+TimeLabel(game.Clock.Remaining),ink);
             Fill(new(right.x+12,top+45,width-24,5),new Color(.76f,.69f,.59f));

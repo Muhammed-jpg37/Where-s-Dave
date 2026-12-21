@@ -29,6 +29,8 @@ namespace WhereIsDave.Investigation
         public IReadOnlyCollection<string> Profiles => profiles;
         public int Day {get;private set;}=1;
         public int EvidenceToday {get;private set;}
+        /// <summary>New clues and statements today (tracks do not count): each one earns a bowl.</summary>
+        public int FindsToday {get;private set;}
         public event Action Changed;
 
         public Notebook ForNextDay()
@@ -50,6 +52,7 @@ namespace WhereIsDave.Investigation
         {
             if (!clue || string.IsNullOrEmpty(clue.id) || !ids.Add(clue.id)) return false;
             EvidenceToday++;
+            FindsToday++;
             entries.Add(new Entry(clue,time,position,place));
             Changed?.Invoke();
             return true;
@@ -62,6 +65,7 @@ namespace WhereIsDave.Investigation
         public void AddStatement(string witness,string stop,string text,float time)
         {
             EvidenceToday++;
+            FindsToday++;
             profiles.Add(witness);
             statements.Add((witness,stop,text,time,Day));
             Changed?.Invoke();
@@ -80,7 +84,7 @@ namespace WhereIsDave.Investigation
         }
         public void Clear()
         {
-            LastTrack=null; EvidenceToday=0; profiles.Clear(); observations.Clear(); ids.Clear(); entries.Clear(); statements.Clear(); guesses.Clear();
+            LastTrack=null; EvidenceToday=FindsToday=0; profiles.Clear(); observations.Clear(); ids.Clear(); entries.Clear(); statements.Clear(); guesses.Clear();
             Changed?.Invoke();
         }
     }

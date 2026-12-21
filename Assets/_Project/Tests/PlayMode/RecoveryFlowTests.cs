@@ -40,7 +40,7 @@ namespace WhereIsDave.Tests
             var cat=Object.FindAnyObjectByType<DaveBrain>();
             var settings=Object.Instantiate(cat.Settings);
             settings.decideDuration=100;
-            settings.initialNeeds=Vector2.one;
+            settings.initialNeeds=Vector2.one; settings.initialHunger=Vector2.one;
             cat.Configure(settings);
             var home=LevelAnchor.Find(LevelAnchorType.KaelenDoor).transform.position;
             Move(actor.transform,home+Vector3.forward*2.8f);

@@ -19,9 +19,9 @@ namespace WhereIsDave.AI
         {
             settings=config;
             float Draw(Vector2 range) => Mathf.Lerp(range.x,range.y,(float)random.NextDouble());
-            NeedWeights Four(Vector2 r) => new(Draw(r),Draw(r),Draw(r),Draw(r));
-            Needs=Four(settings.initialNeeds);
-            growth=Four(settings.growthPerSecond);
+            NeedWeights Four(Vector2 hunger,Vector2 r) => new(Draw(hunger),Draw(r),Draw(r),Draw(r));
+            Needs=Four(settings.initialHunger,settings.initialNeeds);
+            growth=Four(settings.hungerGrowthPerSecond,settings.growthPerSecond);
         }
 
         public void Tick(float dt, DaveActivity? activity)

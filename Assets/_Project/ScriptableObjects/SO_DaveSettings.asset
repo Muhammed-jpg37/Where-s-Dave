@@ -20,16 +20,15 @@ MonoBehaviour:
   angularSpeed: 540
   acceleration: 10
   arrivalDistance: 0.75
-  hideTriggerDistance: 4
   hideDuration: 15
-  bowlHungerThreshold: 0.5
-  bowlRange: 6
   stuckTimeout: 60
   pawModel: {fileID: 5133264371119483593, guid: feeb72e17686432478b5b9cef9ed7d69, type: 3}
   furModel: {fileID: 5525178702936340052, guid: 65ee3583d1dfdad4ea1f1756db349edc, type: 3}
   initialNeeds: {x: 0.2, y: 0.6}
+  initialHunger: {x: 0, y: 0.1}
+  hungerGrowthPerSecond: {x: 0.003, y: 0.005}
   growthPerSecond: {x: 0.002, y: 0.004}
-  reliefPerSecond: 0.02
+  reliefPerSecond: 0.01
   distancePenalty: 0.02
   noiseMax: 0.1
   minimumScore: 0.2

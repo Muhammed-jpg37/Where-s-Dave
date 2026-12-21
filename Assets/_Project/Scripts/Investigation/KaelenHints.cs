@@ -23,16 +23,29 @@ namespace WhereIsDave.Investigation
             input=GetComponent<PlayerInputReader>();
             player=GetComponent<PlayerController>();
             game.MidDayWarning+=Midday;
+            game.FinalWarning+=Final;
         }
 
         void OnDestroy()
         {
-            if(game)game.MidDayWarning-=Midday;
+            if(!game)return;
+            game.MidDayWarning-=Midday;
+            game.FinalWarning-=Final;
         }
 
         void Midday()
         {
             if(book.EvidenceToday==0)OfferHint();
+            else Show("Half the day is gone, dear. Compare your notes and guess where he is.");
+        }
+
+        void Final()=>Show("The sun is almost down! Please, bring Dave home now.");
+
+        void Show(string text)
+        {
+            Text=text;
+            showUntil=Time.time+12;
+            nextReminder=Time.time+45;
         }
 
         public void OfferHint()
@@ -40,13 +53,11 @@ namespace WhereIsDave.Investigation
             if(!game || !game.Settings || !game.Clock || game.State!=GameState.Playing
                 || !game.Clock.Running || Time.time<nextReminder)return;
             if(game.Clock.Remaining<=0)return;
-            Text=book.Clues.Count==0
+            Show(book.Clues.Count==0
                 ? "Start by my front door. There is a photo worth looking at."
                 : book.Statements.Count==0
                     ? "Try Bram behind the grocery. Bring a clue when you talk to Sir Aleric."
-                    : "Check Field notes. Compare a witness's place and time with the latest trail.";
-            showUntil=Time.time+12;
-            nextReminder=Time.time+45;
+                    : "Check Field notes. Compare a witness's place and time with the latest trail.");
             Count++;
         }
 

@@ -3,10 +3,11 @@
 **Rewritten 21.12.2026 (GDD v1.7).** The player can say anything to the four witnesses and Kaelen, and they answer in character. The earlier version (17.12.2026) could only pick one of a dozen fixed sentences.
 
 ## Running it
-- `./Tools/Start-DaveModel.ps1` downloads the model once (about 2.5 GB) into `DaveDialogue/` (git-ignored). For a build: `./Tools/Start-DaveModel.ps1 -Target "<folder of the exe>"`.
+- `DaveDialogue/` (3.5 GB, Git LFS) is part of the repository. If a clone only has pointers: `./Tools/Start-DaveModel.ps1` (runs `git lfs pull`). A GitHub ZIP download does not contain the models. `DialogueBuildStep` copies the folder next to the exe after every build.
 - The game finds that folder next to the exe (in the editor: the project root), starts the server hidden and stops it on quit. It listens on 127.0.0.1:18085 only. No cloud, no key, no cost.
-- Model: Qwen3-4B Q4_K_M (Apache 2.0). Server: llama.cpp b13413, Vulkan build (any modern GPU, falls back to the CPU).
-- Without the folder everything still works: written lines from `Resources/SO_TalkProfiles`.
+- Models: Qwen3-4B Q4_K_M in two parts, and Qwen3-1.7B Q4_K_M (Apache 2.0). Server: llama.cpp b13413 with Vulkan (falls back to the CPU) and the Visual C++ runtime files.
+- The game picks the model: 4B first; less than 7 GB memory, a crash, or a test answer slower than 7 s means 1.7B, at last without the GPU. Measured with 4 CPU threads and no GPU: 4B 3-7 s, 1.7B 1-3 s per answer.
+- Windows x64 only. Without the folder everything still works: written lines from `Resources/SO_TalkProfiles`.
 
 ## Who decides what
 | Part | Decided by |

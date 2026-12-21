@@ -25,8 +25,8 @@ MonoBehaviour:
   alert: 0.6
   spooked: 1
   bowlRange: 6
-  bowlLifetime: 20
-  bowlHunger: 0.5
+  bowlLifetime: 45
+  bowlHunger: 0.3
   guessRadius: 3
   inviteRadius: 2
   deliveryRadius: 2.5

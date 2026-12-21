@@ -27,6 +27,11 @@ namespace WhereIsDave.Tests
             var witnesses=Object.FindObjectsByType<NpcWitness>(FindObjectsSortMode.None);
             Assert.AreEqual(5,witnesses.Length,"Four witnesses and Kaelen at her door.");
             Assert.IsNotNull(GameObject.Find("Kaelen").GetComponentInChildren<Animator>(),"Kaelen needs her own model.");
+            var first=cat.CurrentStop;
+            Assert.IsNotNull(first,"Dave starts the day at a stop.");
+            Assert.GreaterOrEqual(Vector3.Distance(first.Position,actor.transform.position),44f,"Dave must not start next to the player.");
+            Assert.IsTrue(cat.BeginAt(StopMarker.Active.Single(s=>s.Definition.mapNumber==1)));
+            yield return null;
             Assert.Greater(witnesses.Single(w=>w.Memory.Who==Neighbor.Bram).Memory.Entries.Count,0,
                 "The grocery stop decal must not block Bram's view at the start of the day.");
             Assert.AreEqual(5,StopMarker.Active.Count);
@@ -55,6 +60,39 @@ namespace WhereIsDave.Tests
         }
 
         [UnityTest]
+        public IEnumerator BowlsAreLimitedEarnedByEvidenceAndKeepWorking()
+        {
+            yield return SceneManager.LoadSceneAsync(ParkLayout.SceneName);
+            yield return null;
+            var cat=Object.FindAnyObjectByType<DaveBrain>();
+            var actor=Object.FindAnyObjectByType<Interactor>();
+            var loop=actor.GetComponent<RecoveryLoop>();
+            Assert.AreEqual(3,loop.BowlsLeft);
+            actor.Book.AddWitness("t1","Bram","Park bench","I saw Dave.",1);
+            Assert.AreEqual(4,loop.BowlsLeft);
+            actor.Book.AddWitness("t1","Bram","Park bench","I saw Dave.",1);
+            Assert.AreEqual(4,loop.BowlsLeft,"The same statement earns only once.");
+
+            var settings=Object.Instantiate(cat.Settings);
+            settings.initialNeeds=new Vector2(.28f,.28f); settings.initialHunger=new Vector2(.28f,.28f);
+            settings.hungerGrowthPerSecond=new Vector2(.02f,.02f);
+            settings.decideDuration=100;
+            cat.Configure(settings);
+            Move(actor.transform,ParkLayout.Home+Vector3.back*2.8f);
+            actor.transform.rotation=Quaternion.LookRotation(Vector3.back);
+            var filter=new NavMeshQueryFilter{agentTypeID=cat.Agent.agentTypeID,areaMask=cat.Agent.areaMask};
+            Assert.IsTrue(NavMesh.SamplePosition(ParkLayout.Home+Vector3.back*5,out var hit,1,filter));
+            Assert.IsTrue(cat.Agent.Warp(hit.position));
+            Assert.IsTrue(loop.PlaceBowl());
+            Assert.AreEqual(3,loop.BowlsLeft);
+            Assert.AreNotEqual(DaveState.GoToBowl,cat.State,"Dave is not hungry yet.");
+            float until=Time.time+10;
+            while(!cat.AtBowl && Time.time<until)yield return null;
+            Assert.IsTrue(cat.AtBowl,"The bowl must still work when Dave gets hungry later.");
+            Object.Destroy(settings);
+        }
+
+        [UnityTest]
         public IEnumerator ParkCanDeliverDaveToKaelen()
         {
             yield return SceneManager.LoadSceneAsync(ParkLayout.SceneName);
@@ -63,7 +101,7 @@ namespace WhereIsDave.Tests
             var actor=Object.FindAnyObjectByType<Interactor>();
             var recovery=actor.GetComponent<RecoveryLoop>();
             var settings=Object.Instantiate(cat.Settings);
-            settings.initialNeeds=Vector2.one;
+            settings.initialNeeds=Vector2.one; settings.initialHunger=Vector2.one;
             settings.decideDuration=100;
             cat.Configure(settings);
             var home=ParkLayout.Home;

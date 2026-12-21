@@ -39,7 +39,7 @@ namespace WhereIsDave.Tests
             learning.RecordBowl();
             Assert.AreEqual(1, learning.BonusEscapes);
             Assert.AreEqual(.8f, learning.EscapeCooldownMultiplier);
-            Assert.AreEqual(.6f, learning.BowlHunger(.5f));
+            Assert.AreEqual(settings.learnedBowlHunger, learning.BowlHunger(.3f));
             learning.RecordChase();
             learning.RecordBowl();
             Assert.AreEqual(2, learning.SuccessfulChases);

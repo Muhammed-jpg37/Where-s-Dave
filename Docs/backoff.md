@@ -1,6 +1,6 @@
 # WHERE'S DAVE? · Session Handoff (backoff.md)
 
-> **LATEST (21.12.2026):** read `Docs/research/oyun_inceleme_raporu.md` first. It lists every known problem with its fix, in packages A to D; the user must approve before they are built. Done already: Kaelen's model, free conversation (`Docs/LLM_RULES.md`). The build of 18.12 predates both. Commit to `main`, never push (the user pushes), no new build without approval.
+> **LATEST (21.12.2026):** `Docs/research/oyun_inceleme_raporu.md` lists every known problem with its fix. The user approved A, B and D, **one package per turn: report after each and wait for approval**. Package A is done (GDD v1.8); next is B, then D. `DaveDialogue/` is in Git LFS (3.5 GB). The build of 18.12 is outdated. Commit to `main`, never push (the user pushes), no new build without approval.
 
 ## 18.12.2026 - Phase 17 Windows build delivered
 

@@ -48,3 +48,8 @@ Phase 16 also uses the Casual_Hoodie model for the player, with the same CC0 cha
 ## Kaelen · 21 December 2026
 
 Kaelen uses the "Formal" character from Quaternius [Ultimate Modular Women](https://quaternius.com/packs/ultimatemodularwomen.html), CC0 1.0, via the [FreeModels distribution](https://github.com/agentkaerf/FreeModels). Dress and hair were recolored; bun, glasses and apron are Unity primitives added by `KaelenBuilder`.
+
+## Dialogue package · 21 December 2026
+
+- Qwen3-4B Q4_K_M (Qwen, split into two files) and Qwen3-1.7B Q4_K_M (Qwen, quantized by [Unsloth](https://huggingface.co/unsloth/Qwen3-1.7B-GGUF)), Apache 2.0. License text in `DaveDialogue/`.
+- llama.cpp b13413 (MIT), LLVM OpenMP runtime (license file included), Microsoft Visual C++ runtime (redistributable files).

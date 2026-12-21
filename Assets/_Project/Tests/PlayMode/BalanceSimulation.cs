@@ -112,6 +112,7 @@ namespace WhereIsDave.Tests
 
             int leg = 0, bowls = 0, notHungry = 0, spooked = 0, tooFar = 0, stuck = 0, seenTicks = 0, ticks = 0, hungry = 0;
             float firstSeen = -1, maxHunger = 0, nextPath = 0, nextTalk = 0, stillSince = 0, sidestepUntil = 0, retryBowl = 0, lastSeen = -99;
+            StopMarker guessed = null;
             var path = new NavMeshPath();
             var goalPath = new List<Vector3>();
             Vector3 anchor = player.transform.position, side = Vector3.zero, lastKnown = Vector3.zero;
@@ -147,7 +148,7 @@ namespace WhereIsDave.Tests
                     goal = lastKnown;
                     stopAt = 4.5f;
                     run = gap > 13f;
-                    if (gap <= 5.5f && clear && !loop.HasBowl && now >= retryBowl && cat.State != DaveState.Hide && loop.PlaceBowl())
+                    if (gap <= 5.5f && clear && !loop.HasBowl && now >= retryBowl && cat.State != DaveState.Hide && (loop.DaveHungry || policy == "naive") && loop.PlaceBowl())
                     {
                         bowls++;
                         retryBowl = now + 1f;
@@ -161,6 +162,12 @@ namespace WhereIsDave.Tests
                     goal = tour[leg % tour.Count];
                     run = true;
                     if (Flat(goal - me).magnitude < 1.2f) leg++;
+                }
+
+                if (policy == "honest" && cat.State == DaveState.Activity && sees && cat.CurrentStop && loop.CanGuess(cat.CurrentStop) && guessed != cat.CurrentStop)
+                {
+                    guessed = cat.CurrentStop;
+                    loop.Guess(guessed, actor.Book, actor.Elapsed);
                 }
 
                 if (now >= nextTalk && cat.State != DaveState.Follow && !cat.AtBowl)

@@ -13,8 +13,9 @@ namespace WhereIsDave.Tests
             var settings=ScriptableObject.CreateInstance<DaveSettings>();
             try
             {
-                settings.initialNeeds=Vector2.one*.5f;
+                settings.initialNeeds=Vector2.one*.5f; settings.initialHunger=Vector2.one*.5f;
                 settings.growthPerSecond=Vector2.one*.003f;
+                settings.reliefPerSecond=.02f;
                 var u=new DaveUtility(settings,new System.Random(12));
                 Assert.AreEqual(.35f,u.Score(new NeedWeights(1,0,0,0),10,.5f),.0001f);
                 u.Tick(10,DaveActivity.Eat);

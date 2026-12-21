@@ -144,6 +144,7 @@ namespace WhereIsDave.EditorTools
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
+            ParkHedges.Build();
         }
     }
 }

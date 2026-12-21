@@ -63,7 +63,7 @@ namespace WhereIsDave.Tests
             var loop = actor.GetComponent<RecoveryLoop>();
             var director = cat.GetComponent<DaveDirector>();
             var settings = Object.Instantiate(cat.Settings);
-            settings.initialNeeds = Vector2.one;
+            settings.initialNeeds = Vector2.one; settings.initialHunger = Vector2.one;
             settings.decideDuration = 100f;
             var home = ParkLayout.Home;
             var filter = new NavMeshQueryFilter { agentTypeID = cat.Agent.agentTypeID, areaMask = cat.Agent.areaMask };
@@ -75,7 +75,7 @@ namespace WhereIsDave.Tests
                 Assert.IsTrue(loop.PlaceBowl());
                 Assert.AreNotEqual(DaveState.GoToBowl, cat.State);
                 Time.timeScale = 8f;
-                float expiry = Time.time + 23f;
+                float expiry = Time.time + 48f;
                 while (loop.HasBowl && Time.time < expiry) yield return null;
                 Assert.IsFalse(loop.HasBowl);
                 Assert.AreEqual(0, director.Adaptation.SuccessfulBowls);
@@ -92,12 +92,14 @@ namespace WhereIsDave.Tests
                     Assert.AreEqual(attempt + 1, director.Adaptation.SuccessfulBowls);
                     if (attempt == 0)
                     {
-                        expiry = Time.time + 23f;
+                        expiry = Time.time + 48f;
                         while (loop.HasBowl && Time.time < expiry) yield return null;
                         Assert.IsFalse(loop.HasBowl);
                     }
                 }
-                Assert.AreEqual(.6f, director.Adaptation.BowlHunger(.5f));
+                Assert.AreEqual(.4f, director.Adaptation.BowlHunger(.3f));
+                Assert.AreEqual(0, loop.BowlsLeft, "Three bowls a day.");
+                Assert.IsFalse(loop.PlaceBowl());
             }
             finally
             {

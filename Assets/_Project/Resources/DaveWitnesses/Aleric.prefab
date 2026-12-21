@@ -57,7 +57,8 @@ PrefabInstance:
       value: Aleric
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4908900125230597291, guid: 549adf2c029549649ada1f2bdae1c7f8, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: -4161369568681901532, guid: 549adf2c029549649ada1f2bdae1c7f8, type: 3}
