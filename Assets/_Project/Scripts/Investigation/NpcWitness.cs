@@ -35,7 +35,7 @@ namespace WhereIsDave.Investigation
             if(Entries.Count==0) return ("empty",null,"I haven't seen him today. Try another neighbor.");
             var e=Entries[^1];
             string cat=Who==Neighbor.Wren?"Cinnamon":"Dave";
-            string detail=Who==Neighbor.Bram?".":$" at {e.seconds/60:00}:{e.seconds%60:00}, {e.action}.";
+            string detail=Who==Neighbor.Bram?".":$" at {DayTime.Label(e.seconds)}, {e.action}.";
             string where=e.place switch
             {
                 "Behind the grocery"=>"behind the grocery",
@@ -156,7 +156,7 @@ namespace WhereIsDave.Investigation
                 Spawn(Neighbor.Wren,34,-37,-90,"CE5833");
                 Spawn(Neighbor.Aleric,43,24,-45,"355280");
                 Spawn(Neighbor.Isolde,-39,18,65,"984572");
-                Spawn(Neighbor.Kaelen,ParkLayout.Kaelen.x,ParkLayout.Kaelen.z,170,"C95F7B");
+                Spawn(Neighbor.Kaelen,ParkLayout.Kaelen.x,ParkLayout.Kaelen.z,205,"C95F7B");
             }
             else if(gym)
             {

@@ -50,8 +50,14 @@ namespace WhereIsDave.EditorTools
         [MenuItem("Tools/Where's Dave/Build Park Hedges")]
         public static void Build()
         {
-            var scene = EditorSceneManager.OpenScene(ScenePath);
-            var level = GameObject.Find("Park Neighborhood").transform;
+            EditorSceneManager.OpenScene(ScenePath);
+            Rebuild(GameObject.Find("Park Neighborhood").transform);
+        }
+
+        /// <summary>Hedges, NavMesh and save for the open park scene (also the last step of ParkDecor).</summary>
+        internal static void Rebuild(Transform level)
+        {
+            var scene = level.gameObject.scene;
             var old = level.Find("Hedges");
             if (old) Object.DestroyImmediate(old.gameObject);
             var root = new GameObject("Hedges").transform;

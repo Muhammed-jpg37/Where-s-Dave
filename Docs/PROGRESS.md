@@ -4,6 +4,13 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 21.12.2026 · Package B (look and story)
+
+**Done:** opening talk, first-day tips, kittens, ending scene and loss texts (`SO_Story`, `StoryIntro`, `TutorialTips`, `KittenNest`, `Reunion`); day clock 09:00-19:00 (`DayTime`); scaled HUD, notebook and dialogue with menu buttons (`FieldUI`); Kaelen's house turned to the lane, name boards, fences, flowers, lamps and props (`ParkDecor`, `ParkKittens`, `LowPolyShape`); Bram, Aleric and Wren dressed (`NeighborLooks`) (GDD v1.9).
+**Verified:** EditMode 56/56 and PlayMode 42/42 (3 new story tests). Looked at in the running editor: menu, opening, tips, clue and map pages, dialogue, ending and sunset screens. Bot won 10 of 10 days in the new layout (78-201 s, Dave in view 48 % of the time, about the same as package A).
+**Not verified:** a build, a 4K screen, a human keyboard playthrough.
+**Next:** package D (delivery) after the user's approval; the build needs its own approval.
+
 ## 21.12.2026 · Package A (gameplay) and the model in the repository
 
 **Done:** limited bowls, hunger tuning, random start, hedges (`ParkHedges`), flee / follow speeds, hunger sign, Kaelen's warnings, no pistol; `DaveDialogue` in Git LFS with automatic model choice and a build copy step (GDD v1.8).

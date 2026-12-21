@@ -127,7 +127,7 @@ namespace WhereIsDave.EditorTools
             }
             Anchor(LevelAnchorType.PlayerStart,ParkLayout.Start);
             Anchor(LevelAnchorType.KaelenDoor,ParkLayout.Home);
-            PlayerRigBuilder.PlaceRig(scene,ParkLayout.Start+Vector3.up*.1f,90);
+            PlayerRigBuilder.PlaceRig(scene,ParkLayout.Start+Vector3.up*.1f,20);
             var overhead=GameObject.Find("Prototype overhead").GetComponent<Camera>();
             overhead.enabled=false;
             overhead.tag="Untagged";
@@ -144,7 +144,7 @@ namespace WhereIsDave.EditorTools
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
-            ParkHedges.Build();
+            ParkDecor.Build(); // also builds the hedges
         }
     }
 }

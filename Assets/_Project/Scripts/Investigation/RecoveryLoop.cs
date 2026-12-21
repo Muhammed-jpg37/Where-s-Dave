@@ -3,6 +3,7 @@ using UnityEngine;
 using WhereIsDave.AI;
 using WhereIsDave.Core;
 using WhereIsDave.Player;
+using WhereIsDave.UI;
 
 namespace WhereIsDave.Investigation
 {
@@ -51,7 +52,7 @@ namespace WhereIsDave.Investigation
             Senses=new DaveSenses(cat,player,settings,gym);
         }
         float Distance(Vector3 point)=>Vector3.Distance(transform.position,point);
-        public void Say(string text){Notice=text;noticeUntil=Time.time+3f;}
+        public void Say(string text,float seconds=3f){Notice=text;noticeUntil=Time.time+seconds;}
         public bool CanGuess(StopMarker stop)=>stop && Distance(stop.Position)<=settings.guessRadius;
         public bool Guess(StopMarker stop,Notebook book,float elapsed)
         {
@@ -120,15 +121,8 @@ namespace WhereIsDave.Investigation
             if(input && (input.InDialogue || input.InNotebook))return;
             Vector3 head=cat.transform.position+Vector3.up*.35f;
             if(Distance(cat.transform.position)>settings.hungerSignRange || !Senses.Clear(view.transform.position,head))return;
-            var point=view.WorldToScreenPoint(cat.transform.position+Vector3.up*.95f);
-            if(point.z<=0)return;
             bool hungry=DaveHungry;
-            string text=hungry?"HUNGRY":"Not hungry";
-            var area=new Rect(point.x-48,Screen.height-point.y-44,96,24);
-            WhereIsDave.UI.FieldUI.Fill(area,hungry?WhereIsDave.UI.FieldUI.Gold:WhereIsDave.UI.FieldUI.Paper);
-            var style=WhereIsDave.UI.FieldUI.Label(14,WhereIsDave.UI.FieldUI.Ink,hungry);
-            style.alignment=TextAnchor.MiddleCenter;
-            GUI.Label(area,text,style);
+            FieldUI.WorldTag(view,cat.transform.position+Vector3.up*.65f,58,hungry?"HUNGRY":"Not hungry",hungry?FieldUI.Gold:FieldUI.Paper,hungry);
         }
 
         public bool Invite()

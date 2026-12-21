@@ -43,8 +43,8 @@ namespace WhereIsDave.Tests
             try
             {
                 var motor=actor.GetComponent<CharacterController>();
-                yield return Walk(motor,new Vector3(-51.8f,0,-13));
-                yield return Walk(motor,new Vector3(-51.8f,0,.8f));
+                yield return Walk(motor,new Vector3(-49.3f,0,-6.5f));
+                yield return Walk(motor,ParkLayout.Clues[0]+new Vector3(.4f,0,-.8f));
                 Physics.SyncTransforms();
                 Assert.IsTrue(actor.TryInspect(),"Could not walk to Kaelen's photo and inspect it.");
                 Assert.AreEqual(1,actor.Book.Clues.Count);

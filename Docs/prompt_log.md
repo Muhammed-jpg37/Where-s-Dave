@@ -77,3 +77,7 @@ User prompt (short): "oyunu baştan aşağıya incele, bir sürü kez simüle et
 ## 21.12.2026 · Package A and the shipped model (Claude, Opus 5.5)
 
 User prompt (short): "tüm önerilerinin çözümünü sırayla uygula; modeli depoya da ekle ve oyuna göm, her pc'de çalışsın; her paketten sonra rapor ver ve onay al". Claude wrote the bowl rules, hunger tuning (checked with the simulation bot), ParkHedges, DialogueBuildStep, model selection in LocalDialogue and the tests. Human review pending.
+
+## 21.12.2026 · Package B, look and story (Claude, Opus 5.5)
+
+User prompt (short): "Paket B'ye başla". Claude wrote the story texts from the GDD (opening, tips, ending, loss texts), the intro, tips, kitten and reunion scripts, the day clock, the shared UI style, and the editor builders for the park props and the neighbors' looks, and turned Kaelen's house. Human review pending.

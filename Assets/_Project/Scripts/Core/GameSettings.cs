@@ -13,6 +13,9 @@ namespace WhereIsDave.Core
         [Header("Day (GDD: 480 s)")]
         [Tooltip("Length of one in-game day in real seconds; the run is lost when it runs out.")]
         [Min(1f)] public float dayLengthSeconds = 480f;
+        [Tooltip("The day on the clock: search starts at the first hour, the sun sets at the second.")]
+        [Range(0, 24)] public float dayStartHour = 9f;
+        [Range(0, 24)] public float sunsetHour = 19f;
         [Tooltip("Kaelen's first warning, seconds after the day starts (GDD: minute 4).")]
         [Min(0f)] public float midDayWarningAt = 240f;
         [Tooltip("Kaelen's last warning when this many seconds are left (GDD: last 60 s).")]

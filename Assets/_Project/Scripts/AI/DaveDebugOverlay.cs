@@ -5,7 +5,7 @@ namespace WhereIsDave.AI
 {
     /// <summary>
     /// Developer overlay for Dave (editor and development builds only): state, target, timer,
-    /// remaining path. Needs are shown from Phase 7. Toggle with the "Show" field on the component.
+    /// remaining path. Needs are shown from Phase 7. F1 shows it together with GameDebugOverlay.
     /// </summary>
     [RequireComponent(typeof(DaveBrain))]
     public class DaveDebugOverlay : MonoBehaviour
@@ -21,7 +21,7 @@ namespace WhereIsDave.AI
         void OnGUI()
         {
             // Debug builds only (the editor counts as one); release builds never draw it.
-            if (!show || _brain == null || !Debug.isDebugBuild) return;
+            if (!show || _brain == null || !WhereIsDave.Core.GameDebugOverlay.Visible) return;
             _style ??= new GUIStyle(GUI.skin.box) { alignment = TextAnchor.UpperLeft, fontSize = 13, richText = true };
 
             var agent = _brain.Agent;

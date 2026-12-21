@@ -2,7 +2,7 @@
 
 **21.12.2026 · Teslim: 22.12.2026** · Hazırlayan: Claude (Opus 5.5), İlhan'ın isteğiyle
 
-> **Durum:** Paket A uygulandı (21.12.2026). Aşağıdaki sayılar düzeltmeden önceki ölçümlerdir.
+> **Durum:** Paket A ve B uygulandı (21.12.2026). Aşağıdaki sayılar düzeltmeden önceki ölçümlerdir.
 
 ## 1. Özet
 

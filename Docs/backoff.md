@@ -1,6 +1,6 @@
 # WHERE'S DAVE? · Session Handoff (backoff.md)
 
-> **LATEST (21.12.2026):** `Docs/research/oyun_inceleme_raporu.md` lists every known problem with its fix. The user approved A, B and D, **one package per turn: report after each and wait for approval**. Package A is done (GDD v1.8); next is B, then D. `DaveDialogue/` is in Git LFS (3.5 GB). The build of 18.12 is outdated. Commit to `main`, never push (the user pushes), no new build without approval.
+> **LATEST (21.12.2026):** `Docs/research/oyun_inceleme_raporu.md` lists every known problem with its fix. The user approved A, B and D, **one package per turn: report after each and wait for approval**. Packages A (GDD v1.8) and B (GDD v1.9) are done; next is D (delivery). Park props: `Tools > Where's Dave > Build Park Decor` (also rebuilds hedges and NavMesh). F1 shows the developer overlays. `DaveDialogue/` is in Git LFS (3.5 GB). The build of 18.12 is outdated. Commit to `main`, never push (the user pushes), no new build without approval.
 
 ## 18.12.2026 - Phase 17 Windows build delivered
 

@@ -53,3 +53,7 @@ Kaelen uses the "Formal" character from Quaternius [Ultimate Modular Women](http
 
 - Qwen3-4B Q4_K_M (Qwen, split into two files) and Qwen3-1.7B Q4_K_M (Qwen, quantized by [Unsloth](https://huggingface.co/unsloth/Qwen3-1.7B-GGUF)), Apache 2.0. License text in `DaveDialogue/`.
 - llama.cpp b13413 (MIT), LLVM OpenMP runtime (license file included), Microsoft Visual C++ runtime (redistributable files).
+
+## Park props · 21 December 2026
+
+Fences, flowers, grass, lamps, benches, mailboxes, crates, name boards, bicycle, tea table, kittens and the neighbors' aprons, mustaches and sleeves are built from Unity primitives by our own editor scripts (`ParkDecor`, `ParkKittens`, `NeighborLooks`, written with Claude). No external asset was added.

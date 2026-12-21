@@ -6,12 +6,14 @@ namespace WhereIsDave.Core
     public static class ParkLayout
     {
         public const string SceneName="ParkNeighborhoodPrototype";
-        public static readonly Vector3 Start=new(-50,0,-15);
-        public static readonly Vector3 Home=new(-51,0,1);
+        public static readonly Vector3 Start=new(-49.1f,0,-9.5f);
+        public static readonly Vector3 Home=new(-48.4f,0,-2.6f);
+        /// <summary>Direction from Kaelen's door to the street.</summary>
+        public static readonly Vector3 HomeFront=Vector3.back;
         /// <summary>Where Kaelen waits, beside her door.</summary>
-        public static readonly Vector3 Kaelen=new(-52.4f,0,-1.6f);
+        public static readonly Vector3 Kaelen=new(-46.5f,0,-4f);
         public static readonly Vector3[] Clues={
-            new(-51,.18f,1), new(4,.18f,-8), new(-25,.18f,-29), new(-36,.18f,-35),
+            new(-50,.18f,-3.6f), new(4,.18f,-8), new(-25,.18f,-29), new(-36,.18f,-35),
             new(26,.18f,-29), new(34,.18f,-36), new(-39,.18f,19), new(-34,.18f,21),
             new(37,.18f,25), new(41,.18f,26), new(41,.18f,31), new(46,.18f,32)
         };

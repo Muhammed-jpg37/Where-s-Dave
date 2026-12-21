@@ -16,6 +16,15 @@ namespace WhereIsDave.Core
         [Tooltip("How long a warning message stays on screen (real seconds).")]
         [SerializeField] float messageSeconds = 4f;
 
+        /// <summary>F1 shows or hides the developer overlays (editor and development builds).</summary>
+        public static bool Visible { get; private set; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Hide() => Visible = false;
+        void Update()
+        {
+            if (Debug.isDebugBuild && UnityEngine.InputSystem.Keyboard.current?.f1Key.wasPressedThisFrame == true) Visible = !Visible;
+        }
+
         string _message;
         float _messageUntil;
 
@@ -42,7 +51,7 @@ namespace WhereIsDave.Core
 
         void OnGUI()
         {
-            if (!Debug.isDebugBuild || game == null || game.Clock == null) return;
+            if (!Visible || game == null || game.Clock == null) return;
 
             float remaining = Mathf.Max(0f, game.Clock.Remaining);
             int min = Mathf.FloorToInt(remaining / 60f), sec = Mathf.FloorToInt(remaining % 60f);

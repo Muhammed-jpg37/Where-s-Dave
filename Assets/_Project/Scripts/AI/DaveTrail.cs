@@ -82,8 +82,7 @@ namespace WhereIsDave.AI
             var p=transform.position+Vector3.up*.65f;
             if(Vector3.Distance(cam.transform.position,p)>brain.Settings.signalDistance ||
                 Physics.Linecast(cam.transform.position,p,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)) return;
-            var pos=cam.WorldToScreenPoint(p);
-            if(pos.z>0) GUI.Box(new Rect(pos.x-48,Screen.height-pos.y-38,96,28),Signal);
+            WhereIsDave.UI.FieldUI.WorldTag(cam,p,30,Signal,WhereIsDave.UI.FieldUI.Paper);
         }
 
         void OnDestroy()

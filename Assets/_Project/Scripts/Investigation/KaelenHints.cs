@@ -65,12 +65,13 @@ namespace WhereIsDave.Investigation
         {
             if(!game || game.State!=GameState.Playing || Text==null || Time.time>=showUntil)return;
             if ((input && (input.InDialogue || input.InNotebook)) || (player && !player.enabled)) return;
-            float width=Mathf.Min(620,Screen.width-24);
-            var rect=new Rect((Screen.width-width)/2,Debug.isDebugBuild?180:92,width,68);
+            using var screen=FieldUI.Scaled(out float w,out _);
+            float width=Mathf.Min(620,w-480);
+            var rect=new Rect((w-width)/2,16,width,76);
             GUI.depth=1;
             FieldUI.Fill(rect,FieldUI.Paper);
             GUI.Label(new(rect.x+16,rect.y+8,width-32,25),"KAELEN",FieldUI.Label(14,FieldUI.Green,true));
-            GUI.Label(new(rect.x+16,rect.y+29,width-32,37),Text,FieldUI.Label(16,FieldUI.Ink));
+            GUI.Label(new(rect.x+16,rect.y+29,width-32,45),Text,FieldUI.Label(16,FieldUI.Ink));
         }
     }
 }

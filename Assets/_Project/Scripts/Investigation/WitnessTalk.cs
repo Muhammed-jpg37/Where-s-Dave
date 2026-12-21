@@ -150,17 +150,18 @@ namespace WhereIsDave.Investigation
         void OnGUI()
         {
             if(!npc) return;
-            float w=Mathf.Min(720,Screen.width-24);
+            using var screen=FieldUI.Scaled(out float sw,out float sh);
+            float w=Mathf.Min(720,sw-24);
             const float height=214;
-            var area=new Rect((Screen.width-w)/2,Screen.height-height-64,w,height);
+            var area=new Rect((sw-w)/2,sh-height-64,w,height);
             GUI.BeginGroup(area);
             FieldUI.Fill(new(0,0,w,height),FieldUI.Paper);
             FieldUI.Fill(new(0,0,w,49),FieldUI.Green);
             GUI.Label(new(18,7,w-112,36),npc.Prompt,FieldUI.Label(23,Color.white,true));
-            if(GUI.Button(new(w-90,9,74,30),"Close")){Close();GUI.EndGroup();return;}
+            if(FieldUI.Button(new(w-90,9,74,31),"Close")){Close();GUI.EndGroup();return;}
             GUI.Label(new(18,55,w-36,72),Answer,FieldUI.Label(Answer!=null && Answer.Length>130?16:20,FieldUI.Ink,true));
             GUI.SetNextControlName("WitnessQuestion");
-            question=GUI.TextField(new(18,130,w-218,34),question ?? "",160);
+            question=FieldUI.TextField(new(18,130,w-218,34),question ?? "",160);
             if(focus && Event.current.type==EventType.Repaint){GUI.FocusControl("WitnessQuestion");focus=false;}
             bool canAsk=pending==null;
             var current=Event.current;
@@ -168,12 +169,12 @@ namespace WhereIsDave.Investigation
                 && GUI.GetNameOfFocusedControl()=="WitnessQuestion";
             if(submit) current.Use();
             GUI.enabled=canAsk;
-            if(GUI.Button(new(w-193,130,68,34),"Ask") || (canAsk && submit)) Ask(false);
+            if(FieldUI.Button(new(w-193,130,68,34),"Ask",true) || (canAsk && submit)) Ask(false);
             GUI.enabled=canAsk && actor.Book.Clues.Count>0;
-            if(GUI.Button(new(w-117,130,101,34),"Show clue")) Ask(true);
+            if(FieldUI.Button(new(w-117,130,101,34),"Show clue")) Ask(true);
             GUI.enabled=true;
             string detail=pending!=null?"Thinking…":"Type anything and press Enter. An empty question asks about Dave.";
-            if(Debug.isDebugBuild && pending==null) detail=Status+"    /    "+detail;
+            if(GameDebugOverlay.Visible && pending==null) detail=Status+"    /    "+detail;
             GUI.Label(new(18,174,w-36,34),detail,FieldUI.Label(13,FieldUI.Ink));
             GUI.EndGroup();
         }

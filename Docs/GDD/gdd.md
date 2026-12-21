@@ -9,6 +9,13 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 ## Change log (vs. midterm GDD v1.0)
 | Date | Section | Change | Why / decided by |
 | :-- | :-- | :-- | :-- |
+| 21.12.2026 | 6, 7 | [v1.9] **Story in the game:** Kaelen asks for help before the first day (the clock waits), three kittens sleep in a basket in the greenhouse, and the ending shows Kaelen, Dave and the kittens with six sentences in which she forgives the neighbors. Losing a day has its own text. All lines are in `SO_Story` | The story was only in this document (review finding O1) |
+| 21.12.2026 | 3, 4 | [v1.9] **Tips on the first day:** a "How to bring Dave home" page and one short tip at a time (walk, clue, neighbor, guess, bowl, call, walk home). The menu lists every key | F, Shift and Esc were taught nowhere (O3) |
+| 21.12.2026 | 7 | [v1.9] **Kaelen's door faces the lane:** her house is turned, the player starts at her gate and looks at the door. Name boards replace the numbered marks on the ground. The blue start mat is gone | The door was on the side the park cannot see (O5, I1, I2) |
+| 21.12.2026 | 7, 8 | [v1.9] **Decoration:** picket fences, flower beds, grass, lamps, benches, mailboxes, fruit crates, Wren's bicycle and Isolde's tea table. All are made from simple shapes in the editor (`ParkDecor`), no new asset pack | The park looked empty and flat (O4) |
+| 21.12.2026 | 6 | [v1.9] **Neighbors match the character table:** Bram has a mustache and an apron, Sir Aleric grey hair, a beard and a garden apron, Wren a red jacket and a child's proportions | They looked like the stock models (O6) |
+| 21.12.2026 | 4, 5.2 | [v1.9] **One clock:** 480 s of play is a day from 09:00 to 19:00. HUD, notebook and witnesses all use this time (values in `SO_GameSettings`) | Witnesses counted up while the HUD counted down (O7) |
+| 21.12.2026 | 9 | [v1.9] **One look for all screens:** dialogue, notebook and signs use the menu buttons and colours, and everything grows with the window up to 4K. F1 shows or hides the developer overlays | Grey default buttons, tiny text at 4K (I3, I4) |
 | 21.12.2026 | 3, 4, 5.1 | [v1.8] **Food bowls are limited:** 3 a day, +1 for every new clue or witness statement. A bowl stays 45 s and works the whole time. A sign over Dave says whether he is hungry. A correct guess keeps him at the stop 20 s longer | The bot won 10 of 17 days without any evidence; user approved package A of the review |
 | 21.12.2026 | 5.1 | [v1.8] **Hunger:** starts at 0-0.1 (Kaelen fed him in the morning), grows 0.003-0.005 per s, Dave takes a bowl above 0.3 (was 0.5), eating relief 0.01 per s (was 0.02), learned threshold 0.4 (was 0.6) | 27 % of modelled days could not be won |
 | 21.12.2026 | 5.1 | [v1.8] Dave starts each day at a random stop at least 45 m from the player, never yesterday's. He flees at 5 m/s and follows at 3.3 m/s | He always started behind the grocery and could not outrun a walking player |
@@ -206,7 +213,7 @@ Inspired by the Alien: Isolation xenomorph AI (a director that knows everything 
 **World:** A calm, small neighborhood of about 80 × 80 meters: one street, a grocery, a few houses, a park and a greenhouse in the back gardens. The day starts early in the morning and turns to orange light toward evening. Tone: warm, funny, non-violent.
 **[v1.1] Planned change:** after the core mechanics work, the map will be enlarged (80 × 80 m felt too small to walk). **Size decided 09.12.2026: 140 × 140 m** (pipeline Phase 10b); the layout keeps the same order of places and adds back alleys, garden chains and hedge corridors for Dave's cat shortcuts and hide spots (5.1b).
 
-**Story:** Kaelen's cat Dave often goes missing and usually comes home in the evening, but this time he did not. Kaelen asks the newly arrived player for help. As the player progresses, they learn that Dave is not really lost: half the neighborhood is secretly feeding him, and each person calls him by a different name. The neighbors hid this because they feared Kaelen would be jealous. The last stop is Sir Aleric's greenhouse, where Dave is sleeping among kittens, so Dave turns out to be both a father and the neighborhood's secret favorite. The game ends with Kaelen hugging Dave and forgiving her neighbors.
+**Story:** Kaelen's cat Dave often goes missing and usually comes home in the evening, but this time he did not. Kaelen asks the newly arrived player for help. As the player progresses, they learn that Dave is not really lost: half the neighborhood is secretly feeding him, and each person calls him by a different name. The neighbors hid this because they feared Kaelen would be jealous. The last stop is Sir Aleric's greenhouse, where Dave is sleeping among kittens, so Dave turns out to be both a father and the neighborhood's secret favorite. The game ends with Kaelen hugging Dave and forgiving her neighbors. **[v1.9]** The opening talk, the kittens and this ending are in the game (`SO_Story`).
 
 | Character | Role | Look | Ability / behavior |
 | :-- | :-- | :-- | :-- |
@@ -219,7 +226,7 @@ Inspired by the Alien: Isolation xenomorph AI (a director that knows everything 
 | Gossip Isolde | Neighbor NPC | On her balcony with a tea glass | Reliability 50%, red herring |
 
 ## 7. Level and content design
-The game has one level, "Neighborhood". The player starts in front of Kaelen's house, and five stops are spread along the street and the back gardens. No arrows guide the player; instead the level uses light (warm light leaking from the greenhouse glass), sound (distant meows and bell, louder as you get close) and path shape (the street flows toward the garden gate).
+The game has one level, "Neighborhood". The player starts in front of Kaelen's house, and five stops are spread along the street and the back gardens. **[v1.9]** Kaelen's door faces the lane and the player starts at her gate; wooden name boards stand at the stops. No arrows guide the player; instead the level uses light (warm light leaking from the greenhouse glass), sound (distant meows and bell, louder as you get close) and path shape (the street flows toward the garden gate).
 
 ![Neighborhood sketch (v1.0): 5 stops and the start](images/neighborhood_sketch.png)
 
@@ -258,13 +265,13 @@ The player starts at S. The greenhouse (5) is the farthest from the street and t
 ### Sample dialogue lines
 | Who | Situation | Says |
 | :-- | :-- | :-- |
-| Kaelen | Quest start | "Dave is missing again. Please find him before sunset, my heart can't take it." |
+| Kaelen | Quest start **[v1.9: in the game]** | "Dave is missing again. Please find him before sunset, my heart can't take it." |
 | Grocer Bram | Has a record | "Around 10 he was eating something out back, but I didn't say anything." |
 | Wren (child) | Has a record | "Cinnamon? He sleeps in our garden, but don't tell anyone!" |
 | Sir Aleric | First question | "..." (gives no answer) |
 | Sir Aleric | Second question, with a clue | "Look at the greenhouse. But don't spoil the surprise." |
 | Gossip Isolde | Wrong record | "I saw him on the park bench, I saw him myself." |
-| Kaelen | On delivery | "So that's why he always came home full..." |
+| Kaelen | On delivery **[v1.9: in the game]** | "So that's why he always came home full..." |
 
 ## 8. Art and audio direction
 **Style:** Low-poly 3D with soft edges, simple textures, and warm, saturated colors. The light moves from morning blue to evening orange over the day; this shift is also the time indicator. **[v1.1]** The GDD colours tint the sunlight (60 %) and the sky light dims toward evening so the orange reads clearly.

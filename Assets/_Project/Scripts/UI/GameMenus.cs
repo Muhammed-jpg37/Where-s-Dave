@@ -15,7 +15,6 @@ namespace WhereIsDave.UI
         float volume,lookScale;
         bool fullScreen;
         static readonly Color Shade=new(.06f,.13f,.11f,.75f);
-        static readonly Color Edge=new(.76f,.69f,.58f);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Register()
@@ -75,7 +74,7 @@ namespace WhereIsDave.UI
         {
             if(changingScene || (!title && (!game || game.State==GameState.Playing)))return;
             GUI.depth=-30;
-            float scale=Mathf.Clamp(Mathf.Min(Screen.width/960f,Screen.height/670f),.55f,1.45f);
+            float scale=Mathf.Clamp(Mathf.Min(Screen.width/960f,Screen.height/670f),.55f,4f);
             var previous=GUI.matrix;
             GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1))*previous;
             float w=Screen.width/scale,h=Screen.height/scale;
@@ -111,7 +110,7 @@ namespace WhereIsDave.UI
                 if(Button(new(0,219,content,54),"Play",true))StartSearch();
                 if(Button(new(0,285,content,46),"Settings"))OpenSettings();
                 if(Button(new(0,342,content,46),"Quit"))confirmExit=true;
-                GUI.Label(new(2,409,content,38),"WASD  Move    E  Interact    Tab  Field notes",FieldUI.Label(13,FieldUI.Ink));
+                GUI.Label(new(2,402,content,46),"WASD Move     Shift Run     Space Jump     E Interact\nF Food bowl     Tab Field notes     Esc Pause",FieldUI.Label(13,FieldUI.Ink));
             }
             GUI.EndGroup();
             GUI.enabled=true;
@@ -122,10 +121,11 @@ namespace WhereIsDave.UI
         {
             bool paused=game.State==GameState.Paused;
             bool won=game.State==GameState.Won;
-            FieldUI.Fill(new(0,0,width,height),Shade);
-            float panel=Mathf.Min(settingsOpen?510:484,width-32);
-            float tall=settingsOpen?370:320;
-            var box=new Rect((width-panel)/2,(height-tall)/2,panel,tall);
+            FieldUI.Fill(new(0,0,width,height),won?new Color(Shade.r,Shade.g,Shade.b,.12f):Shade);
+            float panel=Mathf.Min(won && !settingsOpen?760:settingsOpen?510:484,width-32);
+            float tall=settingsOpen?370:won?312:338;
+            // The ending leaves the upper part of the picture free for Dave and Kaelen.
+            var box=new Rect((width-panel)/2,won?height-tall-14:(height-tall)/2,panel,tall);
             FieldUI.Fill(box,FieldUI.Paper);
             FieldUI.Fill(new(box.x,box.y,panel,5),FieldUI.Gold);
             GUI.enabled=!confirmExit;
@@ -135,7 +135,7 @@ namespace WhereIsDave.UI
             else if(paused)
             {
                 GUI.Label(new(0,0,content,54),"Paused",FieldUI.Label(38,FieldUI.Green,true));
-                GUI.Label(new(0,61,content,30),FieldUI.TimeLabel(game.Clock.Remaining)+" until sunset",FieldUI.Label(17,FieldUI.Ink));
+                GUI.Label(new(0,61,content,30),"It is "+DayTime.Label(game.Clock.Timer?.Elapsed??0)+". The sun sets at "+DayTime.Sunset+".",FieldUI.Label(17,FieldUI.Ink));
                 if(Button(new(0,103,content,52),"Resume",true))game.Resume();
                 if(Button(new(0,166,content,44),"Settings"))OpenSettings();
                 if(Button(new(0,221,content,44),"Main menu"))confirmExit=true;
@@ -144,14 +144,15 @@ namespace WhereIsDave.UI
             {
                 if(!actor)actor=FindAnyObjectByType<Interactor>();
                 string headline=won?"Dave is home!":game.LoseReason==LoseReason.WrongGuesses?"Out of guesses":"The sun has set";
-                string detail=won?"You brought Dave back to Kaelen.":"Try again tomorrow. Your clues and witness notes will be here.";
-                GUI.Label(new(0,0,content,53),headline,FieldUI.Label(37,FieldUI.Green,true));
-                GUI.Label(new(0,61,content,62),detail,FieldUI.Label(18,FieldUI.Ink));
-                if(actor)GUI.Label(new(0,127,content,30),
-                    $"Day {actor.Book.Day}   /   {actor.Book.Clues.Count} clues   /   {actor.Book.Statements.Count} statements",
+                string detail=won?StoryLines.Current.won:game.LoseReason==LoseReason.WrongGuesses?StoryLines.Current.guesses:StoryLines.Current.sunset;
+                GUI.Label(new(0,won?-10:0,content,53),headline,FieldUI.Label(won?32:37,FieldUI.Green,true));
+                GUI.Label(new(0,won?44:56,content,won?150:88),detail,FieldUI.Label(won?16:17,FieldUI.Ink));
+                if(actor)GUI.Label(new(0,won?192:148,content,30),
+                    $"Day {actor.Book.Day}   /   {Count(actor.Book.Clues.Count,"clue")}   /   {Count(actor.Book.Statements.Count,"statement")}",
                     FieldUI.Label(14,FieldUI.Ink,true));
-                if(Button(new(0,169,content,48),"Try another day",true))game.RestartDay();
-                if(Button(new(0,228,content,42),"Main menu"))confirmExit=true;
+                float half=(content-12)*.5f,row=won?222:190;
+                if(Button(new(0,row,won?half:content,46),won?"Play another day":"Try another day",true))game.RestartDay();
+                if(Button(won?new(half+12,row,half,46):new(0,row+56,content,42),"Main menu"))confirmExit=true;
             }
             GUI.EndGroup();
             GUI.enabled=true;
@@ -196,27 +197,7 @@ namespace WhereIsDave.UI
             }
         }
 
-        static bool Button(Rect rect,string label,bool primary=false)
-        {
-            var pointer=Event.current.mousePosition;
-            var bg=primary?FieldUI.Green:FieldUI.Paper;
-            if(rect.Contains(pointer))bg=primary?new Color(.16f,.40f,.32f):new Color(.94f,.85f,.68f);
-            FieldUI.Fill(rect,bg);
-            if(!primary)FieldUI.Fill(new(rect.x,rect.yMax-1,rect.width,1),Edge);
-            var style=new GUIStyle(GUIStyle.none)
-            {
-                alignment=TextAnchor.MiddleCenter,
-                fontSize=18,
-                fontStyle=FontStyle.Bold
-            };
-            Color ink=primary?Color.white:FieldUI.Ink;
-            style.normal.textColor=ink;
-            style.hover.textColor=ink;
-            style.active.textColor=ink;
-            style.focused.textColor=ink;
-            bool clicked=GUI.Button(rect,label,style);
-            if(clicked)ParkAudio.Current?.Play(AudioCue.Click,.55f);
-            return clicked;
-        }
+        static string Count(int n,string word)=>n+" "+word+(n==1?"":"s");
+        static bool Button(Rect rect,string label,bool primary=false)=>FieldUI.Button(rect,label,primary,18);
     }
 }

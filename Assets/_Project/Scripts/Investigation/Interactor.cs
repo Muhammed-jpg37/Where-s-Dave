@@ -97,6 +97,15 @@ namespace WhereIsDave.Investigation
                     recovery=gameObject.AddComponent<RecoveryLoop>();
                     recovery.Bind(cat,game,player,Book);
                     input.BowlPressed+=PlaceBowl;
+                    if(gameObject.scene.name==ParkLayout.SceneName)
+                    {
+                        gameObject.AddComponent<Reunion>().Bind(game,cat);
+                        if(Book.Day==1)
+                        {
+                            gameObject.AddComponent<TutorialTips>().Bind(this,recovery,cat);
+                            if(StoryIntro.Enabled)gameObject.AddComponent<StoryIntro>().Open(game,input);
+                        }
+                    }
                 }
             }
             input.InteractPressed+=Interact;
@@ -181,7 +190,7 @@ namespace WhereIsDave.Investigation
         {
             var item=Nearest();
             if(item==null || !item.Inspect(this)) return false;
-            if(item is NpcWitness) { noticeUntil=0; return true; }
+            if(item is NpcWitness or KittenNest) { noticeUntil=0; return true; }
             bool earned=item is ClueObject && recovery && recovery.BowlsPerFind>0;
             notice="+  "+item.Prompt+(earned?"     /     +"+recovery.BowlsPerFind+" bowl":"")+"     /     TAB";
             noticeUntil=Time.unscaledTime+2;
@@ -223,8 +232,9 @@ namespace WhereIsDave.Investigation
         {
             if(Items==null || !player.enabled) return;
             if(game && game.State!=GameState.Playing)return;
-            if(journal){ DrawNotebook(Screen.width,Screen.height); return; }
-            if(game && game.Clock) FieldUI.Hud(game,Book.Clues.Count,Items.Length,recovery?recovery.BowlsLeft:-1);
+            using var screen=FieldUI.Scaled(out viewWidth,out viewHeight);
+            if(journal){ DrawNotebook(viewWidth,viewHeight); return; }
+            if(game && game.Clock) FieldUI.Hud(game,Book.Clues.Count,Items.Length,recovery?recovery.BowlsLeft:-1,viewWidth,viewHeight);
             if(!CanUse) return;
             if(recovery && !string.IsNullOrEmpty(recovery.Prompt)){Banner(recovery.Prompt);return;}
             if (Time.unscaledTime < noticeUntil)
@@ -250,15 +260,14 @@ namespace WhereIsDave.Investigation
             GUI.BeginGroup(bounds);
             FieldUI.Fill(new(0,0,width,height),FieldUI.Paper);
             FieldUI.Fill(new(0,0,width,68),FieldUI.Green);
-            GUI.Label(new(22,15,width-142,36),"Field notes    /    Day "+Book.Day,FieldUI.Label(27,Color.white,true));
-            if(GUI.Button(new(width-108,17,86,31),"Close  [Tab]")) SetJournal(false);
+            GUI.Label(new(22,15,width-162,36),"Field notes    /    Day "+Book.Day,FieldUI.Label(27,Color.white,true));
+            if(FieldUI.Button(new(width-128,18,106,32),"Close  [Tab]")) SetJournal(false);
             string[] tabs={"Clues","Witnesses","Map","Guesses"};
             float tabWidth=(width-48)/tabs.Length;
             for(int j=0;j<tabs.Length;j++)
             {
                 var area=new Rect(22+j*tabWidth,80,tabWidth-6,33);
-                if(j==page) FieldUI.Fill(area,FieldUI.Gold);
-                if(GUI.Button(area,tabs[j])) SelectPage(j);
+                if(FieldUI.Button(area,tabs[j],j==page)) SelectPage(j);
             }
             var view=new Rect(22,131,width-44,height-152);
             if(page==2) DrawMap(view);
@@ -303,7 +312,7 @@ namespace WhereIsDave.Investigation
                 GUI.Label(new(4,y+31,width-8,43),detail,body);
             }
             if(track && Book.LastTrack is { } recent)
-                GUI.Label(new(4,count*entryHeight+6,width-8,64),"Latest trail   "+FieldUI.TimeLabel(recent.time)+"\n"+recent.text,body);
+                GUI.Label(new(4,count*entryHeight+6,width-8,64),"Latest trail   "+DayTime.Label(recent.time)+"\n"+recent.text,body);
             GUI.EndScrollView();
         }
 
@@ -316,7 +325,7 @@ namespace WhereIsDave.Investigation
             for(int i=0;i<Book.Guesses.Count;i++)
             {
                 var entry=Book.Guesses[Book.Guesses.Count-1-i];
-                GUI.Label(new(4,i*38,width-8,36),FieldUI.TimeLabel(entry.time)+"   "+entry.stop+"   /   "+
+                GUI.Label(new(4,i*38,width-8,36),DayTime.Label(entry.time)+"   "+entry.stop+"   /   "+
                     (entry.correct?"Found":"Wrong"),style);
             }
             GUI.EndScrollView();
@@ -352,7 +361,7 @@ namespace WhereIsDave.Investigation
             var action=new Rect(map.xMax+12,view.yMax-60,view.width-mapWidth-12,49);
             if(nearby)
             {
-                if(GUI.Button(action,"Dave is here\n"+nearby.Definition.displayName))
+                if(FieldUI.Button(action,"Dave is here\n"+nearby.Definition.displayName,true))
                 {
                     SetJournal(false);
                     recovery.Guess(nearby,Book,Elapsed);
@@ -361,6 +370,7 @@ namespace WhereIsDave.Investigation
             else GUI.Label(action,"Go to a stop to make a guess.",style);
         }
 
+        float viewWidth,viewHeight;
         GUIStyle bannerStyle;
         void Banner(string text)
         {
@@ -370,10 +380,10 @@ namespace WhereIsDave.Investigation
                 alignment=TextAnchor.MiddleCenter,
                 fontStyle=FontStyle.Bold
             };
-            bannerStyle.fontSize=Mathf.Clamp(Screen.height/54,14,22);
+            bannerStyle.fontSize=16;
             bannerStyle.normal.textColor=new Color(1f,.96f,.84f);
-            float width=Mathf.Min(Screen.width-16, bannerStyle.CalcSize(new GUIContent(text)).x+52);
-            var area=new Rect((Screen.width-width)/2,Screen.height-116,width,46);
+            float width=Mathf.Min(viewWidth-16, bannerStyle.CalcSize(new GUIContent(text)).x+52);
+            var area=new Rect((viewWidth-width)/2,viewHeight-116,width,46);
             var old=GUI.color;
             GUI.color=FieldUI.Green;
             GUI.DrawTexture(area,Texture2D.whiteTexture);

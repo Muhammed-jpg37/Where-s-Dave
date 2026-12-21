@@ -23,7 +23,7 @@ namespace WhereIsDave.Tests
             }
             Assert.IsNull(new WitnessMemory(Neighbor.Wren).Ask(false).place);
             Assert.AreEqual("I saw Dave near garden.",Seen(Neighbor.Bram).Ask(false).text);
-            Assert.AreEqual("I saw Cinnamon near garden at 01:13, playing.",Seen(Neighbor.Wren).Ask(false).text);
+            Assert.AreEqual("I saw Cinnamon near garden at 10:31, playing.",Seen(Neighbor.Wren).Ask(false).text);
             var knight=Seen(Neighbor.Aleric);
             Assert.IsNull(knight.Ask(true).place);
             Assert.IsNull(knight.Ask(false).place);
@@ -35,7 +35,7 @@ namespace WhereIsDave.Tests
         }
         [Test] public void FreeSpeechCannotInventSightings()
         {
-            const string seen="I saw Dave behind the grocery at 01:13, eating.";
+            const string seen="I saw Dave behind the grocery at 10:31, eating.";
             string Say(string reply,string approved=seen,bool aboutCat=false)=>SpeechGuard.Filter(reply,approved,aboutCat,3,260);
             Assert.AreEqual("He was behind the shop.",Say("He was behind the shop. Maybe he is in the park now."));
             Assert.IsNull(Say("I saw him near the greenhouse."));
@@ -56,8 +56,8 @@ namespace WhereIsDave.Tests
         {
             foreach(var text in new[]{"","Have you seen Dave?","Where did he go","kediyi g\u00f6rd\u00fcn m\u00fc"}) Assert.IsTrue(SpeechGuard.AboutCat(text),text);
             foreach(var text in new[]{"What is your favourite fish?","Tell me about the location","How are you?"}) Assert.IsFalse(SpeechGuard.AboutCat(text),text);
-            Assert.IsTrue(SpeechGuard.Tells("Behind the shop, at 01:13!","I saw Dave behind the grocery at 01:13, eating."));
-            Assert.IsFalse(SpeechGuard.Tells("Behind the shop!","I saw Dave behind the grocery at 01:13, eating."));
+            Assert.IsTrue(SpeechGuard.Tells("Behind the shop, at 10:31!","I saw Dave behind the grocery at 10:31, eating."));
+            Assert.IsFalse(SpeechGuard.Tells("Behind the shop!","I saw Dave behind the grocery at 10:31, eating."));
         }
         [Test] public void EveryNeighborHasPersonaAndWrittenSmallTalk()
         {
