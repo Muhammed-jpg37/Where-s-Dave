@@ -4,11 +4,12 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
-## 21.12.2026 · Final report (draft)
+## 21.12.2026 · Final report
 
-**Done:** `Docs/Delivery/MetinGiriniz_Final_Report_DRAFT.pdf`, 7 of at most 10 pages, built by `Docs/Delivery/report/build_report.py`; dialogue measurement as an explicit PlayMode test (`DialogueMeasurement`, files in `Logs/Dialogue`).
+**Done:** `Docs/Delivery/MetinGiriniz_Final_Report.pdf`, 7 of at most 10 pages, built by `Docs/Delivery/report/build_report.py`; dialogue measurement as an explicit PlayMode test (`DialogueMeasurement`, files in `Logs/Dialogue`).
 **Found:** the output filter does not know the word "chatbot"; the 4B model answers Turkish questions about the cat partly in Turkish. Not changed, the release is already built.
-**Open:** outside playtest with 3 people, contributions of Muhammed and Hüseyin Cem, requirement A7 (its text is not in the repository).
+**Playtest:** three friends outside the team (notes from İlhan): found quickly / too easy, hard to understand at first. No outside player after the last balance change on record.
+**A7:** response time and memory measured (4B: 0.30 s median, 3.0 GB RAM + 3.0 GB VRAM; 1.7B on the processor: 1.76 s, 2.3 GB RAM).
 
 ## 21.12.2026 · Package D (delivery)
 
