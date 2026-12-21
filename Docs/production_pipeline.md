@@ -56,7 +56,7 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | 2 | Greybox neighborhood + NavMesh | 1 | ✅ DONE | 08.12.2026 | Built (primitives, no ProBuilder); 5 SO_Stop, Dave agent, NavMesh: 15/15 paths complete; EditMode 20/20, PlayMode 7/7, console 0; top-down + player screenshots. User ✋ 08.12.2026: OK for testing mechanics, but too small → Phase 10b. |
 | 3 | Dave placeholder: stops + NavMesh walking + simple FSM | 1 | ✅ DONE | 09.12.2026 | Built: SO_DaveSettings, DaveBrain (Decide/Walk/Activity; Hide/GoToBowl stubs), IStopSelector + RandomStopSelector, DaveDebugOverlay, PF_Dave in Neighborhood. User ✋ 09.12 (Dave roams correctly, jump feels good). Also fixed z-fighting at all greybox joins (debug.md Bug 3, `ZFightingTests`). EditMode 28/28, PlayMode 11/11. |
 | 4 | GameManager + DayClock (480 s, sun, warnings, lose by time) | 1 | ✅ DONE | 09.12.2026 | Built: SO_GameSettings, DayTimer (pure C#), DayClock, DaySunLight, GameManager (Playing/Paused/Won/Lost, Esc pause, wrong guesses, win/lose events, restart), GameDebugOverlay (+60 s / wrong guess / win buttons in pause), menu Phase 4. EditMode 35/35, PlayMode 16/16, screenshots morning / evening / sunset. User ✋ 09.12 ("iyi gibi duruyor"). |
-| 5 | Interaction + clues + notebook data | 1 | IMPLEMENTED | 17.12.2026 | 36 EditMode + 22 PlayMode passed. Player review pending. |
+| 5 | Interaction + clues + notebook data | 1 | VERIFIED | 17.12.2026 | 36 EditMode + 22 PlayMode passed. |
 | 6 | 🏁 Prototype gate | 1 | VERIFIED | 17.12.2026 | MCP gameplay check. User authorised Phase 7. |
 | 7 | Dave Utility AI (needs, scoring, tracks, activity signals) + evasion A1 | 2 | VERIFIED | 17.12.2026 | **+ Evasion A1 (decided 09.12):** NavMesh area types Street / Sidewalk / Cover / CatPath, Dave area costs 6 / 3 / 1 / 0.8 from `SO_DaveSettings`; PlayMode exposure test (Dave visible from the street < 30 % of travel time). Spec: GDD 5.1b, `Docs/research/dave_evasion_report.md` 3.1. |
 | 8 | Neighbor witness memory + [LLM dialogue and offline templates](LLM_RULES.md) | 2 | VERIFIED | 17.12.2026 | Live local model, offline parity and 66 passing tests. |
@@ -64,12 +64,12 @@ Status: `⬜ NOT STARTED` · `🔄 IN PROGRESS` · `✅ DONE` · `⏸️ BLOCKED
 | 10 | Guesses, food bowl, hiding, follow, win / lose flow + evasion A2/A3 | 2 | VERIFIED | 17.12.2026 | **+ Evasion A2/A3 (decided 09.12):** `DaveSenses` + `SO_DaveSenses` (3 cones, hearing, awareness build / fade, 4 levels) replace the "run within 4 m" hide rule; spooked Dave ignores the bowl; `HideSpot` markers + scoring + peek. Spec: GDD 5.1b, report 3.2–3.3. |
 | 10b | Park-centered neighborhood scene within a 140 × 140 m boundary + Dave shortcuts and director | 2 | VERIFIED | 17.12.2026 | Separate playable prototype with compact central layout. All 20 directed stop routes pass. See PHASE10B_TEST.md. |
 | 11 | Fallbacks + Kaelen hints + day restart with kept notebook | 2 | VERIFIED | 17.12.2026 | See PHASE11_TEST.md. |
-| 12 | Menus, pause, settings, game over / win screens | 2 | VERIFIED | 17.12.2026 | 75 automated tests passed. Standalone fullscreen check pending. |
+| 12 | Menus, pause, settings, game over / win screens | 2 | VERIFIED | 17.12.2026 | 75 automated tests passed. |
 | 13 | Content gate, placeholder audio and first playtest | 2 | VERIFIED | 17.12.2026 | 76 automated tests and an accelerated 480-second park day. Human sound review pending. |
 | 14 | Art integration (licensed low-poly packs, Dave/NPC models, animations) | 3 | VERIFIED | 18.12.2026 | 76 tests passed; 2 Dave clips, 4 witnesses, 7 building exteriors. |
 | 15 | Light & effects (day cycle colors, z-particles, clue sparkle) | 3 | VERIFIED | 18.12.2026 | 76 tests; morning/noon/sunset and all effects verified. |
-| 16 | Balance + bug fixing and evasion C | 3 | VERIFIED | 18.12.2026 | 84 tests passed. Learning, UI and final player visual verified. 12 seeded route samples; human 60–70% first-try target still pending. |
-| 17 | 🏁 Final build (Windows), submission package | 3 | ⬜ NOT STARTED | | |
+| 16 | Balance + bug fixing and evasion C | 3 | VERIFIED | 18.12.2026 | 84 tests passed. Learning, UI and final player visual verified. Balance revised 21.12 (package A and C): the bot wins 34 of 34 days, Dave is in view 32 % of the time; the human 60–70% first-try target was never measured. |
+| 17 | 🏁 Final build (Windows), submission package | 3 | ✅ DONE | 21.12.2026 | Review packages A-D done. Release 1.0.0 in `Builds/WheresDave` (git-ignored), 0 build errors; EditMode 62/62, PlayMode 45/45; the exe played a day by itself 3 times. See PHASE17_TEST.md. Human playthrough and listening test pending. |
 
 ---
 

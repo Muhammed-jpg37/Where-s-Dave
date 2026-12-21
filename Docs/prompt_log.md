@@ -85,3 +85,7 @@ User prompt (short): "Paket B'ye başla". Claude wrote the story texts from the 
 ## 21.12.2026 · Visibility target and package C (Claude, Opus 5.5)
 
 User prompt (short): "%35 hedefini tutturmanı istiyorum; Paket C'yi de yap, atlama". Claude measured with the simulation bot when Dave is in view, wrote the rule that a full Dave leaves when watched, the clue picker and the neighbors' lines about clues, the contradiction and map pages, the coded poses and the sound player, chose the CC0 recordings and cut and levelled them with a script. Human review and a listening test pending.
+
+## 21.12.2026 · Package D, delivery (Claude, Opus 5.5)
+
+User prompt (short): "Paket D'ye başla". Claude wrote the release build menu, the self test that plays the finished exe with a virtual keyboard, the README of the delivery folder, and made and tested the Windows build. A playthrough by a person is pending.

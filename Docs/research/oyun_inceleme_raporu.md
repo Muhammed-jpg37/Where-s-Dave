@@ -2,7 +2,7 @@
 
 **21.12.2026 · Teslim: 22.12.2026** · Hazırlayan: Claude (Opus 5.5), İlhan'ın isteğiyle
 
-> **Durum:** Paket A, B ve C uygulandı (21.12.2026). Görünürlük hedefi (%35) 34 yeni günde ortalama %32 ile tuttu. Aşağıdaki sayılar düzeltmeden önceki ölçümlerdir.
+> **Durum:** Paket A, B, C ve D uygulandı (21.12.2026). Görünürlük hedefi (%35) 34 yeni günde ortalama %32 ile tuttu. Aşağıdaki sayılar düzeltmeden önceki ölçümlerdir.
 
 ## 1. Özet
 

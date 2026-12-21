@@ -55,5 +55,13 @@ namespace WhereIsDave.Tests
             var a = asset.FindActionMap(ProjectInfo.ActionMapPlayer).FindAction(action);
             Assert.IsTrue(a.bindings.Any(b => b.path == path), $"{action} should be bound to {path}");
         }
+
+        [Test]
+        public void ReleaseHoldsOnlyTheMenuAndThePark()
+        {
+            CollectionAssert.AreEqual(new[] { "MainMenu", "ParkNeighborhoodPrototype" },
+                WhereIsDave.EditorTools.ReleaseBuilder.Scenes.Select(System.IO.Path.GetFileNameWithoutExtension));
+            foreach (var scene in WhereIsDave.EditorTools.ReleaseBuilder.Scenes) FileAssert.Exists(scene);
+        }
     }
 }

@@ -4,6 +4,13 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 21.12.2026 · Package D (delivery)
+
+**Done:** `Tools > Where's Dave > Build Windows Release` (`ReleaseBuilder`, menu + park only, also for File > Build); release 1.0.0, company name, resizable window; self test `AutoPlay`; delivery folder `Builds/WheresDave` with the game, GDD as HTML, prompt log, credits, licences and README; pipeline table and backoff updated.
+**Verified:** EditMode 62/62, PlayMode 45/45. The finished exe played a whole day with a virtual keyboard three times: normal folder, a folder with Turkish letters and spaces, and without the model (written lines). Details in PHASE17_TEST.md.
+**Not verified:** a second computer, 4K, fullscreen by eye, the sound by ear, a day played by a person.
+**Next:** the user plays the exe once, then submits on 22.12.
+
 ## 21.12.2026 · Visibility target and package C
 
 **Done:** a full Dave leaves when watched (`DaveDirector`, `DaveBrain.SlipAway`); clue picker with relevant clues (`WitnessTalk`, `TalkProfiles.clues`); contradictions side by side (`NotebookWitnesses`, `Notebook.Conflicts`); park drawing as map (`NotebookMap`, `MapProjection`); random gossip stop; CC0 sounds with music / effects volume (`ParkAudio`, `SO_ParkAudio`); sleeping and eating poses (`DaveVisualAnimation`); constants moved to settings assets (GDD v1.10).

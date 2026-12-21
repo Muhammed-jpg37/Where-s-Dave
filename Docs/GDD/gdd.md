@@ -1,6 +1,6 @@
 # Where's Dave? – Game Design Document (living version)
 
-**Version 1.8 (living) · last update 21.12.2026** · Team: Metin Giriniz
+**Version 1.10 (living) · last update 21.12.2026** · Team: Metin Giriniz
 Master copy of the midterm: [`MetinGiriniz_Midterm_GDD_v1.0.pdf`](MetinGiriniz_Midterm_GDD_v1.0.pdf) (3 November 2026, submitted 07.11.2026).
 This file is the **living GDD**: every time the team decides to leave or extend the midterm design, the change is written here in the same task, with a line in the change log below. Places that differ from v1.0 are marked **[v1.1]** or later version tags.
 
@@ -9,6 +9,7 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 ## Change log (vs. midterm GDD v1.0)
 | Date | Section | Change | Why / decided by |
 | :-- | :-- | :-- | :-- |
+| 21.12.2026 | Production | [v1.10] The Windows release holds only the menu and the park. The finished game checks itself: `WhereIsDave.exe -autoplay <folder>` plays a day with a virtual keyboard and writes a report with pictures | Test scenes do not belong in the release; the final build must be tested as a program, not only in the editor (I12) |
 | 21.12.2026 | 5.1 | [v1.10] **A full Dave does not like an audience:** if the player watches him from within 13 m for 3.5 s while he is not hungry, he trots off to another stop at 4.6 m/s (or hurries on if he is walking). A hungry Dave, a Dave at a bowl and a Dave held by a correct guess stay. Not in the last minute. Values in `SO_DaveDirector` | Standing beside him until he got hungry beat the search; he was in view 47 % of the day, the target is 35 % (review finding K2) |
 | 21.12.2026 | 3, 6 | [v1.10] **The player picks the clue to show.** Every clue concerns one neighbor: that neighbor tells a habit of Dave's (new note at that stop) and the full sighting, so Bram also gives the time and Isolde stops gossiping. Other clues unlock nothing. Lines in `SO_TalkProfiles` | Any clue worked for anyone (I7) |
 | 21.12.2026 | 3 | [v1.10] **Contradictions side by side:** two sightings at most 30 s apart at different places stand next to each other on the Witnesses page; all statements are grouped by stop | Promised in section 3, missing in the game (I6) |
