@@ -1,6 +1,6 @@
-WHERE'S DAVE?   1.0.0   Windows 64-bit
+WHERE'S DAVE?   1.1.0   Windows 64-bit
 Team "Metin Giriniz": Muhammed Kaya, Özgür Güneş Akkuş, İlhan Türk, Hüseyin Cem Kapçık
-Game Studio: AI in Game Development, final submission 22.12.2026
+Game Studio: AI in Game Development, final submission 25.12.2026
 
 START
   1. Copy the whole folder to a disk on your computer (about 3.6 GB; do not start it inside a zip).

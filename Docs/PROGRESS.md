@@ -4,6 +4,13 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 21.12.2026 · Windows build 1.1.0
+
+**Done:** version 1.1.0, release build in `Builds/WheresDave/Game` (0 errors, 6 warnings, 3.6 GB with the model; approved by Muhammed). Delivery `README.txt` has the new version and date.
+**Verified in the build:** start, menu, intro, pause, jump, first clue, notebook, the model starts by itself and answers.
+**Not verified:** a whole day. The first self test ended at 09:59 because the game left the Playing state before Dave was home (cause unknown; a key press in the window would do it), then the run was stopped. The runs from a folder with Turkish letters and without the model did not take place.
+**Next:** repeat the three self tests, then zip.
+
 ## 21.12.2026 · Final delivery, steps 1 and 2 (credits, mood)
 
 **Done:** credits page in the title menu (text in `SO_Story`), Quit game in the pause menu, neighbor mood (`NeighborMood`, GDD v1.11), "chatbot" is filtered.
