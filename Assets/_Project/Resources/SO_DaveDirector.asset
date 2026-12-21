@@ -21,6 +21,14 @@ MonoBehaviour:
   helpAfter: 50
   helpInterval: 45
   lastMinute: 60
+  startMinDistance: 45
+  freshTrackSeconds: 12
+  shortcutRange: 16
+  eveningGreenhouseBonus: 0.35
+  hintAfterSeconds: 240
+  watchRange: 13
+  watchPatience: 3.5
+  slipSpeed: 4.6
   enableLearning: 1
   chaseSuccessThreshold: 2
   chaseBonusEscapes: 1

@@ -21,5 +21,4 @@ MonoBehaviour:
     curiosity: 0
     sociability: 0.5
   activity: 1
-  knownByNeighborIds:
-  - aleric
+  mapArt: {x: 0.859375, y: 0.2890625}

@@ -15,6 +15,22 @@ namespace WhereIsDave.AI
         [Tooltip("Dave starts the day at a random stop at least this far from the player (m).")]
         [Min(0)] public float startMinDistance = 45;
 
+        [Tooltip("A paw print found less than this long ago counts as being on his heels (s).")]
+        [Min(0)] public float freshTrackSeconds = 12;
+        [Tooltip("He only escapes through a passage this close (m).")]
+        [Min(0)] public float shortcutRange = 16;
+        [Tooltip("Extra score of the greenhouse in the last minute.")]
+        [Min(0)] public float eveningGreenhouseBonus = .35f;
+        [Tooltip("Kaelen may offer a hint from this moment of the day (s).")]
+        [Min(0)] public float hintAfterSeconds = 240;
+
+        [Header("Shyness")]
+        [Tooltip("A full Dave leaves his stop when the player watches him from this close (m) for this long (s).")]
+        [Min(0)] public float watchRange = 13;
+        [Min(0)] public float watchPatience = 3.5f;
+        [Tooltip("Speed while he slips away to another stop (m/s).")]
+        [Min(.1f)] public float slipSpeed = 4.6f;
+
         [Header("Run-local learning")]
         public bool enableLearning = true;
         [Min(1)] public int chaseSuccessThreshold = 2;

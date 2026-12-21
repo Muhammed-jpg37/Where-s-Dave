@@ -61,6 +61,15 @@ namespace WhereIsDave.AI
         [Min(.1f)] public float streetCost=6, sidewalkCost=3, coverCost=1, catPathCost=.8f;
         [Min(1)] public float signalDistance=10;
 
+        [Header("Poses (degrees, metres)")]
+        [Tooltip("Seconds to lie down, stand up or lower the head.")]
+        [Min(.05f)] public float poseTime = .7f;
+        [Tooltip("Asleep: how far the body sinks, how far the legs stretch out and the head and tail go down.")]
+        public float sleepDrop = .12f;
+        public float sleepLegs = 82f, sleepNeck = 28f, sleepTail = 115f;
+        [Tooltip("Eating: how far the head bows, and how much it nibbles.")]
+        public float eatNeck = 58f, eatNibble = 6f;
+
         [Header("Randomness")]
         [Tooltip("0 = a new random route every run; any other value repeats the same run (tests, debugging).")]
         public int randomSeed = 0;

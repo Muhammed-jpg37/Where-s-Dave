@@ -27,6 +27,23 @@ MonoBehaviour:
   bowlRange: 6
   bowlLifetime: 45
   bowlHunger: 0.3
+  bowlsPerDay: 3
+  bowlsPerFind: 1
+  guessHold: 20
+  hungerSignRange: 14
+  runInSight: 1.1
+  walkInSight: 0.22
+  standNear: 0.09
+  runNoise: 0.78
+  walkNoise: 0.14
+  landingNoise: 0.26
+  eveningSight: 0.75
+  alertWalk: 0.72
+  calmAfterHide: 2
+  peekTurnSpeed: 120
+  hideRange: 16
+  hideDistanceCost: 0.65
+  hiddenBonus: 12
   guessRadius: 3
   inviteRadius: 2
   deliveryRadius: 2.5

@@ -20,6 +20,16 @@ namespace WhereIsDave.Investigation
         }
 
         [Serializable]
+        public sealed class ClueReply
+        {
+            [Tooltip("Clue number (SO clue id, e.g. 03).")]
+            public string clueId;
+            [Tooltip("Stop id this habit belongs to (e.g. grocery). It goes into the notebook. Empty: nothing to note.")]
+            public string stopId;
+            [TextArea] public string line;
+        }
+
+        [Serializable]
         public sealed class Profile
         {
             public Neighbor who;
@@ -27,6 +37,10 @@ namespace WhereIsDave.Investigation
             public Topic[] topics;
             [Tooltip("Said in turn when no topic fits.")]
             [TextArea] public string[] otherwise;
+            [Tooltip("Clues that concern this neighbor: showing one makes them tell a habit of Dave's.")]
+            public ClueReply[] clues = Array.Empty<ClueReply>();
+            [Tooltip("Said when the clue does not concern them.")]
+            [TextArea] public string otherClue;
         }
 
         [TextArea(3, 8)] public string setting;
@@ -36,6 +50,15 @@ namespace WhereIsDave.Investigation
         public Profile Get(Neighbor who)
         {
             foreach (var profile in profiles) if (profile.who == who) return profile;
+            return null;
+        }
+
+        /// <summary>What this neighbor says about a clue that concerns them, or null.</summary>
+        public ClueReply Reply(Neighbor who, string clueId)
+        {
+            var profile = Get(who);
+            if (profile?.clues == null) return null;
+            foreach (var reply in profile.clues) if (reply.clueId == clueId) return reply;
             return null;
         }
 

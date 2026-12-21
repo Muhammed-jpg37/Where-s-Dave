@@ -30,19 +30,19 @@ namespace WhereIsDave.EditorTools
 
         struct StopSpec
         {
-            public string file, id, name; public int number; public NeedWeights w; public DaveActivity act; public string[] knownBy; public Vector3 pos;
-            public StopSpec(string file, string id, string name, int number, NeedWeights w, DaveActivity act, string[] knownBy, Vector3 pos)
-            { this.file = file; this.id = id; this.name = name; this.number = number; this.w = w; this.act = act; this.knownBy = knownBy; this.pos = pos; }
+            public string file, id, name; public int number; public NeedWeights w; public DaveActivity act; public Vector3 pos;
+            public StopSpec(string file, string id, string name, int number, NeedWeights w, DaveActivity act, Vector3 pos)
+            { this.file = file; this.id = id; this.name = name; this.number = number; this.w = w; this.act = act; this.pos = pos; }
         }
 
         // GDD 5.1 table: weights (hunger, sleep, curiosity, sociability), who knows it; positions from the GDD 7 sketch.
         static readonly StopSpec[] Stops =
         {
-            new StopSpec("SO_Stop_1_BehindGrocery", "grocery", "Behind the grocery", 1, new NeedWeights(0.8f, 0f, 0.2f, 0f), DaveActivity.Eat, new[] { "bram" }, new Vector3(0f, 0f, -24f)),
-            new StopSpec("SO_Stop_2_WrensGarden", "wren_garden", "Wren's garden", 2, new NeedWeights(0f, 0f, 0.5f, 0.7f), DaveActivity.Play, new[] { "wren" }, new Vector3(27f, 0f, -30f)),
-            new StopSpec("SO_Stop_3_ParkBench", "park_bench", "Park bench", 3, new NeedWeights(0f, 0.6f, 0f, 0.2f), DaveActivity.Sleep, new[] { "isolde" }, new Vector3(-22f, 0f, 23f)),
-            new StopSpec("SO_Stop_4_UnderBalcony", "isolde_balcony", "Under Isolde's balcony", 4, new NeedWeights(0.6f, 0f, 0f, 0.4f), DaveActivity.Eat, new[] { "isolde" }, new Vector3(7f, 0f, 22.8f)),
-            new StopSpec("SO_Stop_5_Greenhouse", "greenhouse", "Sir Aleric's greenhouse", 5, new NeedWeights(0f, 0.9f, 0f, 0.5f), DaveActivity.Sleep, new[] { "aleric" }, new Vector3(31f, 0f, 22f)),
+            new StopSpec("SO_Stop_1_BehindGrocery", "grocery", "Behind the grocery", 1, new NeedWeights(0.8f, 0f, 0.2f, 0f), DaveActivity.Eat, new Vector3(0f, 0f, -24f)),
+            new StopSpec("SO_Stop_2_WrensGarden", "wren_garden", "Wren's garden", 2, new NeedWeights(0f, 0f, 0.5f, 0.7f), DaveActivity.Play, new Vector3(27f, 0f, -30f)),
+            new StopSpec("SO_Stop_3_ParkBench", "park_bench", "Park bench", 3, new NeedWeights(0f, 0.6f, 0f, 0.2f), DaveActivity.Sleep, new Vector3(-22f, 0f, 23f)),
+            new StopSpec("SO_Stop_4_UnderBalcony", "isolde_balcony", "Under Isolde's balcony", 4, new NeedWeights(0.6f, 0f, 0f, 0.4f), DaveActivity.Eat, new Vector3(7f, 0f, 22.8f)),
+            new StopSpec("SO_Stop_5_Greenhouse", "greenhouse", "Sir Aleric's greenhouse", 5, new NeedWeights(0f, 0.9f, 0f, 0.5f), DaveActivity.Sleep, new Vector3(31f, 0f, 22f)),
         };
 
         [MenuItem("Tools/Where's Dave/Phase 2/Build Neighborhood Greybox + NavMesh")]
@@ -91,7 +91,7 @@ namespace WhereIsDave.EditorTools
                     // Only new assets get the GDD values; existing ones keep any balance changes made in the inspector.
                     so = ScriptableObject.CreateInstance<StopDefinition>();
                     so.stopId = spec.id; so.displayName = spec.name; so.mapNumber = spec.number;
-                    so.needWeights = spec.w; so.activity = spec.act; so.knownByNeighborIds = spec.knownBy;
+                    so.needWeights = spec.w; so.activity = spec.act;
                     AssetDatabase.CreateAsset(so, path);
                 }
                 result[i] = so;

@@ -17,11 +17,17 @@ MonoBehaviour:
   activityDurationMax: 40
   walkSpeed: 2
   fleeSpeed: 5
+  followSpeed: 3.3
+  followGap: 1.5
+  followLostDistance: 7.5
   angularSpeed: 540
   acceleration: 10
   arrivalDistance: 0.75
   hideDuration: 15
+  hideRunLimit: 8
   stuckTimeout: 60
+  recoverySleep: 8
+  fallbackRoute: 0100000002000000050000000400000003000000i
   pawModel: {fileID: 5133264371119483593, guid: feeb72e17686432478b5b9cef9ed7d69, type: 3}
   furModel: {fileID: 5525178702936340052, guid: 65ee3583d1dfdad4ea1f1756db349edc, type: 3}
   initialNeeds: {x: 0.2, y: 0.6}
@@ -40,4 +46,11 @@ MonoBehaviour:
   coverCost: 1
   catPathCost: 0.8
   signalDistance: 10
+  poseTime: 0.7
+  sleepDrop: 0.12
+  sleepLegs: 82
+  sleepNeck: 28
+  sleepTail: 115
+  eatNeck: 58
+  eatNibble: 6
   randomSeed: 0

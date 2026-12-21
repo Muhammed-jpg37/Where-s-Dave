@@ -19,6 +19,10 @@ namespace WhereIsDave.Core
         };
         public static readonly Vector3[] HideSpots={new(-21,0,-9),new(20,0,10),new(-23,0,-29),
             new(37.2f,0,-34),new(-44.8f,0,22),new(45,0,24),new(13,0,7)};
+        /// <summary>Half axes of the oval street and the oval park path, both around RingCenter.</summary>
+        public static readonly Vector2 StreetRing=new(38,26), PathRing=new(24,15.5f), RingCenter=new(0,1);
+        public static bool OnRing(Vector3 p,Vector2 ring,float band)
+            =>Mathf.Abs(new Vector2((p.x-RingCenter.x)/ring.x,(p.z-RingCenter.y)/ring.y).magnitude-1)<band;
         public static readonly Vector3[] ShortcutCenters={new(-19,0,-8),new(20,0,8),new(36,0,23)};
     }
 }

@@ -7,6 +7,8 @@ from random import Random
 import wave
 
 RATE = 22050
+# Since 21.12.2026 steps, meow, ambience and music are CC0 recordings (Docs/credits.md):
+# running this again would overwrite them.
 ROOT = Path(__file__).resolve().parents[1] / "Assets/_Project/Resources/Audio"
 TAU = 2 * pi
 

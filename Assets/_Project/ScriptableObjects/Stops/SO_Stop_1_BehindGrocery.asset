@@ -21,5 +21,4 @@ MonoBehaviour:
     curiosity: 0.2
     sociability: 0
   activity: 0
-  knownByNeighborIds:
-  - bram
+  mapArt: {x: 0.33919272, y: 0.79785156}

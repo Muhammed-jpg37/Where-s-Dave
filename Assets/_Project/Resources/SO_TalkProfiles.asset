@@ -36,6 +36,14 @@ MonoBehaviour:
     - Ha! You know, a customer asked me the same thing yesterday.
     - I could talk about that all day, but the fish won't sell itself.
     - Good question, my friend. I'll think it over behind the counter.
+    clues:
+    - clueId: 03
+      stopId: grocery
+      line: That was my mackerel! When Dave is hungry, he comes behind my shop.
+    - clueId: 04
+      stopId: grocery
+      line: Ah, my ledger. Yes, the cat food is for Dave. He eats behind my shop, my friend.
+    otherClue: Hm, that one tells me nothing, my friend.
   - who: 1
     persona: a cheerful eight-year-old child in a red jacket. You call Dave 'Cinnamon' and think he is your secret pet. You love drawing, bikes and your garden. You use short, excited sentences.
     topics:
@@ -59,6 +67,14 @@ MonoBehaviour:
     - Really? That's so cool!
     - Hmm, I don't know. I'm eight.
     - Can you ride a bike and say that at the same time? I can!
+    clues:
+    - clueId: 05
+      stopId: wren_garden
+      line: Those are Cinnamon's paws! He comes to my garden when he wants to play.
+    - clueId: 06
+      stopId: wren_garden
+      line: That's my drawing! Cinnamon visits my garden when he wants to play.
+    otherClue: I don't know what that is.
   - who: 2
     persona: 'a dignified, quiet old gentleman who grows plants in his greenhouse. You speak in very few, dry words. Secret: there is a surprise in the greenhouse that you do not want spoiled; you only hint that it is small and sleepy.'
     topics:
@@ -78,6 +94,20 @@ MonoBehaviour:
     - Hm.
     - Perhaps.
     - I prefer plants. They do not ask.
+    clues:
+    - clueId: 09
+      stopId: greenhouse
+      line: So you heard the bell. He naps in my greenhouse. It is warm there, and nobody shouts.
+    - clueId: 10
+      stopId: greenhouse
+      line: My blanket. Very well. He sleeps in my greenhouse when he is tired.
+    - clueId: 11
+      stopId: greenhouse
+      line: That bowl is not for Dave. But yes, he rests in my greenhouse, most of all towards evening.
+    - clueId: 12
+      stopId: greenhouse
+      line: A paw on my glass. He sleeps in there when he is tired.
+    otherClue: That is not mine. Still, you look carefully.
   - who: 3
     persona: a theatrical gossip who drinks tea on her balcony. You adore rumors about everyone and exaggerate, and you are not always right.
     topics:
@@ -103,6 +133,17 @@ MonoBehaviour:
     - Oh, I could tell you things about that, darling.
     - I heard something about that, but my lips are sealed. Mostly.
     - How delicious. Go on.
+    clues:
+    - clueId: 07
+      stopId: isolde_balcony
+      line: My saucer! All right, no gossip this time. I feed him under my balcony when he is hungry.
+    - clueId: 08
+      stopId: isolde_balcony
+      line: The wind broke that pot, not Dave. He only comes under my balcony to eat. No gossip this time.
+    - clueId: 02
+      stopId: park_bench
+      line: From up here I can see that bench. He naps there when he is tired. No gossip this time.
+    otherClue: Nothing to do with me, darling.
   - who: 4
     persona: a round, warm neighborhood auntie in a flowered apron and big glasses. Dave is your beloved cat. You worry a lot, call the player 'dear' and want Dave home before sunset. You have not seen him since this morning. You do not know that the neighbors feed him.
     topics:
@@ -122,3 +163,8 @@ MonoBehaviour:
     - You are kind to talk with me, dear. It calms my nerves.
     - Oh, I can hardly think straight until he is home.
     - That's nice, dear. Have you eaten?
+    clues:
+    - clueId: 01
+      stopId: 
+      line: Oh, that photo. We took it on this very doorstep. He sat beside me every evening since.
+    otherClue: I don't know what to make of that, dear.

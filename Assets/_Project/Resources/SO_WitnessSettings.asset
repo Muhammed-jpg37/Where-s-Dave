@@ -18,3 +18,10 @@ MonoBehaviour:
   budget: 200
   outputTokens: 90
   offline: 0
+  atStopRange: 6
+  gossipChance: 0.5
+  rememberedTurns: 3
+  replySentences: 3
+  replyLength: 260
+  conflictSeconds: 30
+  clueStopRange: 16

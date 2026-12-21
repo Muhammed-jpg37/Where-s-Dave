@@ -20,8 +20,7 @@ namespace WhereIsDave.AI
         void LateUpdate()
         {
             if (!sleep) return;
-            bool sleeping = cat.State == DaveState.RecoverySleep ||
-                (cat.State == DaveState.Activity && cat.CurrentStop && cat.CurrentStop.Definition.activity == DaveActivity.Sleep);
+            bool sleeping = cat.IsSleeping;
             if (sleeping && !sleep.isPlaying) sleep.Play();
             else if (!sleeping && sleep.isPlaying) sleep.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }

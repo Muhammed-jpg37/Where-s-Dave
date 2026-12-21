@@ -81,3 +81,7 @@ User prompt (short): "tüm önerilerinin çözümünü sırayla uygula; modeli d
 ## 21.12.2026 · Package B, look and story (Claude, Opus 5.5)
 
 User prompt (short): "Paket B'ye başla". Claude wrote the story texts from the GDD (opening, tips, ending, loss texts), the intro, tips, kitten and reunion scripts, the day clock, the shared UI style, and the editor builders for the park props and the neighbors' looks, and turned Kaelen's house. Human review pending.
+
+## 21.12.2026 · Visibility target and package C (Claude, Opus 5.5)
+
+User prompt (short): "%35 hedefini tutturmanı istiyorum; Paket C'yi de yap, atlama". Claude measured with the simulation bot when Dave is in view, wrote the rule that a full Dave leaves when watched, the clue picker and the neighbors' lines about clues, the contradiction and map pages, the coded poses and the sound player, chose the CC0 recordings and cut and levelled them with a script. Human review and a listening test pending.

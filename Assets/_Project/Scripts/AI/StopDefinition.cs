@@ -20,7 +20,7 @@ namespace WhereIsDave.AI
         public NeedWeights needWeights;
         [Tooltip("What Dave does here.")]
         public DaveActivity activity;
-        [Tooltip("Neighbor ids who know about this stop (become SO_Neighbor references in Phase 8).")]
-        public string[] knownByNeighborIds = new string[0];
+        [Tooltip("Place of this stop on the map drawing: 0-1 from the left and from the top.")]
+        public Vector2 mapArt;
     }
 }

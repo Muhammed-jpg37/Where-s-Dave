@@ -21,5 +21,4 @@ MonoBehaviour:
     curiosity: 0.5
     sociability: 0.7
   activity: 2
-  knownByNeighborIds:
-  - wren
+  mapArt: {x: 0.74088544, y: 0.8154297}

@@ -4,29 +4,45 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using WhereIsDave.AI;
 using WhereIsDave.Player;
+using WhereIsDave.UI;
 
 namespace WhereIsDave.Core
 {
     public enum AudioCue
     {
         GrassStep, PavedStep, Clue, Paper, Bowl, Wrong, EveningBell,
-        Delivery, Sunset, Click, Collar, Meow, ParkAmbience, Morning, Evening, FinalMinute
+        Delivery, Sunset, Click, Collar, Meow, ParkAmbience, Morning, Evening, FinalMinute, Purr
     }
 
     public sealed class ParkAudio : MonoBehaviour
     {
         public static ParkAudio Current {get;private set;}
-        readonly Dictionary<AudioCue,AudioClip> clips=new();
+        /// <summary>Every cue may have variants: GrassStep, GrassStep2, GrassStep3 ...</summary>
+        readonly Dictionary<AudioCue,List<AudioClip>> clips=new();
+        readonly Dictionary<AudioCue,int> lastVariant=new();
+        ParkAudioSettings settings;
         GameManager game;
         DaveBrain cat;
         CharacterController motor;
-        AudioSource ui,nearby,ambience;
+        AudioSource ui,nearby,ambience,purr;
         readonly AudioSource[] mix=new AudioSource[2];
         int lead;
         float stepDistance;
         bool isPark;
         public AudioCue Music {get;private set;}
-        public bool HasClip(AudioCue cue)=>clips.TryGetValue(cue,out var clip) && clip;
+        public bool HasClip(AudioCue cue)=>clips.TryGetValue(cue,out var list) && list.Count>0;
+        public int Variants(AudioCue cue)=>clips.TryGetValue(cue,out var list)?list.Count:0;
+
+        AudioClip Pick(AudioCue cue)
+        {
+            if(!HasClip(cue))return null;
+            var list=clips[cue];
+            int index=Random.Range(0,list.Count);
+            // The same step twice in a row sounds like a machine.
+            if(list.Count>1 && lastVariant.TryGetValue(cue,out int last) && index==last)index=(index+1)%list.Count;
+            lastVariant[cue]=index;
+            return list[index];
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Register()
@@ -50,8 +66,14 @@ namespace WhereIsDave.Core
 
         void Start()
         {
+            settings=Resources.Load<ParkAudioSettings>("SO_ParkAudio");
+            if(!settings)settings=ScriptableObject.CreateInstance<ParkAudioSettings>();
             foreach(AudioCue cue in System.Enum.GetValues(typeof(AudioCue)))
-                clips.Add(cue,Resources.Load<AudioClip>("Audio/"+cue));
+            {
+                var list=new List<AudioClip>();
+                for(var clip=Resources.Load<AudioClip>("Audio/"+cue);clip;clip=Resources.Load<AudioClip>("Audio/"+cue+(list.Count+1)))list.Add(clip);
+                clips.Add(cue,list);
+            }
             ui=Source(transform,"Effects",false,false);
             foreach(var player in FindObjectsByType<PlayerController>(FindObjectsSortMode.None))
                 if(player.gameObject.scene==gameObject.scene)motor=player.GetComponent<CharacterController>();
@@ -64,11 +86,18 @@ namespace WhereIsDave.Core
                 if(cat)
                 {
                     nearby=Source(transform,"Dave sounds",true,false);
+                    nearby.minDistance=settings.daveHearing.x;
+                    nearby.maxDistance=settings.daveHearing.y;
+                    purr=Source(transform,"Dave purring",true,true);
+                    purr.minDistance=settings.purrHearing.x;
+                    purr.maxDistance=settings.purrHearing.y;
+                    purr.clip=Pick(AudioCue.Purr);
+                    purr.volume=0;
                     cat.StateChanged+=DaveChangedState;
                 }
                 ambience=Source(transform,"Park ambience",false,true);
-                ambience.clip=clips[AudioCue.ParkAmbience];
-                ambience.volume=.22f;
+                ambience.clip=Pick(AudioCue.ParkAmbience);
+                ambience.volume=settings.ambience*GamePreferences.Effects;
                 if(ambience.clip)ambience.Play();
             }
             mix[0]=Source(transform,"Music A",false,true);
@@ -95,14 +124,14 @@ namespace WhereIsDave.Core
 
         public void Play(AudioCue cue,float strength=1)
         {
-            if(ui && HasClip(cue))ui.PlayOneShot(clips[cue],strength);
+            if(ui && HasClip(cue))ui.PlayOneShot(Pick(cue),strength*GamePreferences.Effects);
         }
 
         public void PlayAtDave(AudioCue cue)
         {
             if(!nearby || !cat || !HasClip(cue))return;
             nearby.transform.position=cat.transform.position+Vector3.up*.25f;
-            nearby.PlayOneShot(clips[cue],.8f);
+            nearby.PlayOneShot(Pick(cue),settings.daveVoice*GamePreferences.Effects);
         }
 
         void OnFinalWarning()=>Play(AudioCue.EveningBell);
@@ -120,22 +149,34 @@ namespace WhereIsDave.Core
             if(!mix[0])return;
             if(game)
             {
-                var desired=game.Clock.Remaining<=60?AudioCue.FinalMinute:
-                    game.Clock.Normalized>=.5f?AudioCue.Evening:AudioCue.Morning;
+                var desired=game.Clock.IsFinalPhase?AudioCue.FinalMinute:
+                    game.Clock.Normalized>=settings.eveningFrom?AudioCue.Evening:AudioCue.Morning;
                 if(desired!=Music && !game.IsRunOver)SetMusic(desired);
-                ambience.volume=Mathf.MoveTowards(ambience.volume,game.State==GameState.Playing?.22f:0,
-                    Time.unscaledDeltaTime*.55f);
+                ambience.volume=Mathf.MoveTowards(ambience.volume,game.State==GameState.Playing?settings.ambience*GamePreferences.Effects:0,
+                    Time.unscaledDeltaTime*settings.ambienceFade);
+                Purring();
                 if(nearby && cat)nearby.transform.position=cat.transform.position+Vector3.up*.25f;
             }
-            float level=!game ? .34f : game.IsRunOver?0:
-                game.State==GameState.Paused?.095f:.29f;
+            float level=GamePreferences.Music*(!game ? settings.menuMusic : game.IsRunOver?0:
+                game.State==GameState.Paused?settings.pausedMusic:settings.dayMusic);
             for(int slot=0;slot<mix.Length;slot++)
             {
                 var source=mix[slot];
-                source.volume=Mathf.MoveTowards(source.volume,slot==lead?level:0,Time.unscaledDeltaTime*.36f);
+                source.volume=Mathf.MoveTowards(source.volume,slot==lead?level:0,Time.unscaledDeltaTime*settings.musicFade);
                 if(slot!=lead && source.volume<=0 && source.isPlaying)source.Stop();
             }
             TickSteps();
+        }
+
+        /// <summary>A content Dave purrs: asleep or at the food bowl. Quiet, only heard close by.</summary>
+        void Purring()
+        {
+            if(!purr || !cat || !purr.clip)return;
+            purr.transform.position=nearby.transform.position;
+            bool content=game.State==GameState.Playing && !cat.InShortcut && (cat.IsSleeping || cat.AtBowl);
+            purr.volume=Mathf.MoveTowards(purr.volume,content?settings.purr*GamePreferences.Effects:0,Time.unscaledDeltaTime*settings.ambienceFade);
+            if(content && !purr.isPlaying)purr.Play();
+            else if(!content && purr.volume<=0 && purr.isPlaying)purr.Stop();
         }
 
         void SetMusic(AudioCue cue)
@@ -144,7 +185,7 @@ namespace WhereIsDave.Core
             lead=1-lead;
             var source=mix[lead];
             source.Stop();
-            source.clip=clips[cue];
+            source.clip=Pick(cue);
             source.volume=0;
             if(source.clip)source.Play();
         }
@@ -158,15 +199,13 @@ namespace WhereIsDave.Core
             }
             var velocity=motor.velocity;
             float speed=new Vector2(velocity.x,velocity.z).magnitude;
-            if(speed<.45f){stepDistance=0;return;}
+            if(speed<settings.stepMinSpeed){stepDistance=0;return;}
             stepDistance+=speed*Time.deltaTime;
-            if(stepDistance<1.35f)return;
-            stepDistance%=1.35f;
+            if(stepDistance<settings.stepLength)return;
+            stepDistance%=settings.stepLength;
             var p=motor.transform.position;
-            float lane=Mathf.Sqrt(p.x*p.x/(38*38)+(p.z-1)*(p.z-1)/(26*26));
-            float path=Mathf.Sqrt(p.x*p.x/(24*24)+(p.z-1)*(p.z-1)/(15.5f*15.5f));
-            bool paved=isPark ? Mathf.Abs(lane-1)<.10f || Mathf.Abs(path-1)<.075f : Mathf.Abs(p.z)<7;
-            Play(paved?AudioCue.PavedStep:AudioCue.GrassStep,.26f);
+            bool paved=isPark ? ParkLayout.OnRing(p,ParkLayout.StreetRing,settings.streetBand) || ParkLayout.OnRing(p,ParkLayout.PathRing,settings.pathBand) : Mathf.Abs(p.z)<7;
+            Play(paved?AudioCue.PavedStep:AudioCue.GrassStep,settings.footstep);
         }
 
         void OnDestroy()

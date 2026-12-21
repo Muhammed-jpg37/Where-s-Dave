@@ -12,5 +12,17 @@ namespace WhereIsDave.Investigation
         [Min(0)] public int budget=200;
         [Min(1)] public int outputTokens=90;
         public bool offline;
+        [Header("What a neighbor says")]
+        [Tooltip("Dave counts as being at a stop when he is this close to it (m); otherwise he was in the street.")]
+        [Min(0)] public float atStopRange=6;
+        [Tooltip("How often Isolde names a wrong stop.")]
+        [Range(0,1)] public float gossipChance=.5f;
+        [Tooltip("Free conversation: turns the model remembers, and the longest answer.")]
+        [Min(1)] public int rememberedTurns=3, replySentences=3, replyLength=260;
+        [Header("Notebook")]
+        [Tooltip("Two sightings this close in time (s) at different places are shown side by side.")]
+        [Min(0)] public float conflictSeconds=30;
+        [Tooltip("A clue found this close to a stop is listed under it on the map (m).")]
+        [Min(0)] public float clueStopRange=16;
     }
 }

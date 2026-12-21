@@ -70,7 +70,7 @@ namespace WhereIsDave.UI
             GUI.Label(area,text,style);
         }
 
-        static readonly Color Edge=new(.76f,.69f,.58f);
+        public static readonly Color Edge=new(.76f,.69f,.58f);
         public static bool Button(Rect rect,string label,bool primary=false,int size=15)
         {
             bool hover=GUI.enabled && rect.Contains(Event.current.mousePosition);
@@ -126,10 +126,11 @@ namespace WhereIsDave.UI
             GUI.Label(new(right.x+12,top+7,width-24,26),DayTime.Label(game.Clock.Timer?.Elapsed??0)+"   Sunset "+DayTime.Sunset,ink);
             Fill(new(right.x+12,top+45,width-24,5),new Color(.76f,.69f,.59f));
             Fill(new(right.x+12,top+45,(width-24)*(1-game.Clock.Normalized),5),
-                game.Clock.Remaining<=60?new Color(.66f,.21f,.13f):Green);
-            var footer=new Rect(screenWidth-width-16,screenHeight-53,width,37);
+                game.Clock.IsFinalPhase?new Color(.66f,.21f,.13f):Green);
+            // Wider than the other plates: "10/12" must fit on the line.
+            var footer=new Rect(screenWidth-width-40,screenHeight-53,width+24,37);
             Fill(footer,Paper);
-            GUI.Label(new(footer.x+12,footer.y+6,width-24,26),$"TAB   Field notes   {clues}/{total}",ink);
+            GUI.Label(new(footer.x+12,footer.y+6,width,26),$"TAB   Field notes   {clues}/{total}",ink);
         }
     }
 }

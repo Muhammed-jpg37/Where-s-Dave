@@ -1,0 +1,19 @@
+Sounds from OpenGameArt.org, all published under CC0 1.0 (public domain dedication,
+https://creativecommons.org/publicdomain/zero/1.0/). License field of every page checked on 21.12.2026.
+
+GrassStep*.wav, PavedStep*.wav   "Fantozzi's Footsteps (Grass/Sand & Stone)" by Fantozzi, submitted by qubodup
+                                 https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+Meow.wav, Meow2.wav, Purr.wav    "Cat Purr & Meow" by Kerzoven
+                                 https://opengameart.org/content/cat-purr-meow
+Meow3.wav                        "Kitten Mew" by AntumDeluge
+                                 https://opengameart.org/content/kitten-mew
+ParkAmbience.ogg                 "Forest Ambience" by TinyWorlds
+                                 https://opengameart.org/content/forest-ambience
+Morning.ogg                      "Etirwer" by Kistol
+                                 https://opengameart.org/content/etirwer
+Evening.ogg                      "Just You and Me (Guitar)" by Pro Sensory
+                                 https://opengameart.org/content/just-you-and-me-guitar
+FinalMinute.ogg                  "Sunset Plains" by Yoiyami (75 s part, crossfaded into a loop)
+                                 https://opengameart.org/content/sunset-plains
+
+Changes: trimmed, mixed to mono (effects), high frequencies softened (grass steps), levels matched, loops crossfaded.

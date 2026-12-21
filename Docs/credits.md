@@ -11,7 +11,7 @@ Every external asset, sound, music track, font and code package used in the game
 | uGUI 2.6 (incl. TextMeshPro) | Unity package | Unity Package Manager | Unity Companion License | HUD, notebook, menus | 08.12.2026 (template) |
 | MCP for Unity 10.3.0 | Editor tool (not in builds) | https://github.com/CoplayDev/unity-mcp | MIT | AI-assisted editor automation | 08.12.2026 |
 
-External art sources are recorded below. Phase 13 audio remains original temporary synthesized audio.
+External art and sound sources are recorded below.
 CC0 packs keep their license file in `Docs/third_party/`.
 
 ## Witness dialogue · 17 December 2026
@@ -27,6 +27,8 @@ ParkArtwork.png is the park layout illustration generated in ChatGPT ImageGen fr
 ## Phase 13 audio
 
 All 16 temporary game audio files were synthesized for Where's Dave by Codex using Tools/Generate-PlaceholderAudio.py. They use original programmed plucks, tones and seeded noise. No samples, recorded voices, external sound libraries or existing songs were used.
+
+**Partly replaced 21.12.2026:** steps, meow, ambience and music are recordings now (see "Recorded sounds"). Bowl, click, clue, collar, delivery, bells, paper and the losing sounds are still these synthesized files.
 
 ## Phase 14 art · 18 December 2026
 
@@ -57,3 +59,17 @@ Kaelen uses the "Formal" character from Quaternius [Ultimate Modular Women](http
 ## Park props · 21 December 2026
 
 Fences, flowers, grass, lamps, benches, mailboxes, crates, name boards, bicycle, tea table, kittens and the neighbors' aprons, mustaches and sleeves are built from Unity primitives by our own editor scripts (`ParkDecor`, `ParkKittens`, `NeighborLooks`, written with Claude). No external asset was added.
+
+## Recorded sounds · 21 December 2026
+
+All CC0 1.0, from OpenGameArt.org. Details in `Docs/third_party/OpenGameArt-CC0-Sounds.txt`.
+
+| File | Work | Author |
+| --- | --- | --- |
+| GrassStep*, PavedStep* | [Fantozzi's Footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | Fantozzi (submitted by qubodup) |
+| Meow, Meow2, Purr | [Cat Purr & Meow](https://opengameart.org/content/cat-purr-meow) | Kerzoven |
+| Meow3 | [Kitten Mew](https://opengameart.org/content/kitten-mew) | AntumDeluge |
+| ParkAmbience | [Forest Ambience](https://opengameart.org/content/forest-ambience) | TinyWorlds |
+| Morning (also menu) | [Etirwer](https://opengameart.org/content/etirwer) | Kistol |
+| Evening | [Just You and Me (Guitar)](https://opengameart.org/content/just-you-and-me-guitar) | Pro Sensory |
+| FinalMinute | [Sunset Plains](https://opengameart.org/content/sunset-plains) | Yoiyami |

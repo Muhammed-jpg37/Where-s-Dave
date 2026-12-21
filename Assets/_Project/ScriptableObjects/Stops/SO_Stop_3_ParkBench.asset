@@ -21,5 +21,4 @@ MonoBehaviour:
     curiosity: 0
     sociability: 0.2
   activity: 1
-  knownByNeighborIds:
-  - isolde
+  mapArt: {x: 0.5345052, y: 0.5546875}

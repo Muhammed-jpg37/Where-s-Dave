@@ -20,10 +20,11 @@ namespace WhereIsDave.Investigation
         }
         readonly List<Entry> entries = new();
         readonly HashSet<string> ids = new();
-        readonly List<(string witness,string stop,string text,float time,int day)> statements = new();
+        readonly List<(string witness,string stop,string text,float time,int day,float seen)> statements = new();
         readonly List<(string stop,float time,bool correct)> guesses = new();
         public IReadOnlyList<Entry> Clues => entries;
-        public IReadOnlyList<(string witness,string stop,string text,float time,int day)> Statements => statements;
+        /// <summary>time: when it was told. seen: when the neighbor saw Dave, or -1 if they did not say.</summary>
+        public IReadOnlyList<(string witness,string stop,string text,float time,int day,float seen)> Statements => statements;
         public IReadOnlyList<(string stop,float time,bool correct)> Guesses => guesses;
         readonly SortedSet<string> profiles=new(StringComparer.Ordinal);
         public IReadOnlyCollection<string> Profiles => profiles;
@@ -58,17 +59,35 @@ namespace WhereIsDave.Investigation
             return true;
         }
         readonly HashSet<string> observations=new();
-        public void AddWitness(string id,string name,string place,string text,float time)
+        public void AddWitness(string id,string name,string place,string text,float time,float seen=-1)
         {
-            if(observations.Add(id)) AddStatement(name,place,text,time);
+            if(observations.Add(id)) AddStatement(name,place,text,time,seen);
         }
-        public void AddStatement(string witness,string stop,string text,float time)
+        public void AddStatement(string witness,string stop,string text,float time,float seen=-1)
         {
             EvidenceToday++;
             FindsToday++;
             profiles.Add(witness);
-            statements.Add((witness,stop,text,time,Day));
+            statements.Add((witness,stop,text,time,Day,seen));
             Changed?.Invoke();
+        }
+        /// <summary>
+        /// Pairs of statements (indexes, newest first) that name different places at about the same time.
+        /// The notebook only shows them side by side; it never says which one is true.
+        /// </summary>
+        public List<(int first,int second)> Conflicts(float seconds)
+        {
+            var pairs=new List<(int,int)>();
+            for(int b=statements.Count-1;b>0;b--)
+                for(int a=b-1;a>=0;a--)
+                {
+                    var one=statements[a];
+                    var two=statements[b];
+                    if(one.day!=two.day || one.seen<0 || two.seen<0 || one.stop==two.stop) continue;
+                    if(one.stop==WitnessMemory.Street || two.stop==WitnessMemory.Street) continue;
+                    if(Mathf.Abs(one.seen-two.seen)<=seconds) pairs.Add((a,b));
+                }
+            return pairs;
         }
         public void AddGuess(string stop,float time,bool correct)
         {

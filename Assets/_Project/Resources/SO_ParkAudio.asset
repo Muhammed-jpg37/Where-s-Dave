@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5404bf5bbf09b604198ac6abbc5e4778, type: 3}
+  m_Name: SO_ParkAudio
+  m_EditorClassIdentifier: WhereIsDave.Runtime::WhereIsDave.Core.ParkAudioSettings
+  menuMusic: 0.34
+  dayMusic: 0.29
+  pausedMusic: 0.095
+  musicFade: 0.36
+  eveningFrom: 0.5
+  ambience: 0.22
+  ambienceFade: 0.55
+  daveVoice: 0.8
+  purr: 0.5
+  footstep: 0.26
+  daveHearing: {x: 1.5, y: 16}
+  purrHearing: {x: 1, y: 7}
+  stepLength: 1.35
+  stepMinSpeed: 0.45
+  streetBand: 0.1
+  pathBand: 0.075

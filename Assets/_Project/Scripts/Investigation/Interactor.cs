@@ -44,6 +44,8 @@ namespace WhereIsDave.Investigation
         bool journal;
         int page;
         Vector2 scroll;
+        readonly NotebookMap map=new();
+        readonly NotebookWitnesses witnessPage=new();
         LineRenderer ring;
         Material ink;
         float noticeUntil;
@@ -272,44 +274,29 @@ namespace WhereIsDave.Investigation
             var view=new Rect(22,131,width-44,height-152);
             if(page==2) DrawMap(view);
             else if(page==3) DrawGuesses(view);
-            else DrawEntries(view);
+            else if(page==1) witnessPage.Draw(view,Book,ref scroll);
+            else DrawClues(view);
             GUI.EndGroup();
         }
 
-        void DrawEntries(Rect view)
+        void DrawClues(Rect view)
         {
             var title=FieldUI.Label(17,FieldUI.Ink,true);
             var body=FieldUI.Label(15,FieldUI.Ink);
-            bool clues=page==0;
-            var known=clues?"":string.Join("  ·  ",Book.Profiles);
-            float header=known.Length==0?0:35;
-            int count=clues?Book.Clues.Count:Book.Statements.Count;
-            bool track=clues && Book.LastTrack.HasValue;
-            float entryHeight=76;
+            int count=Book.Clues.Count;
+            bool track=Book.LastTrack.HasValue;
+            const float entryHeight=76;
             float width=view.width-20;
-            scroll=GUI.BeginScrollView(view,scroll,new Rect(0,0,width,Mathf.Max(view.height-1,(count+(track?1:0))*entryHeight+header)));
-            if(header>0)GUI.Label(new(4,4,width-8,30),known,body);
+            scroll=GUI.BeginScrollView(view,scroll,new Rect(0,0,width,Mathf.Max(view.height-1,(count+(track?1:0))*entryHeight)));
             if(count==0 && !track)
-                GUI.Label(new(4,header+6,width-8,60),clues?"Inspect clues with E to fill these pages.":"Talk to a neighbor to record a sighting.",body);
+                GUI.Label(new(4,6,width-8,60),"Inspect clues with E to fill these pages.",body);
             for(int i=0;i<count;i++)
             {
-                string heading,detail;
-                if(clues)
-                {
-                    var entry=Book.Clues[i];
-                    heading=entry.clue.title+"   /   "+entry.place;
-                    detail=entry.clue.observation;
-                }
-                else
-                {
-                    var entry=Book.Statements[count-1-i];
-                    heading=entry.witness+"   /   Day "+entry.day;
-                    detail=entry.text;
-                }
-                float y=header+i*entryHeight;
-                FieldUI.Fill(new(0,y,width,1),new Color(.78f,.70f,.58f));
-                GUI.Label(new(4,y+5,width-8,28),heading,title);
-                GUI.Label(new(4,y+31,width-8,43),detail,body);
+                var entry=Book.Clues[i];
+                float y=i*entryHeight;
+                FieldUI.Fill(new(0,y,width,1),FieldUI.Edge);
+                GUI.Label(new(4,y+5,width-8,28),entry.clue.title+"   /   "+entry.place,title);
+                GUI.Label(new(4,y+31,width-8,43),entry.clue.observation,body);
             }
             if(track && Book.LastTrack is { } recent)
                 GUI.Label(new(4,count*entryHeight+6,width-8,64),"Latest trail   "+DayTime.Label(recent.time)+"\n"+recent.text,body);
@@ -333,41 +320,10 @@ namespace WhereIsDave.Investigation
 
         void DrawMap(Rect view)
         {
-            var markers=StopMarker.Active.Where(marker=>marker && marker.Definition).OrderBy(marker=>marker.Definition.mapNumber).ToArray();
-            if(markers.Length==0)
-            {
-                GUI.Label(view,"No mapped stops in this scene.",FieldUI.Label(16,FieldUI.Ink));
-                return;
-            }
-            StopMarker nearby=null;
-            float mapWidth=view.width*.57f;
-            var map=new Rect(view.x,view.y,mapWidth,view.height);
-            FieldUI.Fill(map,new Color(.86f,.89f,.78f));
-            var style=FieldUI.Label(16,FieldUI.Ink,true);
-            GUI.Label(new(map.x+12,map.y+8,88,26),"N ^",style);
-            float minX=markers.Min(m=>m.Position.x),maxX=markers.Max(m=>m.Position.x);
-            float minZ=markers.Min(m=>m.Position.z),maxZ=markers.Max(m=>m.Position.z);
-            for(int i=0;i<markers.Length;i++)
-            {
-                var marker=markers[i];
-                if(recovery && recovery.CanGuess(marker) && (!nearby || (marker.Position-transform.position).sqrMagnitude<(nearby.Position-transform.position).sqrMagnitude)) nearby=marker;
-                float x=map.x+20+(map.width-62)*Mathf.InverseLerp(minX,maxX,marker.Position.x);
-                float y=map.y+40+(map.height-77)*(1-Mathf.InverseLerp(minZ,maxZ,marker.Position.z));
-                FieldUI.Fill(new(x,y,26,26),FieldUI.Green);
-                GUI.Label(new(x+5,y,22,22),marker.Definition.mapNumber.ToString(),FieldUI.Label(15,Color.white,true));
-                GUI.Label(new(map.xMax+12,view.y+i*37,view.width-mapWidth-12,37),
-                    marker.Definition.mapNumber+"   "+marker.Definition.displayName,style);
-            }
-            var action=new Rect(map.xMax+12,view.yMax-60,view.width-mapWidth-12,49);
-            if(nearby)
-            {
-                if(FieldUI.Button(action,"Dave is here\n"+nearby.Definition.displayName,true))
-                {
-                    SetJournal(false);
-                    recovery.Guess(nearby,Book,Elapsed);
-                }
-            }
-            else GUI.Label(action,"Go to a stop to make a guess.",style);
+            var guess=map.Draw(view,this,recovery);
+            if(!guess)return;
+            SetJournal(false);
+            recovery.Guess(guess,Book,Elapsed);
         }
 
         float viewWidth,viewHeight;

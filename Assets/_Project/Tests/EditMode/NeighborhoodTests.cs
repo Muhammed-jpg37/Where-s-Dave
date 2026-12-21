@@ -41,12 +41,12 @@ namespace WhereIsDave.Tests
         List<T> InScene<T>() where T : Component =>
             _scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<T>(true)).ToList();
 
-        [TestCase("grocery", 0.8f, 0f, 0.2f, 0f, DaveActivity.Eat, "bram")]
-        [TestCase("wren_garden", 0f, 0f, 0.5f, 0.7f, DaveActivity.Play, "wren")]
-        [TestCase("park_bench", 0f, 0.6f, 0f, 0.2f, DaveActivity.Sleep, "isolde")]
-        [TestCase("isolde_balcony", 0.6f, 0f, 0f, 0.4f, DaveActivity.Eat, "isolde")]
-        [TestCase("greenhouse", 0f, 0.9f, 0f, 0.5f, DaveActivity.Sleep, "aleric")]
-        public void StopAsset_MatchesGddTable(string id, float hunger, float sleep, float curiosity, float social, DaveActivity activity, string knownBy)
+        [TestCase("grocery", 0.8f, 0f, 0.2f, 0f, DaveActivity.Eat)]
+        [TestCase("wren_garden", 0f, 0f, 0.5f, 0.7f, DaveActivity.Play)]
+        [TestCase("park_bench", 0f, 0.6f, 0f, 0.2f, DaveActivity.Sleep)]
+        [TestCase("isolde_balcony", 0.6f, 0f, 0f, 0.4f, DaveActivity.Eat)]
+        [TestCase("greenhouse", 0f, 0.9f, 0f, 0.5f, DaveActivity.Sleep)]
+        public void StopAsset_MatchesGddTable(string id, float hunger, float sleep, float curiosity, float social, DaveActivity activity)
         {
             var stop = LoadStops().SingleOrDefault(s => s.stopId == id);
             Assert.IsNotNull(stop, $"SO_Stop with id {id} missing");
@@ -55,7 +55,6 @@ namespace WhereIsDave.Tests
             Assert.AreEqual(curiosity, stop.needWeights.curiosity, 1e-4f);
             Assert.AreEqual(social, stop.needWeights.sociability, 1e-4f);
             Assert.AreEqual(activity, stop.activity);
-            CollectionAssert.Contains(stop.knownByNeighborIds, knownBy);
         }
 
         [Test]

@@ -4,6 +4,14 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 21.12.2026 · Visibility target and package C
+
+**Done:** a full Dave leaves when watched (`DaveDirector`, `DaveBrain.SlipAway`); clue picker with relevant clues (`WitnessTalk`, `TalkProfiles.clues`); contradictions side by side (`NotebookWitnesses`, `Notebook.Conflicts`); park drawing as map (`NotebookMap`, `MapProjection`); random gossip stop; CC0 sounds with music / effects volume (`ParkAudio`, `SO_ParkAudio`); sleeping and eating poses (`DaveVisualAnimation`); constants moved to settings assets (GDD v1.10).
+**Bot:** Dave in view 32 % of the time on average over 34 days that were not used for tuning (24 + 10 days; single days 20-61 %, before 47 %). 34 of 34 days won, median about 3 minutes, before about 100 s.
+**Verified:** EditMode 61/61, PlayMode 45/45 (3 new; one new test needed a better viewpoint and was rerun). Looked at in the editor: map and witness pages, clue picker and answer, settings, both poses.
+**Not verified:** nobody has listened to the sounds yet (levels were only measured); a build, a 4K screen, a human keyboard playthrough.
+**Next:** package D (delivery) after the user's approval; the build needs its own approval.
+
 ## 21.12.2026 · Package B (look and story)
 
 **Done:** opening talk, first-day tips, kittens, ending scene and loss texts (`SO_Story`, `StoryIntro`, `TutorialTips`, `KittenNest`, `Reunion`); day clock 09:00-19:00 (`DayTime`); scaled HUD, notebook and dialogue with menu buttons (`FieldUI`); Kaelen's house turned to the lane, name boards, fences, flowers, lamps and props (`ParkDecor`, `ParkKittens`, `LowPolyShape`); Bram, Aleric and Wren dressed (`NeighborLooks`) (GDD v1.9).

@@ -23,7 +23,9 @@ namespace WhereIsDave.AI
         StopMarker campStop;
         float campTime;
         public DaveAdaptation Adaptation { get; private set; }
-        float nextEscape,nextHelp,alone;
+        float nextEscape,nextHelp,alone,watched;
+        /// <summary>How often he left because the player kept watching.</summary>
+        public int SlippedAway {get;private set;}
         public float Closeness {get;private set;}
         public int Traversals {get;private set;}
 
@@ -107,12 +109,23 @@ namespace WhereIsDave.AI
             float distance=Vector3.Distance(actor.transform.position,transform.position);
             bool sees=distance<=settings.sightRange && loop.Senses.Clear(actor.transform.position+Vector3.up,transform.position+Vector3.up*.4f);
             var mark=actor.Book.LastTrack;
-            bool fresh=mark.HasValue && actor.Elapsed-mark.Value.time<12;
+            bool fresh=mark.HasValue && actor.Elapsed-mark.Value.time<settings.freshTrackSeconds;
             bool close=distance<settings.nearRange || sees || fresh;
             Closeness=Mathf.Clamp01(Closeness+dt*(close?settings.rise:-settings.fade));
             alone=close?0:alone+dt;
+            // Standing next to him until he gets hungry is no plan: a full Dave gets tired of an audience.
+            bool audience=sees && distance<=settings.watchRange && !cat.Held && !cat.SlippingAway && !loop.DaveHungry && !loop.HasBowl
+                && cat.State is (DaveState.Activity or DaveState.Walk);
+            watched=audience?watched+dt:Mathf.Max(0,watched-dt*.5f);
+            if(watched>=settings.watchPatience && game.Clock.Remaining>settings.lastMinute)
+            {
+                watched=0;
+                SlippedAway++;
+                cat.SlipAway(settings.slipSpeed);
+                loop.Say("Dave is full and doesn't like being watched. Find him again when he is hungry.",5f);
+            }
             bool late=game.Clock.Remaining<=settings.lastMinute;
-            cat.Utility.GreenhouseBonus=late?.35f:0;
+            cat.Utility.GreenhouseBonus=late?settings.eveningGreenhouseBonus:0;
             if(game.Clock.Remaining>settings.lastMinute && Closeness>=1 && Time.time>=nextEscape
                 && escapes<settings.maxEscapesPerStop + Adaptation.BonusEscapes && TryEscape())
             {
@@ -127,7 +140,7 @@ namespace WhereIsDave.AI
                 alone=0;
                 if(trail)trail.Drop(transform.position);
                 ParkAudio.Current?.PlayAtDave(AudioCue.Collar);
-                if(actor.TryGetComponent<KaelenHints>(out var hints) && actor.Elapsed>=240)hints.OfferHint();
+                if(actor.TryGetComponent<KaelenHints>(out var hints) && actor.Elapsed>=settings.hintAfterSeconds)hints.OfferHint();
             }
         }
 
@@ -135,7 +148,7 @@ namespace WhereIsDave.AI
         {
             foreach(var link in shortcuts.OrderBy(l=>(l.transform.position-transform.position).sqrMagnitude))
             {
-                if(Vector3.Distance(link.transform.position,transform.position)>16f)break;
+                if(Vector3.Distance(link.transform.position,transform.position)>settings.shortcutRange)break;
                 Vector3 from=link.transform.TransformPoint(link.startPoint);
                 Vector3 to=link.transform.TransformPoint(link.endPoint);
                 if((to-transform.position).sqrMagnitude<(from-transform.position).sqrMagnitude)

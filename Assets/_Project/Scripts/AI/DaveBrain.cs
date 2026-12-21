@@ -48,6 +48,9 @@ namespace WhereIsDave.AI
         public bool OnFallbackRoute => _routeCursor>=0;
         public bool InShortcut => State==DaveState.Shortcut && _agent.isOnOffMeshLink;
         public DaveAwareness Reaction {get;internal set;}
+        /// <summary>Asleep at a sleeping stop, or resting after being stuck.</summary>
+        public bool IsSleeping => State==DaveState.RecoverySleep || (State==DaveState.Activity && CurrentStop && CurrentStop.Definition && CurrentStop.Definition.activity==DaveActivity.Sleep);
+        public bool IsEating => AtBowl || (State==DaveState.Activity && CurrentStop && CurrentStop.Definition && CurrentStop.Definition.activity==DaveActivity.Eat);
         public bool AtBowl => State==DaveState.GoToBowl && _bowlArrived;
         public bool Peeking => State==DaveState.Hide && !_travelingToHide && _stateTimeLeft<=2f;
 
@@ -346,7 +349,26 @@ namespace WhereIsDave.AI
         /// <summary>Keeps Dave at his stop for longer (reward for a correct guess).</summary>
         public void StayLonger(float seconds)
         {
-            if (State==DaveState.Activity) _stateTimeLeft+=seconds;
+            if (State!=DaveState.Activity) return;
+            _stateTimeLeft+=seconds;
+            _heldUntil=Time.time+seconds;
+        }
+        float _heldUntil;
+        /// <summary>A correct guess keeps him calm: he does not slip away while this lasts.</summary>
+        public bool Held => State==DaveState.Activity && Time.time<_heldUntil;
+
+        float _slipSpeed;
+        /// <summary>Speed of the current walk; higher while he slips away from an audience.</summary>
+        public float WalkPace => _slipSpeed>0 ? _slipSpeed : settings.walkSpeed;
+        public bool SlippingAway => _slipSpeed>0;
+        /// <summary>He had enough of being watched: he trots off to another stop, or hurries on if he is already walking.</summary>
+        public void SlipAway(float speed)
+        {
+            if (State is not (DaveState.Activity or DaveState.Walk)) return;
+            _slipSpeed=speed;
+            if (State==DaveState.Walk) { _agent.speed=speed; return; }
+            EnterState(DaveState.Decide);
+            _stateTimeLeft=0;
         }
 
         bool TryRoute(Vector3 point)
@@ -424,6 +446,7 @@ namespace WhereIsDave.AI
         {
             var previous = State;
             State = next;
+            if (next is not (DaveState.Decide or DaveState.Walk)) _slipSpeed=0;
             switch (next)
             {
                 case DaveState.Decide:
@@ -432,7 +455,7 @@ namespace WhereIsDave.AI
                     break;
                 case DaveState.Walk:
                     _stateTimeLeft = 0f;
-                    _agent.speed = settings.walkSpeed;
+                    _agent.speed = WalkPace;
                     _agent.isStopped = false;
                     break;
                 case DaveState.Activity:

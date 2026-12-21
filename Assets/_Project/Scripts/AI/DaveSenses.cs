@@ -54,10 +54,10 @@ namespace WhereIsDave.AI
             wasGrounded=grounded;
             if(cat.State==DaveState.Hide)
             {
-                immunity=2f;
+                immunity=settings.calmAfterHide;
                 var peekDirection=Vector3.ProjectOnPlane(player.position-cat.transform.position,Vector3.up);
                 if(cat.Peeking && peekDirection.sqrMagnitude>.01f)
-                    cat.transform.rotation=Quaternion.RotateTowards(cat.transform.rotation,Quaternion.LookRotation(peekDirection),120*dt);
+                    cat.transform.rotation=Quaternion.RotateTowards(cat.transform.rotation,Quaternion.LookRotation(peekDirection),settings.peekTurnSpeed*dt);
                 return;
             }
             if(cat.State is DaveState.Follow or DaveState.GoToBowl){ResetAwareness();return;}
@@ -66,23 +66,23 @@ namespace WhereIsDave.AI
             Vector3 delta=player.position-cat.transform.position;
             float distance=delta.magnitude;
             if(distance>Mathf.Max(settings.farSight,settings.runHearing))
-            { Awareness=Mathf.Max(0,Awareness-settings.fade*dt);cat.Reaction=Level;if(cat.State==DaveState.Walk)agent.speed=cat.Settings.walkSpeed;return; }
+            { Awareness=Mathf.Max(0,Awareness-settings.fade*dt);cat.Reaction=Level;if(cat.State==DaveState.Walk)agent.speed=cat.WalkPace;return; }
             bool moving=new Vector2(motor.velocity.x,motor.velocity.z).sqrMagnitude>.16f;
             bool running=moving && input.RunHeld;
             float angle=Vector3.Angle(cat.transform.forward,Vector3.ProjectOnPlane(delta,Vector3.up));
-            float sightScale=GameManager.Current.Clock.Remaining<=60?.75f:1f;
+            float sightScale=GameManager.Current.Clock.IsFinalPhase?settings.eveningSight:1f;
             bool visible=(distance<=settings.nearSight*sightScale || (distance<=settings.peripheralSight*sightScale && angle<=settings.peripheralAngle*.5f)
                 || (distance<=settings.farSight*sightScale && angle<=settings.frontAngle*.5f))
                 && Clear(cat.transform.position+Vector3.up*.35f,player.position+Vector3.up*.95f);
-            float noise=landed && distance<=settings.landingHearing?.26f:0;
-            float evidence=running && distance<=settings.runHearing?.78f:moving && distance<=settings.walkHearing?.14f:0;
-            if(visible && moving) evidence=Mathf.Max(evidence,running?1.1f:.22f);
-            if(visible && !moving && distance<=settings.nearSight)evidence=.09f;
+            float noise=landed && distance<=settings.landingHearing?settings.landingNoise:0;
+            float evidence=running && distance<=settings.runHearing?settings.runNoise:moving && distance<=settings.walkHearing?settings.walkNoise:0;
+            if(visible && moving) evidence=Mathf.Max(evidence,running?settings.runInSight:settings.walkInSight);
+            if(visible && !moving && distance<=settings.nearSight)evidence=settings.standNear;
             Awareness=Mathf.Clamp(Awareness+noise+(evidence>0?evidence:-settings.fade)*dt,0,settings.spooked);
             cat.Reaction=Level;
             if(Level==DaveAwareness.Alert && cat.State==DaveState.Activity)cat.CancelRecovery();
             if(cat.State==DaveState.Walk)
-                agent.speed=cat.Settings.walkSpeed*(Level==DaveAwareness.Alert?.72f:1f);
+                agent.speed=cat.WalkPace*(Level==DaveAwareness.Alert?settings.alertWalk:1f);
             if(Level==DaveAwareness.Spooked) Escape();
         }
 
@@ -100,12 +100,12 @@ namespace WhereIsDave.AI
             var route=new NavMeshPath();
             foreach(var spot in hideSpots)
             {
-                if(Vector3.Distance(spot,cat.transform.position)>16f
+                if(Vector3.Distance(spot,cat.transform.position)>settings.hideRange
                     || !NavMesh.SamplePosition(spot,out var hit,1.1f,filter)
                     || !agent.isOnNavMesh || !agent.CalculatePath(hit.position,route)
                     || route.status!=NavMeshPathStatus.PathComplete) continue;
-                float score=Vector3.Distance(hit.position,player.position)-Vector3.Distance(hit.position,cat.transform.position)*.65f;
-                if(!Clear(player.position+Vector3.up*1.1f,hit.position+Vector3.up*.3f)) score+=12;
+                float score=Vector3.Distance(hit.position,player.position)-Vector3.Distance(hit.position,cat.transform.position)*settings.hideDistanceCost;
+                if(!Clear(player.position+Vector3.up*1.1f,hit.position+Vector3.up*.3f)) score+=settings.hiddenBonus;
                 if(score>best){best=score;destination=hit.position;}
             }
             if(destination.HasValue)cat.HideAt(destination.Value);

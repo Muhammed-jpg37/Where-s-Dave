@@ -19,6 +19,8 @@ namespace WhereIsDave.Core
         public DayTimer Timer { get; private set; }
         public bool Running { get; private set; }
         public float Normalized => Timer != null ? Timer.Normalized : 0f;
+        /// <summary>Kaelen's last warning has passed (the final minute).</summary>
+        public bool IsFinalPhase => Timer != null && Timer.Elapsed >= Timer.FinalWarningAt;
         public float Remaining => Timer != null ? Timer.Remaining : (settings != null ? settings.dayLengthSeconds : 0f);
 
         public void Configure(GameSettings gameSettings) => settings = gameSettings;

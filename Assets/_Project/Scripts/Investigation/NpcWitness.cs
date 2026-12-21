@@ -13,7 +13,10 @@ namespace WhereIsDave.Investigation
     {
         public readonly Neighbor Who;
         public readonly string Name;
-        public readonly List<(string place,int seconds,string action)> Entries=new();
+        public const string Street="the street";
+        /// <summary>place is what the neighbor says; truth is what they really saw (only Isolde's differ).</summary>
+        public readonly List<(string place,int seconds,string action,string truth)> Entries=new();
+        public float GossipChance=.5f;
         int asks;
         public WitnessMemory(Neighbor who)
         {
@@ -22,28 +25,37 @@ namespace WhereIsDave.Investigation
         }
         public void Record(string place,int seconds,string action,string other,float roll)
         {
-            if(Who==Neighbor.Isolde && roll<.5f && other!=null) place=other;
-            Entries.Add((place,seconds,action));
+            string truth=place;
+            if(Who==Neighbor.Isolde && roll<GossipChance && other!=null) place=other;
+            Entries.Add((place,seconds,action,truth));
         }
-        public (string id,string place,string text) Ask(bool evidence)
+        /// <summary>
+        /// What this neighbor tells about Dave. evidence: a clue was shown. relevant: the clue concerns them,
+        /// so they tell everything they know: Bram also remembers the time, Isolde stops gossiping.
+        /// seen is the moment of the sighting, or -1 when they did not say.
+        /// </summary>
+        public (string id,string place,string text,float seen) Ask(bool evidence,bool relevant=false)
         {
             asks++;
             if(Who==Neighbor.Kaelen)
-                return ("kaelen",null,"I haven't seen him since this morning, dear. Please bring him home before sunset.");
+                return ("kaelen",null,"I haven't seen him since this morning, dear. Please bring him home before sunset.",-1);
             if(Who==Neighbor.Aleric && (asks==1 || !evidence))
-                return ("locked",null,"Bring me a clue. Then we can talk.");
-            if(Entries.Count==0) return ("empty",null,"I haven't seen him today. Try another neighbor.");
+                return ("locked",null,"Bring me a clue. Then we can talk.",-1);
+            if(Entries.Count==0) return ("empty",null,"I haven't seen him today. Try another neighbor.",-1);
             var e=Entries[^1];
+            bool full=relevant && (Who==Neighbor.Bram || e.place!=e.truth);
+            string place=full?e.truth:e.place;
+            bool timed=full || Who!=Neighbor.Bram;
             string cat=Who==Neighbor.Wren?"Cinnamon":"Dave";
-            string detail=Who==Neighbor.Bram?".":$" at {DayTime.Label(e.seconds)}, {e.action}.";
-            string where=e.place switch
+            string detail=!timed?".":$" at {DayTime.Label(e.seconds)}, {e.action}.";
+            string where=place switch
             {
                 "Behind the grocery"=>"behind the grocery",
                 "Under Isolde's balcony"=>"under Isolde's balcony",
                 "Park bench"=>"by the park bench",
-                _=>"near "+e.place
+                _=>"near "+place
             };
-            return (Who.ToString()+Entries.Count,e.place,$"I saw {cat} {where}"+detail);
+            return (Who.ToString()+Entries.Count+(full?"full":""),place,$"I saw {cat} {where}"+detail,timed?e.seconds:-1);
         }
     }
 
@@ -66,6 +78,13 @@ namespace WhereIsDave.Investigation
             =>delta.sqrMagnitude<=radius*radius && Vector3.Dot(forward,delta.normalized)>=Mathf.Cos(degrees*.5f*Mathf.Deg2Rad);
         WitnessSettings settings;
 
+        /// <summary>The wrong place in Isolde's gossip: any other stop, picked by roll (0-1).</summary>
+        public static StopMarker OtherStop(IEnumerable<StopMarker> stops,StopMarker real,float roll)
+        {
+            var others=stops.Where(s=>s && s.Definition && s!=real).OrderBy(s=>s.Definition.mapNumber).ToList();
+            return others.Count==0?null:others[Mathf.Min((int)(roll*others.Count),others.Count-1)];
+        }
+
         void LateUpdate()
         {
             if(!cat || GameManager.Current?.State!=GameState.Playing) return;
@@ -83,8 +102,8 @@ namespace WhereIsDave.Investigation
             string action=last==DaveState.Activity && cat.CurrentStop ?
                 (cat.CurrentStop.Definition.activity switch {DaveActivity.Play=>"playing", DaveActivity.Sleep=>"sleeping", _=>"eating"}) :
                 last==DaveState.Decide?"looking around":"walking";
-            var other=StopMarker.Active.FirstOrDefault(s=>s!=stop);
-            Memory.Record((stop.Position-pos).sqrMagnitude<=36?stop.Definition.displayName:"the street",
+            var other=OtherStop(StopMarker.Active,stop,Random.value);
+            Memory.Record((stop.Position-pos).magnitude<=settings.atStopRange?stop.Definition.displayName:WitnessMemory.Street,
                 (int)actor.Elapsed,action,other?other.Definition.displayName:null,
                 Memory.Who==Neighbor.Isolde?Random.value:1);
         }
@@ -99,6 +118,7 @@ namespace WhereIsDave.Investigation
             talk.budget=config.budget;
             talk.timeoutMs=config.timeoutMs;
             talk.outputTokens=config.outputTokens;
+            talk.Limits=config;
             talk.SetOffline(config.offline);
             bool gym=player.gameObject.scene.name=="DevGym";
             void Spawn(Neighbor who,float x,float z,float angle,string tint)
@@ -109,7 +129,7 @@ namespace WhereIsDave.Investigation
                 npc.settings=config;
                 npc.actor=player;
                 npc.cat=who==Neighbor.Kaelen?null:cat; // Kaelen waits at home and is no witness
-                npc.Memory=new WitnessMemory(who);
+                npc.Memory=new WitnessMemory(who){GossipChance=config.gossipChance};
                 var trigger=root.AddComponent<CapsuleCollider>();
                 trigger.center=Vector3.up*.8f;
                 trigger.height=1.6f;

@@ -18,7 +18,7 @@ namespace WhereIsDave.Tests
 {
     /// <summary>
     /// A bot that plays whole days in the real park scene, for balance numbers (not a pass / fail test).
-    /// Reads Temp/Sim/config.txt, one batch per line: name,policy,runs,bowlHunger
+    /// Reads Temp/Sim/config.txt, one batch per line: name,policy,runs,bowlHunger[,first seed]
     ///   policy "oracle" always knows where Dave is (upper limit: can this day be won at all?),
     ///   policy "honest" only reacts to Dave when he is in sight within 25 m, otherwise tours the stops.
     /// Writes one CSV row per day to Temp/Sim/results.csv. Run it by name; it never runs with the suite.
@@ -41,7 +41,8 @@ namespace WhereIsDave.Tests
         {
             Directory.CreateDirectory("Temp/Sim");
             const string output = "Temp/Sim/results.csv";
-            File.WriteAllText(output, "batch,policy,bowlHunger,seed,won,time,firstSeen,bowls,notHungry,spookedBowl,tooFar,hides,escapes,maxHunger,hungryShare,visibleShare,clues,statements,stuck,stops,hints,followLost\n");
+            File.WriteAllText(output, "batch,policy,bowlHunger,seed,won,time,firstSeen,bowls,notHungry,spookedBowl,tooFar,hides,escapes,maxHunger,hungryShare,visibleShare,clues,statements,stuck,stops,hints,followLost,slipped,searchVisible\n");
+            File.WriteAllText("Temp/Sim/samples.csv", "batch,seed,time,state,visible,gap,px,pz,dx,dz,found\n");
             int oldVsync = QualitySettings.vSyncCount;
             var senses = Resources.Load<DaveSensesSettings>("SO_DaveSenses");
             float oldHunger = senses.bowlHunger;
@@ -49,11 +50,11 @@ namespace WhereIsDave.Tests
             Time.captureDeltaTime = Step;
             try
             {
-                int seed = 1000;
                 foreach (string line in File.ReadAllLines("Temp/Sim/config.txt"))
                 {
                     var part = line.Split(',');
                     if (part.Length < 4) continue;
+                    int seed = part.Length > 4 ? int.Parse(part[4]) : 1000;
                     senses.bowlHunger = float.Parse(part[3], CultureInfo.InvariantCulture);
                     for (int i = 0; i < int.Parse(part[2]); i++)
                         yield return Day(part[0], part[1], senses.bowlHunger, seed + i, output);
@@ -117,6 +118,9 @@ namespace WhereIsDave.Tests
             var goalPath = new List<Vector3>();
             Vector3 anchor = player.transform.position, side = Vector3.zero, lastKnown = Vector3.zero;
 
+            int searchTicks = 0, searchSeen = 0;
+            var samples = new List<string>();
+            string F(float value) => value.ToString("0.###", CultureInfo.InvariantCulture);
             while (game.State == GameState.Playing)
             {
                 Vector3 me = player.transform.position, dave = cat.transform.position;
@@ -125,6 +129,9 @@ namespace WhereIsDave.Tests
                 bool sees = clear && gap <= 25f;
                 ticks++;
                 if (clear && gap <= 40f) seenTicks++;
+                bool searching = cat.State != DaveState.Follow && cat.State != DaveState.GoToBowl;
+                if (searching) { searchTicks++; if (clear && gap <= 40f) searchSeen++; }
+                if (ticks % 10 == 0) samples.Add(string.Join(",", batch, seed, F(actor.Elapsed), cat.State, clear && gap <= 40f ? 1 : 0, F(gap), F(me.x), F(me.z), F(dave.x), F(dave.z), firstSeen < 0 ? 0 : 1));
                 float hunger = cat.Utility.Needs.hunger;
                 maxHunger = Mathf.Max(maxHunger, hunger);
                 if (hunger >= bowlHunger) hungry++;
@@ -204,12 +211,11 @@ namespace WhereIsDave.Tests
                 yield return null;
             }
 
-            string F(float value) => value.ToString("0.###", CultureInfo.InvariantCulture);
+            File.AppendAllLines("Temp/Sim/samples.csv", samples);
             File.AppendAllText(output, string.Join(",", batch, policy, F(bowlHunger), seed, game.State == GameState.Won ? 1 : 0, F(actor.Elapsed), F(firstSeen),
                 bowls, notHungry, spooked, tooFar, hides, director.Traversals, F(maxHunger), F(hungry / (float)ticks), F(seenTicks / (float)ticks),
-                actor.Book.Clues.Count, actor.Book.Statements.Count, stuck, stops, hints ? hints.Count : 0, followLost) + "\n");
+                actor.Book.Clues.Count, actor.Book.Statements.Count, stuck, stops, hints ? hints.Count : 0, followLost, director.SlippedAway, F(searchSeen / (float)Mathf.Max(1, searchTicks))) + "\n");
             Time.timeScale = 1f;
-            Object.Destroy(settings);
         }
 
         static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0, v.z);

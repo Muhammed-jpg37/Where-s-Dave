@@ -12,7 +12,7 @@ namespace WhereIsDave.UI
         Interactor actor;
         Texture2D artwork;
         bool title,settingsOpen,confirmExit,changingScene;
-        float volume,lookScale;
+        float volume,music,effects,lookScale;
         bool fullScreen;
         static readonly Color Shade=new(.06f,.13f,.11f,.75f);
 
@@ -65,6 +65,8 @@ namespace WhereIsDave.UI
         public void OpenSettings()
         {
             volume=GamePreferences.Volume;
+            music=GamePreferences.Music;
+            effects=GamePreferences.Effects;
             lookScale=GamePreferences.LookScale;
             fullScreen=GamePreferences.FullScreen;
             settingsOpen=true;
@@ -159,22 +161,28 @@ namespace WhereIsDave.UI
             if(confirmExit)DrawConfirm(width,height,false);
         }
 
+        static float Slider(Rect area,string label,float value,float min,float max)
+        {
+            GUI.Label(new(area.x,area.y,area.width,26),label,FieldUI.Label(17,FieldUI.Ink,true));
+            return GUI.HorizontalSlider(new(area.x+2,area.y+28,area.width-4,18),value,min,max);
+        }
+
         void DrawSettings(float width,float y)
         {
-            string volumeLabel=Mathf.RoundToInt(volume*100)+"%";
             string lookLabel=lookScale.ToString("0.0",System.Globalization.CultureInfo.InvariantCulture);
             GUI.Label(new(0,y,width,50),"Settings",FieldUI.Label(37,FieldUI.Green,true));
-            GUI.Label(new(0,y+60,width,28),$"Master volume   {volumeLabel}",FieldUI.Label(18,FieldUI.Ink,true));
-            volume=GUI.HorizontalSlider(new(2,y+92,width-4,28),volume,0,1);
-            GUI.Label(new(0,y+133,width,28),$"Camera sensitivity   {lookLabel}×",FieldUI.Label(18,FieldUI.Ink,true));
-            lookScale=GUI.HorizontalSlider(new(2,y+165,width-4,28),lookScale,GamePreferences.MinLook,GamePreferences.MaxLook);
-            fullScreen=GUI.Toggle(new(1,y+204,width-2,30),fullScreen," Fullscreen",FieldUI.ToggleStyle());
+            volume=Slider(new(0,y+52,width,46),$"Master volume   {Mathf.RoundToInt(volume*100)}%",volume,0,1);
+            float column=(width-20)*.5f;
+            music=Slider(new(0,y+102,column,46),$"Music   {Mathf.RoundToInt(music*100)}%",music,0,1);
+            effects=Slider(new(column+20,y+102,column,46),$"Effects   {Mathf.RoundToInt(effects*100)}%",effects,0,1);
+            lookScale=Slider(new(0,y+152,width,46),$"Camera sensitivity   {lookLabel}×",lookScale,GamePreferences.MinLook,GamePreferences.MaxLook);
+            fullScreen=GUI.Toggle(new(1,y+206,width-2,30),fullScreen," Fullscreen",FieldUI.ToggleStyle());
             if(Application.isEditor)GUI.Label(new(0,y+232,width,23),"Fullscreen applies in the standalone game.",FieldUI.Label(12,FieldUI.Ink));
             float half=(width-12)*.5f;
             if(Button(new(0,y+270,half,43),"Back"))settingsOpen=false;
             if(Button(new(half+12,y+270,half,43),"Apply",true))
             {
-                GamePreferences.Apply(volume,lookScale,fullScreen);
+                GamePreferences.Apply(volume,music,effects,lookScale,fullScreen);
                 settingsOpen=false;
             }
         }

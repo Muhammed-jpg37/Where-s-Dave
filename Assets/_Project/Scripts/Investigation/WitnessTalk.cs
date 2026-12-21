@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using WhereIsDave.Player;
 using WhereIsDave.Core;
+using WhereIsDave.AI;
 using WhereIsDave.UI;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ namespace WhereIsDave.Investigation
     public sealed class WitnessTalk : MonoBehaviour
     {
         const string AboutDave="Where did you see the cat?";
-        const int RememberedTurns=3, ReplySentences=3, ReplyLength=260;
+        public WitnessSettings Limits;
         public int timeoutMs=12000, budget=200, outputTokens=90;
         public bool Offline {get;private set;}
         public string Status {get;private set;}="Ready";
@@ -28,12 +29,14 @@ namespace WhereIsDave.Investigation
         Interactor actor;
         NpcWitness npc;
         string question;
-        bool focus;
+        bool focus,picking;
+        Vector2 pickScroll;
         void Awake()
         {
             input=GetComponent<PlayerInputReader>();
             actor=GetComponent<Interactor>();
             profiles=Resources.Load<TalkProfiles>("SO_TalkProfiles");
+            if(!Limits) Limits=ScriptableObject.CreateInstance<WitnessSettings>();
             if(!profiles) profiles=ScriptableObject.CreateInstance<TalkProfiles>();
         }
         bool ModelReady=>!Offline && Provider!=null && budget>0 && (LocalDialogue.Ready || Provider!=LocalDialogue.Generate);
@@ -53,6 +56,7 @@ namespace WhereIsDave.Investigation
             Cursor.visible=true;
             question="";
             focus=true;
+            picking=false;
             Ask(false,AboutDave);
         }
         void Cancel()
@@ -83,31 +87,42 @@ namespace WhereIsDave.Investigation
         /// <summary>
         /// The player says something (empty = asks about Dave). Questions about the cat go through the
         /// witness memory: C# decides what may be told and writes it to the notebook. Everything else is
-        /// free small talk. The local model only words the answer; SpeechGuard removes invented sightings.
+        /// free small talk. show: hands over a clue (the newest one if none is chosen); a clue that concerns
+        /// this neighbor unlocks a habit of Dave's and their full sighting. The local model only words the answer; SpeechGuard removes invented sightings.
         /// </summary>
-        public async void Ask(bool show,string message=null)
+        public async void Ask(bool show,string message=null,ClueDefinition clue=null)
         {
             if(!npc || pending!=null) return;
             var memory=npc.Memory;
             string said=(message??question ?? "").Trim();
-            if(said.Length==0) said=show?"Look at this clue I found.":AboutDave;
+            if(show && !clue && actor.Book.Clues.Count>0) clue=actor.Book.Clues[^1].clue;
+            if(!show) clue=null;
+            var reply=clue?profiles.Reply(memory.Who,clue.id):null;
+            if(said.Length==0) said=clue?"Look at this clue: "+clue.title+".":AboutDave;
             question="";
             bool aboutCat=show || SpeechGuard.AboutCat(said);
-            (string id,string place,string text) fact=aboutCat?memory.Ask(show && actor.Book.Clues.Count>0):("chat",null,null);
+            (string id,string place,string text,float seen) fact=aboutCat?memory.Ask(clue,reply!=null):("chat",null,null,-1);
             if(fact.place!=null)
-                actor.Book.AddWitness(fact.id,memory.Name,fact.place,fact.text,actor.Elapsed);
+                actor.Book.AddWitness(fact.id,memory.Name,fact.place,fact.text,actor.Elapsed,fact.seen);
+            var habit=reply==null?null:StopMarker.Active.FirstOrDefault(s=>s && s.Definition && s.Definition.stopId==reply.stopId);
+            if(habit)
+                actor.Book.AddWitness("habit-"+memory.Who+"-"+reply.stopId,memory.Name,habit.Definition.displayName,reply.line,actor.Elapsed);
             if(!history.TryGetValue(memory.Who,out var turns)) history[memory.Who]=turns=new();
             string written=aboutCat?fact.text:profiles.SmallTalk(memory.Who,said,turns.Count);
+            if(reply!=null) written=reply.line+(fact.place!=null?" "+fact.text:"");
+            else if(clue && fact.id!="locked") written=(profiles.Get(memory.Who)?.otherClue+" "+fact.text).Trim();
             var watch=System.Diagnostics.Stopwatch.StartNew();
             void Finish(string answer,string mode)
             {
                 Answer=answer;
                 turns.Add((said,answer));
-                if(turns.Count>RememberedTurns) turns.RemoveAt(0);
+                if(turns.Count>Limits.rememberedTurns) turns.RemoveAt(0);
                 Status=$"{mode}  /  {fact.id}  /  {watch.ElapsedMilliseconds} ms";
                 Debug.Log("[Witness] "+Status);
             }
             if(!ModelReady){Finish(written,"Template / "+(Offline?"offline":"no model"));return;}
+            // What a clue unlocks is a fact of the game, so it is shown as written.
+            if(clue){Finish(written,"Template / clue");return;}
             // Aleric's condition is a rule the player must understand, so it is never reworded.
             if(fact.id=="locked"){Finish(written,"Template / locked");return;}
             budget--;
@@ -122,7 +137,7 @@ namespace WhereIsDave.Investigation
                 var first=await Task.WhenAny(task,timer);
                 if(request!=pending) return;
                 if(first!=task){request.Cancel();Finish(written,"Template / timeout");return;}
-                string line=SpeechGuard.Filter(await task,fact.place!=null?fact.text:null,aboutCat,ReplySentences,ReplyLength);
+                string line=SpeechGuard.Filter(await task,fact.place!=null?fact.text:null,aboutCat,Limits.replySentences,Limits.replyLength);
                 if(line==null){Finish(written,"Template / rejected");return;}
                 // The sighting itself is never left to the model: if it was not passed on, say it first.
                 if(fact.place!=null && !SpeechGuard.Tells(line,fact.text)) line=written+" "+line;
@@ -132,7 +147,7 @@ namespace WhereIsDave.Investigation
             finally {if(request==pending) pending=null;}
         }
 
-        string Prompt(WitnessMemory memory,(string id,string place,string text) fact,bool aboutCat,string said,List<(string asked,string said)> turns)
+        string Prompt(WitnessMemory memory,(string id,string place,string text,float seen) fact,bool aboutCat,string said,List<(string asked,string said)> turns)
         {
             string Safe(string text)=>new(text.Take(160).Where(c=>char.IsLetterOrDigit(c)||" ?.,'!:-".Contains(c)).ToArray());
             string knows=fact.place!=null?"\""+fact.text+"\" Pass this on in your own words, with the same place and time.":
@@ -147,6 +162,26 @@ namespace WhereIsDave.Investigation
             return text.Append("<|im_start|>user\n").Append(Safe(said)).Append("<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n").ToString();
         }
 
+        /// <summary>The player chooses which clue to show: newest first, two per row.</summary>
+        void DrawCluePicker(float w,float height)
+        {
+            GUI.Label(new(18,55,w-130,28),"Which clue do you want to show?",FieldUI.Label(18,FieldUI.Ink,true));
+            if(FieldUI.Button(new(w-90,54,74,29),"Back")){picking=false;return;}
+            var clues=actor.Book.Clues;
+            const float row=36;
+            var view=new Rect(18,90,w-34,height-100);
+            float column=(view.width-20)/2;
+            pickScroll=GUI.BeginScrollView(view,pickScroll,new Rect(0,0,view.width-18,(clues.Count+1)/2*row));
+            for(int i=0;i<clues.Count;i++)
+            {
+                var clue=clues[clues.Count-1-i].clue;
+                if(!FieldUI.Button(new(i%2*column,i/2*row,column-6,row-5),clue.title)) continue;
+                picking=false;
+                Ask(true,null,clue);
+            }
+            GUI.EndScrollView();
+        }
+
         void OnGUI()
         {
             if(!npc) return;
@@ -159,6 +194,7 @@ namespace WhereIsDave.Investigation
             FieldUI.Fill(new(0,0,w,49),FieldUI.Green);
             GUI.Label(new(18,7,w-112,36),npc.Prompt,FieldUI.Label(23,Color.white,true));
             if(FieldUI.Button(new(w-90,9,74,31),"Close")){Close();GUI.EndGroup();return;}
+            if(picking){DrawCluePicker(w,height);GUI.EndGroup();return;}
             GUI.Label(new(18,55,w-36,72),Answer,FieldUI.Label(Answer!=null && Answer.Length>130?16:20,FieldUI.Ink,true));
             GUI.SetNextControlName("WitnessQuestion");
             question=FieldUI.TextField(new(18,130,w-218,34),question ?? "",160);
@@ -171,7 +207,7 @@ namespace WhereIsDave.Investigation
             GUI.enabled=canAsk;
             if(FieldUI.Button(new(w-193,130,68,34),"Ask",true) || (canAsk && submit)) Ask(false);
             GUI.enabled=canAsk && actor.Book.Clues.Count>0;
-            if(FieldUI.Button(new(w-117,130,101,34),"Show clue")) Ask(true);
+            if(FieldUI.Button(new(w-117,130,101,34),"Show clue")) {picking=true;pickScroll=Vector2.zero;}
             GUI.enabled=true;
             string detail=pending!=null?"Thinking…":"Type anything and press Enter. An empty question asks about Dave.";
             if(GameDebugOverlay.Visible && pending==null) detail=Status+"    /    "+detail;
