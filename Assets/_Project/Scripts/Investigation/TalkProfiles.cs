@@ -41,6 +41,12 @@ namespace WhereIsDave.Investigation
             public ClueReply[] clues = Array.Empty<ClueReply>();
             [Tooltip("Said when the clue does not concern them.")]
             [TextArea] public string otherClue;
+            [Header("Mood")]
+            [Tooltip("Said while the player's rude words still hurt, and when the player makes up for them.")]
+            [TextArea] public string upset, forgiven;
+            [Tooltip("What a neighbor who trusts the player tells about Dave, and the stop it belongs to.")]
+            public string trustStopId;
+            [TextArea] public string trust;
         }
 
         [TextArea(3, 8)] public string setting;

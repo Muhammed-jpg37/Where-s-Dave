@@ -28,7 +28,7 @@ MonoBehaviour:
   tips:
   - Walk with WASD and look around with the mouse. Shift runs, but Dave hears running.
   - A photo lies at Kaelen's door. Walk up to a clue and press E. New clues earn a food bowl.
-  - Talk to a neighbor with E. Tab opens your notes and the map.
+  - Talk to a neighbor with E. Kind words earn a secret about Dave, rude ones upset them.
   - At a stop, open the map with Tab and press 'Dave is here'. If you are right, he stays longer.
   - When the sign over Dave says HUNGRY, walk up slowly and press F to put down a bowl.
   - Let him reach the bowl. Then come close and press E to call him.
@@ -42,4 +42,5 @@ MonoBehaviour:
     Kaelen laughs and forgives them all. From today on, Dave is everybody''s cat.'
   sunset: Dave came home by himself, long after dark and very full. This morning he slipped out again. Your clues and notes are still here.
   guesses: The neighbors have heard enough guesses for one day. Dave came home at night and is out again. Your clues and notes are still here.
+  credits: "<b>Team Metin Giriniz</b>\nMuhammed Kaya: gameplay, player controls, AI\n\u00d6zg\u00fcr G\u00fcne\u015f Akku\u015f: documents, UI, level design\n\u0130lhan T\u00fcrk: writing, dialogue, audio\nH\u00fcseyin Cem Kap\u00e7\u0131k: 3D art, lighting\n\nMade for the course Game Studio: AI in Game Development.\n\n<b>Playtesters</b>\nMahmut, \u0130smail, \u00d6zg\u00fcr Tem\u00fcr\n\n<b>AI in the game</b>\nThe neighbors speak through a language model that runs on this computer only.\nQwen3-4B and Qwen3-1.7B by Qwen (1.7B converted by Unsloth), Apache 2.0\nllama.cpp by the ggml contributors, MIT\nLLVM OpenMP runtime, Apache 2.0 with LLVM exceptions; Microsoft Visual C++ runtime, redistributable\n\n<b>AI tools used to make the game</b>\nClaude Code (Opus 5.5): code, story and character texts, editor scripts, tests\nCodex: code, short sound effects, particle images\nChatGPT image generation: park illustration in the menu and on the map\nMCP for Unity by CoplayDev, MIT: connects the AI tools to the editor\n\n<b>3D models, CC0 1.0</b>\nQuaternius: animated cat, player and neighbors (Animated Animals Vol. 2, Ultimate Modular Men, Ultimate Modular Women)\nKenney: houses and shops (City Kit Suburban)\n\n<b>Music and recorded sounds, CC0 1.0, from OpenGameArt.org</b>\nEtirwer by Kistol\nJust You and Me (Guitar) by Pro Sensory\nSunset Plains by Yoiyami\nFantozzi's Footsteps by Fantozzi, submitted by qubodup\nCat Purr & Meow by Kerzoven\nKitten Mew by AntumDeluge\nForest Ambience by TinyWorlds\n\n<b>Engine and packages</b>\nUnity 6 with Universal Render Pipeline, Input System, Cinemachine, AI Navigation and uGUI, Unity Companion License\nglTFast by Unity Technologies, Apache 2.0\n\nThank you for playing!"
   kittens: Three kittens, fast asleep. Orange, like Dave... So this is Sir Aleric's surprise.

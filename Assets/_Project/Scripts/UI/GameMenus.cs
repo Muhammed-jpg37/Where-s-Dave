@@ -11,7 +11,8 @@ namespace WhereIsDave.UI
         GameManager game;
         Interactor actor;
         Texture2D artwork;
-        bool title,settingsOpen,confirmExit,changingScene;
+        bool title,settingsOpen,creditsOpen,confirmExit,quitting,changingScene;
+        Vector2 creditsScroll;
         float volume,music,effects,lookScale;
         bool fullScreen;
         static readonly Color Shade=new(.06f,.13f,.11f,.75f);
@@ -85,8 +86,35 @@ namespace WhereIsDave.UI
             GUI.matrix=previous;
         }
 
+        public void OpenCredits()
+        {
+            creditsScroll=Vector2.zero;
+            creditsOpen=true;
+        }
+
+        void DrawCredits(float width,float height)
+        {
+            FieldUI.Fill(new(0,0,width,height),FieldUI.Paper);
+            float w=Mathf.Min(760,width-48),x=(width-w)/2;
+            GUI.Label(new(x,20,w-130,50),"Credits",FieldUI.Label(37,FieldUI.Green,true));
+            if(Button(new(x+w-120,24,120,42),"Back",true))creditsOpen=false;
+            var text=new GUIContent(StoryLines.Current.credits);
+            var style=FieldUI.Label(17,FieldUI.Ink);
+            var view=new Rect(x,82,w,height-98);
+            creditsScroll=GUI.BeginScrollView(view,creditsScroll,new Rect(0,0,w-22,style.CalcHeight(text,w-22)));
+            GUI.Label(new(0,0,w-22,style.CalcHeight(text,w-22)),text,style);
+            GUI.EndScrollView();
+        }
+
+        void AskToLeave(bool quit)
+        {
+            quitting=quit;
+            confirmExit=true;
+        }
+
         void DrawTitle(float width,float height)
         {
+            if(creditsOpen){DrawCredits(width,height);return;}
             FieldUI.Fill(new(0,0,width,height),FieldUI.Paper);
             float panel=Mathf.Min(420,width*.49f);
             if(artwork)
@@ -110,13 +138,15 @@ namespace WhereIsDave.UI
                 GUI.Label(new(0,0,content,126),"Where’s\nDave?",FieldUI.Label(Mathf.RoundToInt(Mathf.Min(57,content*.2f)),FieldUI.Green,true));
                 GUI.Label(new(2,142,content,60),"Find Dave before sunset and bring him home to Kaelen.",FieldUI.Label(19,FieldUI.Ink));
                 if(Button(new(0,219,content,54),"Play",true))StartSearch();
-                if(Button(new(0,285,content,46),"Settings"))OpenSettings();
-                if(Button(new(0,342,content,46),"Quit"))confirmExit=true;
+                float half=(content-12)*.5f;
+                if(Button(new(0,285,half,46),"Settings"))OpenSettings();
+                if(Button(new(half+12,285,half,46),"Credits"))OpenCredits();
+                if(Button(new(0,342,content,46),"Quit"))AskToLeave(true);
                 GUI.Label(new(2,402,content,46),"WASD Move     Shift Run     Space Jump     E Interact\nF Food bowl     Tab Field notes     Esc Pause",FieldUI.Label(13,FieldUI.Ink));
             }
             GUI.EndGroup();
             GUI.enabled=true;
-            if(confirmExit)DrawConfirm(width,height,true);
+            if(confirmExit)DrawConfirm(width,height);
         }
 
         void DrawGamePanel(float width,float height)
@@ -140,7 +170,9 @@ namespace WhereIsDave.UI
                 GUI.Label(new(0,61,content,30),"It is "+DayTime.Label(game.Clock.Timer?.Elapsed??0)+". The sun sets at "+DayTime.Sunset+".",FieldUI.Label(17,FieldUI.Ink));
                 if(Button(new(0,103,content,52),"Resume",true))game.Resume();
                 if(Button(new(0,166,content,44),"Settings"))OpenSettings();
-                if(Button(new(0,221,content,44),"Main menu"))confirmExit=true;
+                float half=(content-12)*.5f;
+                if(Button(new(0,221,half,44),"Main menu"))AskToLeave(false);
+                if(Button(new(half+12,221,half,44),"Quit game"))AskToLeave(true);
             }
             else
             {
@@ -154,11 +186,11 @@ namespace WhereIsDave.UI
                     FieldUI.Label(14,FieldUI.Ink,true));
                 float half=(content-12)*.5f,row=won?222:190;
                 if(Button(new(0,row,won?half:content,46),won?"Play another day":"Try another day",true))game.RestartDay();
-                if(Button(won?new(half+12,row,half,46):new(0,row+56,content,42),"Main menu"))confirmExit=true;
+                if(Button(won?new(half+12,row,half,46):new(0,row+56,content,42),"Main menu"))AskToLeave(false);
             }
             GUI.EndGroup();
             GUI.enabled=true;
-            if(confirmExit)DrawConfirm(width,height,false);
+            if(confirmExit)DrawConfirm(width,height);
         }
 
         static float Slider(Rect area,string label,float value,float min,float max)
@@ -187,20 +219,20 @@ namespace WhereIsDave.UI
             }
         }
 
-        void DrawConfirm(float width,float height,bool quit)
+        void DrawConfirm(float width,float height)
         {
             FieldUI.Fill(new(0,0,width,height),Shade);
             float w=Mathf.Min(width-36,436);
             var r=new Rect((width-w)/2,(height-184)/2,w,184);
             FieldUI.Fill(r,FieldUI.Paper);
-            GUI.Label(new(r.x+20,r.y+15,w-40,44),quit?"Quit Where’s Dave?":"Return to main menu?",
+            GUI.Label(new(r.x+20,r.y+15,w-40,44),quitting?"Quit Where’s Dave?":"Return to main menu?",
                 FieldUI.Label(25,FieldUI.Green,true));
-            if(!quit)GUI.Label(new(r.x+20,r.y+63,w-40,44),"Leaving ends this search and clears its field notes.",FieldUI.Label(16,FieldUI.Ink));
+            if(!title)GUI.Label(new(r.x+20,r.y+63,w-40,44),"Leaving ends this search and clears its field notes.",FieldUI.Label(16,FieldUI.Ink));
             float buttonWidth=(w-52)*.5f;
             if(Button(new(r.x+20,r.y+120,buttonWidth,43),"Cancel"))confirmExit=false;
-            if(Button(new(r.x+32+buttonWidth,r.y+120,buttonWidth,43),quit?"Quit":"Leave",true))
+            if(Button(new(r.x+32+buttonWidth,r.y+120,buttonWidth,43),quitting?"Quit":"Leave",true))
             {
-                if(quit)Application.Quit();
+                if(quitting)Application.Quit();
                 else ReturnToMenu();
             }
         }

@@ -24,6 +24,7 @@ namespace WhereIsDave.Tests
             Assert.Greater(bram.Memory.Entries.Count,0);
             var fact=bram.Memory.Ask(false);
             talk.Provider=(p,l,c)=>Task.FromResult("Well, my friend, he was behind the grocery. He is in the greenhouse now.");
+            talk.Classifier=(p,c)=>Task.FromResult("neutral");
             talk.Open(bram);
             StringAssert.StartsWith("Model",talk.Status);
             Assert.AreEqual("Well, my friend, he was behind the grocery.",talk.Answer,"An invented second sighting must be removed.");

@@ -19,6 +19,13 @@ namespace WhereIsDave.Investigation
         [Range(0,1)] public float gossipChance=.5f;
         [Tooltip("Free conversation: turns the model remembers, and the longest answer.")]
         [Min(1)] public int rememberedTurns=3, replySentences=3, replyLength=260;
+        [Header("Mood")]
+        [Tooltip("Different friendly messages until a neighbor trusts the player.")]
+        [Min(1)] public int kindForTrust=2;
+        [Tooltip("Seconds of the game day an insulted neighbor does not talk to the player.")]
+        [Min(0)] public float upsetSeconds=45;
+        [Tooltip("Tone of a message when no model is running. Comma separated; rude wins.")]
+        [TextArea] public string friendlyWords="",rudeWords="";
         [Header("Notebook")]
         [Tooltip("Two sightings this close in time (s) at different places are shown side by side.")]
         [Min(0)] public float conflictSeconds=30;

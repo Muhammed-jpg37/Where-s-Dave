@@ -1,7 +1,7 @@
 # WHERE'S DAVE? · Final delivery: work plan for the next agent
 
 Written 21.12.2026 by Claude (Opus 5.5). It assumes you know nothing about the earlier sessions.
-**None of the steps below has been started.** Nothing in the game or the documents was changed for this request yet; only this file was written.
+**Steps 1 and 2 are done** (21.12.2026, approved by Muhammed; results in `Docs/PROGRESS.md`). Next: step 3, the build needs approval.
 
 ## 0. The task
 

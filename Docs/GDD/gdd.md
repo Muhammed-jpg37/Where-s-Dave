@@ -1,6 +1,6 @@
 # Where's Dave? – Game Design Document (living version)
 
-**Version 1.10 (living) · last update 21.12.2026** · Team: Metin Giriniz
+**Version 1.11 (living) · last update 21.12.2026** · Team: Metin Giriniz
 Master copy of the midterm: [`MetinGiriniz_Midterm_GDD_v1.0.pdf`](MetinGiriniz_Midterm_GDD_v1.0.pdf) (3 November 2026, submitted 07.11.2026).
 This file is the **living GDD**: every time the team decides to leave or extend the midterm design, the change is written here in the same task, with a line in the change log below. Places that differ from v1.0 are marked **[v1.1]** or later version tags.
 
@@ -9,6 +9,8 @@ This file is the **living GDD**: every time the team decides to leave or extend 
 ## Change log (vs. midterm GDD v1.0)
 | Date | Section | Change | Why / decided by |
 | :-- | :-- | :-- | :-- |
+| 21.12.2026 | 4, 5.2, AI plan | [v1.11] **Neighbors have a mood.** The local model labels the tone of every typed message (friendly, neutral, rude) and C# decides the effect. Two different friendly messages: the neighbor trusts the player and tells a habit of Dave's, once a day (note and food bowl). Rude: silent for 45 s of game time, an apology ends it at once. Without a model, word lists decide. Values in `SO_WitnessSettings`, lines in `SO_TalkProfiles` | The model only reworded facts; the course asks that its result changes play (A2) |
+| 21.12.2026 | 9 | [v1.11] **Credits page** in the main menu; **Quit game** in the pause menu | Course requirements G9 and G8 |
 | 21.12.2026 | Production | [v1.10] The Windows release holds only the menu and the park. The finished game checks itself: `WhereIsDave.exe -autoplay <folder>` plays a day with a virtual keyboard and writes a report with pictures | Test scenes do not belong in the release; the final build must be tested as a program, not only in the editor (I12) |
 | 21.12.2026 | 5.1 | [v1.10] **A full Dave does not like an audience:** if the player watches him from within 13 m for 3.5 s while he is not hungry, he trots off to another stop at 4.6 m/s (or hurries on if he is walking). A hungry Dave, a Dave at a bowl and a Dave held by a correct guess stay. Not in the last minute. Values in `SO_DaveDirector` | Standing beside him until he got hungry beat the search; he was in view 47 % of the day, the target is 35 % (review finding K2) |
 | 21.12.2026 | 3, 6 | [v1.10] **The player picks the clue to show.** Every clue concerns one neighbor: that neighbor tells a habit of Dave's (new note at that stop) and the full sighting, so Bram also gives the time and Isolde stops gossiping. Other clues unlock nothing. Lines in `SO_TalkProfiles` | Any clue worked for anyone (I7) |
@@ -135,6 +137,7 @@ Values are starting estimates for the first prototype and will be tuned in playt
 | Day timer **[v1.1 details]** | The sun moves across the sky from morning to evening in 480 s; Kaelen warns the player at minute 4 and in the last 60 s; at 0 the run is lost ("The sun has set") | Total 480 s, warnings at 240 s and 60 s left, sun height 50° → 6°, light tint 60 %, sun 1.1 → 0.75, sky light 1.0 → 0.55 (`SO_GameSettings`) | The timer keeps running with the notebook open and stops on Esc; a big time jump still fires every warning once, in order; nothing can lose a run that is already won |
 | Clue inspection | Pressing E adds the object to the notebook as a clue; each clue has a timestamp and a location | 12 clues, interaction range 2 m | The same clue is never added twice; Dave's tracks turn "old" after 90 s |
 | Asking neighbors | The player asks "Have you seen Dave?" or shows a clue; if the clue is relevant, the neighbor gives new information **[v1.10: the player picks the clue]** | 4 neighbors, at most 3 answers each | If a neighbor never saw Dave, they say so and point to a nearby neighbor |
+| **Mood [v1.11]** | The tone of what the player types decides whether a neighbor trusts them, keeps talking or falls silent (5.2) | 2 friendly messages, 45 s silence | The same words twice count once; closing the talk does not end the silence; an unknown label counts as neutral |
 | Notebook | Links clues and statements to Dave's possible stops on the map; picking a stop records the player's guess | 5 stops | Two conflicting statements are shown side by side **[v1.10]**; the game does not say which one is true |
 | Accusation / guess | The player goes to a stop and says "he is here"; if Dave is not there, it counts as wrong | At most 3 wrong guesses | The 3rd wrong guess ends the run and Kaelen is sad |
 | Food bowl and calling | F puts a bowl on the ground; if Dave is within 6 m and hungry, he comes to the bowl | Range 6 m, bowl lasts 45 s, 3 a day +1 per find **[v1.8]** | A full Dave does not come; **a spooked Dave does not come either [v1.1]**; if the player approaches while running, he hides; a full Dave leaves when he is watched **[v1.10]** |
@@ -215,6 +218,8 @@ Inspired by the Alien: Isolation xenomorph AI (a director that knows everything 
 | Wren (child) | 80% | Calls Dave "Cinnamon", so she gives her entry under a different name and the player must match it |
 | Sir Aleric | 95% | Speaks very little, gives no answer to the first question, opens up on the second try if shown a clue |
 | Gossip Isolde | 50% | Half of her entries are deliberately written with a wrong stop name (red herring) |
+
+**[v1.11] Mood:** the model answers with one word (friendly, neutral, rude) at temperature 0; `SpeechGuard.ParseTone` accepts nothing else and `NeighborMood` holds the rules. Kaelen has a mood too. The dialogue header shows "trusts you" or "upset". Measured with Qwen3-4B on 32 new messages in English and Turkish: 30 right, no friendly or neutral message was taken for rude.
 
 **Fallback when it fails:** If the memory is empty, the neighbor says "I haven't seen him today" and suggests another neighbor. If a generated sentence does not fit the template, a default sentence is used.
 
@@ -327,11 +332,11 @@ Every screen uses a cream background, dark brown text and rounded buttons. Wiref
 
 | Screen | Content | Goes to |
 | :-- | :-- | :-- |
-| Main menu | Start, Settings, Quit | Game, Settings |
+| Main menu | Start, Settings, **Credits [v1.11]**, Quit | Game, Settings, Credits |
 | In-game HUD | Sun/clock indicator top right, wrong-guess allowance (3 paws) top left, interaction prompt ("E: Inspect") at the bottom, notebook icon bottom right | Notebook, Pause |
 | Notebook | Clue list, neighbor statements, 5 stops on the map, "he is here" button | HUD |
 | Dialogue | Speaker name, sentence, show-clue button | HUD |
-| Pause | Resume, Settings, Main menu | HUD, Main menu |
+| Pause | Resume, Settings, Main menu, **Quit game [v1.11]** | HUD, Main menu |
 | Game over | "The sun has set" or "Too many wrong guesses" message, Try again | Game, Main menu |
 | Win | Kaelen and Dave scene, time taken, clues found | Main menu |
 | Settings | Volume, mouse sensitivity | Previous screen |
@@ -370,6 +375,7 @@ Web sources were last checked on 3 November 2026.
 | Dave's decisions | Picks one of 5 stops based on his 4 needs and walks there | Our own C# code: Utility AI + state machine, Unity NavMesh | A target that is not fixed makes every run different, so the player cannot memorize the solution |
 | Neighbor witness memory | Records the Dave moments they saw and turns them into sentences when asked | Our own C# code, templated dialogue | Statements come from the simulation, not from invention; contradictions make the player think |
 | [v1.2] Required LLM neighbor dialogue | Says the same record data with more natural sentences | An LLM API or a local model; falls back to templated dialogue on failure | More variety in conversation, but the game must stay fully playable without an LLM |
+| [v1.11] Neighbor mood | Reads the tone of what the player types; C# turns it into trust or silence | The same local model with a one-word answer; word lists on failure | How the player talks has consequences, so conversation is part of the search |
 
 ## Part B: AI in your workflow
 | Task area | Tool (suggested) | What you will use it for | How you will check the output | Cost and access |

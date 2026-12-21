@@ -143,9 +143,16 @@ namespace WhereIsDave.Investigation
             server = null;
         }
 
-        public static async Task<string> Generate(string prompt, int limit, CancellationToken token)
+        public static Task<string> Generate(string prompt, int limit, CancellationToken token) =>
+            Send(new Request { prompt = prompt, n_predict = limit }, token);
+
+        /// <summary>One word, always the most likely one. No repeat penalty: it would punish the labels in the examples.</summary>
+        public static Task<string> Classify(string prompt, CancellationToken token) =>
+            Send(new Request { prompt = prompt, n_predict = 4, temperature = 0, repeat_penalty = 1 }, token);
+
+        static async Task<string> Send(Request request, CancellationToken token)
         {
-            using var body = new StringContent(JsonUtility.ToJson(new Request { prompt = prompt, n_predict = limit }), Encoding.UTF8, "application/json");
+            using var body = new StringContent(JsonUtility.ToJson(request), Encoding.UTF8, "application/json");
             using var result = await Client.PostAsync(Address + "/completion", body, token);
             result.EnsureSuccessStatusCode();
             return JsonUtility.FromJson<Reply>(await result.Content.ReadAsStringAsync())?.content;

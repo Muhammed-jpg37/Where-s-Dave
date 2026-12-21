@@ -23,5 +23,9 @@ MonoBehaviour:
   rememberedTurns: 3
   replySentences: 3
   replyLength: 260
+  kindForTrust: 2
+  upsetSeconds: 45
+  friendlyWords: "thanks,thank,thank you,sorry,apologize,apologise,nice to meet you,lovely,wonderful,beautiful,sweet,love your,like your,take care,te\u015fekk\u00fcrler,te\u015fekk\u00fcr ederim,sa\u011f ol,\u00f6z\u00fcr dilerim,\u00fczg\u00fcn\u00fcm,\u00e7ok g\u00fczel,memnun oldum"
+  rudeWords: "shut up,stupid,idiot,dumb,liar,hate you,ugly,useless,moron,fool,get lost,pathetic,annoying,disgusting,loser,threaten,aptal,salak,gerizekal\u0131,yalanc\u0131,\u00e7irkin,defol,kapa \u00e7eneni,nefret ediyorum"
   conflictSeconds: 30
   clueStopRange: 16

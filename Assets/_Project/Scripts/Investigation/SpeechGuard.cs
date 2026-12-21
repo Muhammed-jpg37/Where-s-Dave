@@ -41,6 +41,18 @@ namespace WhereIsDave.Investigation
         /// <summary>Does the player ask about Dave (then the witness memory answers), or just chat?</summary>
         public static bool AboutCat(string text) => string.IsNullOrWhiteSpace(text) || ContainsAny(text, Question);
 
+        /// <summary>Tone by word lists, for when no model is running. Rude wins over friendly.</summary>
+        public static Tone ToneByWords(string text, string friendly, string rude) =>
+            ContainsAny(text, rude.Split(',')) ? Tone.Rude : ContainsAny(text, friendly.Split(',')) ? Tone.Friendly : Tone.Neutral;
+
+        /// <summary>The model may only answer with one of three words; anything else counts as neutral.</summary>
+        public static Tone ParseTone(string label) => Clean(label).Trim(' ', '.', '\n', '\r') switch
+        {
+            "friendly" => Tone.Friendly,
+            "rude" => Tone.Rude,
+            _ => Tone.Neutral,
+        };
+
         /// <summary>The place groups a line talks about (a bit per group).</summary>
         static int PlacesIn(string text)
         {
@@ -69,7 +81,7 @@ namespace WhereIsDave.Investigation
                 if ((aboutCat || ContainsAny(sentence, Cat)) && (PlacesIn(sentence) & ~allowed) != 0) continue;
                 if ((aboutCat || ContainsAny(sentence, Cat)) && Spot.Matches(Clean(sentence)).Cast<Match>().Any(spot => (PlacesIn(spot.Value) & allowed) == 0)) continue;
                 if (Regex.Matches(sentence, @"\d{1,2}[:.]\d{2}").Cast<Match>().Any(time => !times.Contains(time.Value))) continue;
-                if (ContainsAny(sentence, new[] { "ai", "language model", "assistant", "system prompt" })) continue;
+                if (ContainsAny(sentence, new[] { "ai", "chatbot", "language model", "assistant", "system prompt" })) continue;
                 if (length + sentence.Length > maxLength) break;
                 kept.Add(sentence);
                 length += sentence.Length + 1;

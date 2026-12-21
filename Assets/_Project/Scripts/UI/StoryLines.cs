@@ -19,7 +19,7 @@ namespace WhereIsDave.UI
         {
             "Walk with WASD and look around with the mouse. Shift runs, but Dave hears running.",
             "A photo lies at Kaelen's door. Walk up to a clue and press E. New clues earn a food bowl.",
-            "Talk to a neighbor with E. Tab opens your notes and the map.",
+            "Talk to a neighbor with E. Kind words earn a secret about Dave, rude ones upset them.",
             "At a stop, open the map with Tab and press 'Dave is here'. If you are right, he stays longer.",
             "When the sign over Dave says HUNGRY, walk up slowly and press F to put down a bowl.",
             "Let him reach the bowl. Then come close and press E to call him.",
@@ -30,6 +30,9 @@ namespace WhereIsDave.UI
         [TextArea] public string sunset = "Dave came home by himself, long after dark and very full. This morning he slipped out again. Your clues and notes are still here.";
         [TextArea] public string guesses = "The neighbors have heard enough guesses for one day. Dave came home at night and is out again. Your clues and notes are still here.";
         [TextArea] public string kittens = "Three kittens, fast asleep. Orange, like Dave... So this is Sir Aleric's surprise.";
+
+        [Tooltip("Credits page of the title menu. <b> marks a heading.")]
+        [TextArea(10, 40)] public string credits = "";
 
         static StoryLines current;
         public static StoryLines Current => current ? current : current = Resources.Load<StoryLines>("SO_Story") ?? CreateInstance<StoryLines>();

@@ -93,3 +93,9 @@ User prompt (short): "Paket D'ye başla". Claude wrote the release build menu, t
 ## 21.12.2026 · Final report (Claude, Opus 5.5)
 
 User prompt: the course's list of report sections, "Yap abi". Claude measured the dialogue (`DialogueMeasurement`, 122 questions to the large model, 41 to the small one) and wrote the report from the repository (`Docs/Delivery/report/build_report.py`). The outside playtest and two team rows were left open, because no record of them exists. Team review pending.
+
+## 21.12.2026 · Credits, Quit game, neighbor mood (Claude, Opus 5.5)
+
+| Date | Tool | Prompt | Result | What we changed |
+| :-- | :-- | :-- | :-- | :-- |
+| 21.12.2026 | Claude Code (Opus 5.5) | Muhammed pasted the first two items of the proposed plan (credits page and Quit game; neighbor mood) and wrote: "Sonucu oyunu değişterecek şekilde yap aga sana güveniyorum" | Credits page, Quit game, `NeighborMood.cs`, tone request in `LocalDialogue` and `WitnessTalk`, mood lines for five characters, tests `MoodAndCreditsTests`, `MoodFlowTests`, `DialogueMeasurement.LabelTones` | The design was approved as proposed. No edits by a team member yet |

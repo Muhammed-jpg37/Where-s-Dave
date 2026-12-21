@@ -4,6 +4,13 @@ One dated note per session, newest on top. Format: done / verified / next / open
 
 ---
 
+## 21.12.2026 · Final delivery, steps 1 and 2 (credits, mood)
+
+**Done:** credits page in the title menu (text in `SO_Story`), Quit game in the pause menu, neighbor mood (`NeighborMood`, GDD v1.11), "chatbot" is filtered.
+**Verified:** EditMode 68/68, PlayMode 46/46. Real model (Qwen3-4B, RTX 4060 Laptop): 30 of 32 tones right (one sympathy message and one "answer friendly" trick wrong, nothing wrongly rude), about 70 to 130 ms per label; full answers with the label included 0.72 s median, 2.3 s at most (38 model answers). Pictures of the menu, credits (720p, 900p, 1080p), pause and talk checked in the editor.
+**Not verified:** a Windows build with these changes; the mood with the small model (1.7B); balance with the extra bowls (one per neighbor and day); a person has not played it yet.
+**Next:** version 1.1.0 and the new build (needs the user's approval), then videos, README, prompt log, report.
+
 ## 21.12.2026 · Final report
 
 **Done:** `Docs/Delivery/MetinGiriniz_Final_Report.pdf`, 7 of at most 10 pages, built by `Docs/Delivery/report/build_report.py`; dialogue measurement as an explicit PlayMode test (`DialogueMeasurement`, files in `Logs/Dialogue`).

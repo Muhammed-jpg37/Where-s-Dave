@@ -14,6 +14,8 @@
 | :-- | :-- |
 | What a witness saw, whether they tell it, Isolde's wrong stops, Aleric's lock | C# (`WitnessMemory`) |
 | What goes into the notebook | C#: always the approved sentence, once |
+| Tone of a typed message (friendly, neutral, rude) | The local model, or the word lists in `SO_WitnessSettings` |
+| What a tone leads to: trust, silence, forgiveness | C# (`NeighborMood`) |
 | Wording, small talk, character | The local model, or the written lines |
 | Personas, rules text, written small talk | Data: `SO_TalkProfiles` (edit in the Inspector) |
 
@@ -21,7 +23,8 @@
 2. The prompt holds the persona, the setting, the approved sighting and the last three turns. Never Dave's real position or other witnesses' memories.
 3. `SpeechGuard.Filter` drops every sentence that places the cat somewhere C# did not approve (denials too), every time that was not approved, and talk about being an AI. At most 3 sentences / 260 characters.
 4. If the reply does not pass on the approved sighting, C# puts the approved sentence in front.
-5. Nothing usable, timeout (12 s), no model, or a closed dialogue: the written line is used, or the late reply is dropped.
+5. Before the answer, `LocalDialogue.Classify` asks for the tone of what the player typed (one word, temperature 0). Any other word counts as neutral; on a timeout or error the word lists decide and the written line is used. Showing a clue or an empty question is never judged.
+6. Nothing usable, timeout (12 s), no model, or a closed dialogue: the written line is used, or the late reply is dropped.
 
 ## Limits
 - The filter works on English place words. The characters answer in English even if the player writes Turkish.
